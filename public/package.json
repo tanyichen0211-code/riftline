@@ -1,0 +1,1 @@
+{"description":"裂空戰線 RIFTLINE — 高機動第一人稱射擊，多人房間版（含快速配對與指定玩家邀請）","engines":{"node":">=18"},"name":"riftline","private":true,"scripts":{"start":"node server.js"},"version":"1.1.0"}

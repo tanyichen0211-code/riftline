@@ -1,6 +1,10 @@
 // 《裂空戰線 RIFTLINE》多人伺服器（零依賴版）
 // 只需要 Node.js 18 以上，不用安裝任何套件： node server.js
-// 同時提供遊戲網頁（public/）與多人房間同步（POST /actions）。
+// 同時提供遊戲網頁與多人房間同步（POST /actions）。
+// 修正版：手機上傳到 GitHub 時資料夾會被攤平（index.html、icon.webp、
+// assets 裡的 js/css 全在最外層、沒有 public/），所以靜態檔案同時支援
+// 「public/ 資料夾」與「全部攤平在最外層」兩種佈局，/assets/<檔名>
+// 會自動對應到最外層的同名檔案。server.js 等伺服器檔案不會被下載。
 // 房間狀態存在記憶體裡：伺服器重啟或免費主機休眠喚醒後，舊房間會消失，
 // 重新開房即可。累積戰績同樣存在記憶體，重啟後歸零。
 "use strict";
@@ -10,6 +14,7 @@ const path = require("node:path");
 const crypto = require("node:crypto");
 
 const PORT = Number(process.env.PORT || 3000);
+const ROOT_DIR = __dirname;
 const PUBLIC_DIR = path.join(__dirname, "public");
 
 // ---- 地圖與模式（與遊戲前端共用同一份定義） ----
@@ -584,27 +589,63 @@ const server = http.createServer((req, res) => {
   }
 
   // 靜態檔案；未知路徑一律回遊戲首頁（單頁應用）。
-  let pathname = decodeURIComponent(url.pathname);
+  // 依序嘗試 public/<路徑>、<路徑>、最外層同名檔案、public/ 同名檔案，
+  // 同時支援正常資料夾佈局與手機上傳攤平後的佈局。
+  let pathname;
+  try {
+    pathname = decodeURIComponent(url.pathname);
+  } catch {
+    return sendJson(res, 400, { error: "請求格式錯誤" });
+  }
   if (pathname === "/") pathname = "/index.html";
-  const filePath = path.normalize(path.join(PUBLIC_DIR, pathname));
-  if (!filePath.startsWith(PUBLIC_DIR)) {
+  const baseName = path.posix.basename(pathname);
+  const BLOCKED = new Set([
+    "server.js", "package.json", "package-lock.json", "procfile",
+    "render.yaml", "readme.md", ".gitignore", ".env",
+  ]);
+  if (BLOCKED.has(baseName.toLowerCase())) {
     return sendJson(res, 403, { error: "禁止存取" });
   }
-  fs.readFile(filePath, (err, content) => {
-    if (err) {
-      return fs.readFile(path.join(PUBLIC_DIR, "index.html"), (err2, index) => {
-        if (err2) return sendJson(res, 404, { error: "找不到檔案" });
-        res.writeHead(200, { "content-type": MIME[".html"], "cache-control": "no-cache" });
-        res.end(req.method === "HEAD" ? undefined : index);
-      });
+  const ext = path.extname(baseName).toLowerCase();
+  const candidates = [];
+  if (Object.prototype.hasOwnProperty.call(MIME, ext)) {
+    for (const candidate of [
+      path.join(PUBLIC_DIR, pathname),
+      path.join(ROOT_DIR, pathname),
+      path.join(ROOT_DIR, baseName),
+      path.join(PUBLIC_DIR, baseName),
+    ]) {
+      const normalized = path.normalize(candidate);
+      if ((normalized === ROOT_DIR || normalized.startsWith(ROOT_DIR + path.sep)) &&
+          !candidates.includes(normalized)) {
+        candidates.push(normalized);
+      }
     }
-    const ext = path.extname(filePath).toLowerCase();
-    const immutable = pathname.startsWith("/assets/");
+  }
+  const indexCandidates = [
+    path.join(PUBLIC_DIR, "index.html"),
+    path.join(ROOT_DIR, "index.html"),
+  ];
+  const tryRead = (files, index, onFound, onMissing) => {
+    if (index >= files.length) return onMissing();
+    fs.readFile(files[index], (err, content) => {
+      if (err) return tryRead(files, index + 1, onFound, onMissing);
+      return onFound(content);
+    });
+  };
+  tryRead(candidates, 0, (content) => {
+    const immutable = pathname.startsWith("/assets/") ||
+      /^index-[a-z0-9]+\.(js|css)$/i.test(baseName);
     res.writeHead(200, {
       "content-type": MIME[ext] || "application/octet-stream",
       "cache-control": immutable ? "public, max-age=31536000, immutable" : "no-cache",
     });
     res.end(req.method === "HEAD" ? undefined : content);
+  }, () => {
+    tryRead(indexCandidates, 0, (index) => {
+      res.writeHead(200, { "content-type": MIME[".html"], "cache-control": "no-cache" });
+      res.end(req.method === "HEAD" ? undefined : index);
+    }, () => sendJson(res, 404, { error: "找不到檔案" }));
   });
 });
 

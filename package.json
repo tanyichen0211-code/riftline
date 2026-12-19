@@ -1,0 +1,8 @@
+{
+  "name": "riftline",
+  "version": "1.0.0",
+  "description": "裂空戰線 RIFTLINE — 高機動第一人稱射擊，多人房間版",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": { "start": "node server.js" }
+}

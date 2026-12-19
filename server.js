@@ -1,10 +1,12 @@
 // 《裂空戰線 RIFTLINE》多人伺服器（零依賴版）
 // 只需要 Node.js 18 以上，不用安裝任何套件： node server.js
 // 同時提供遊戲網頁與多人房間同步（POST /actions）。
-// 修正版：手機上傳到 GitHub 時資料夾會被攤平（index.html、icon.webp、
-// assets 裡的 js/css 全在最外層、沒有 public/），所以靜態檔案同時支援
-// 「public/ 資料夾」與「全部攤平在最外層」兩種佈局，/assets/<檔名>
-// 會自動對應到最外層的同名檔案。server.js 等伺服器檔案不會被下載。
+// 部署包採扁平佈局：index.html、icon.webp、js/css 與 server.js 全在
+// 同一層，解壓後全選上傳到 GitHub repo 根目錄即可覆蓋更新。靜態檔案
+// 同時支援「public/ 資料夾」與「全部攤平在最外層」兩種佈局，
+// /assets/<檔名> 會自動對應到最外層的同名檔案。server.js 等伺服器
+// 檔案不會被下載。多人功能含快速配對（公開房）與指定玩家邀請名單：
+// 邀請名單只有通過 token 驗證的房主看得到。
 // 房間狀態存在記憶體裡：伺服器重啟或免費主機休眠喚醒後，舊房間會消失，
 // 重新開房即可。累積戰績同樣存在記憶體，重啟後歸零。
 "use strict";
@@ -116,12 +118,16 @@ const toPlayer = (p) => ({
   roundDeaths: p.roundDeaths, alive: p.alive === 1, firing: p.firing === 1,
 });
 
-function roomState(code, playerId, myToken = "") {
+/** Invite matching ignores case and surrounding spaces in display names. */
+const nameKey = (name) => String(name || "").trim().toLowerCase();
+
+function roomState(code, playerId, myToken = "", matchedExisting = false, includeInvites = false) {
   const room = rooms.get(code);
   if (!room) {
     return {
       ok: false, error: "找不到這個房間代碼", code, playerId, myToken, hostId: "",
-      status: "missing", mapId: "neon-forge", modeId: "ffa7", totalPlayers: 7,
+      status: "missing", mapId: "neon-forge", modeId: "ffa7",
+      visibility: "private", invites: [], matchedExisting: false, totalPlayers: 7,
       teamSize: 0, targetKills: 15, matchSeconds: 360, startedAt: null, seriesWins: 0,
       roundWins: [0, 0], roundNumber: 1, lastRoundWinner: -1, transitionAt: null,
       transitionKind: "", lastKillerId: "", lastVictimId: "", lastKillWeapon: "",
@@ -132,6 +138,11 @@ function roomState(code, playerId, myToken = "") {
   return {
     ok: true, error: null, code, playerId, myToken, hostId: room.hostId,
     status: room.status, mapId: map.id, modeId: mode.id,
+    visibility: room.visibility === "public" ? "public" : "private",
+    // Only a token-verified host sees the invite list; otherwise anyone
+    // holding the code could read an invited name and join under it.
+    invites: includeInvites ? [...(room.invites || [])] : [],
+    matchedExisting: matchedExisting === true,
     totalPlayers: mode.totalPlayers, teamSize: mode.teamSize,
     targetKills: room.targetKills, matchSeconds: mode.matchSeconds,
     startedAt: room.startedAt, seriesWins: mode.seriesWins,
@@ -144,7 +155,9 @@ function roomState(code, playerId, myToken = "") {
     players: [...room.players].sort((a, b) => a.seq - b.seq).map(toPlayer),
   };
 }
-const fail = (code, playerId, error) => ({ ...roomState(code, playerId), ok: false, error });
+const fail = (code, playerId, error, includeInvites = false) => ({
+  ...roomState(code, playerId, "", false, includeInvites), ok: false, error,
+});
 function resetSeriesFields(room) {
   Object.assign(room, {
     roundWins0: 0, roundWins1: 0, roundNumber: 1, lastRoundWinner: -1,
@@ -170,6 +183,72 @@ function authCaller(room, playerId, token) {
   return caller;
 }
 
+function createRoomInternal({ name, weapon, map, mode, visibility }) {
+  let code = makeCode();
+  for (let i = 0; i < 10 && rooms.has(code); i++) code = makeCode();
+  const playerId = makeId(), token = makeId() + makeId();
+  const team = mode.teamSize > 0 ? 0 : -1;
+  const room = {
+    code, hostId: playerId, status: "lobby", targetKills: mode.targetKills,
+    mapId: map.id, modeId: mode.id,
+    visibility: visibility === "public" ? "public" : "private",
+    invites: [], startedAt: null,
+    createdAt: Date.now(), updatedAt: Date.now(), players: [],
+  };
+  resetSeriesFields(room);
+  room.players.push(newPlayer({
+    playerId, token, name, weapon, isBot: 0,
+    team, color: colorFor(mode, team, 0), ...spawnValues(map, mode, team, 0),
+  }));
+  rooms.set(code, room);
+  return roomState(code, playerId, token, false, true);
+}
+
+function joinRoomInternal(room, { name, weapon }, matchedExisting = false) {
+  const code = room.code;
+  const map = mapById(room.mapId), mode = modeById(room.modeId);
+  if (room.status !== "lobby") {
+    return fail(code, "", "這場比賽已經開始，請等房主回到大廳再加入");
+  }
+  // A private room with named invites is a specified-player room: the
+  // code alone is not enough, the joining name must be on the list.
+  if (room.visibility !== "public" && (room.invites || []).length > 0 &&
+      !room.invites.some((n) => nameKey(n) === nameKey(name))) {
+    return fail(code, "", "這是指定玩家房間，你的名字不在邀請名單上，請用房主邀請的名字加入");
+  }
+  const humans = room.players.filter((p) => p.isBot === 0);
+  if (humans.length >= mode.totalPlayers) {
+    return fail(code, "", `房間已滿（${mode.label}，共 ${mode.totalPlayers} 人）`);
+  }
+  const playerId = makeId(), token = makeId() + makeId();
+  const team = assignTeam(mode, room.players);
+  const slot = slotFor(mode, room.players, team);
+  room.players.push(newPlayer({
+    playerId, token, name, weapon, isBot: 0, team,
+    color: colorFor(mode, team, slot), ...spawnValues(map, mode, team, slot),
+  }));
+  room.updatedAt = Date.now();
+  return roomState(code, playerId, token, matchedExisting);
+}
+
+/** Host-only gate shared by the recruitment actions. */
+function hostGate(args) {
+  const code = str(args.code, 8).trim().toUpperCase();
+  const playerId = str(args.playerId, 40);
+  const room = rooms.get(code);
+  if (!room) return { error: roomState(code, playerId) };
+  if (!authCaller(room, playerId, str(args.token, 80))) {
+    return { error: fail(code, playerId, "身分驗證失敗") };
+  }
+  if (room.hostId !== playerId) {
+    return { error: fail(code, playerId, "只有房主可以調整招募方式") };
+  }
+  if (room.status === "playing") {
+    return { error: fail(code, playerId, "比賽進行中不能調整招募方式") };
+  }
+  return { room, code, playerId };
+}
+
 const actions = {
   getStats() {
     return { ...stats };
@@ -188,47 +267,100 @@ const actions = {
   },
 
   createRoom(args) {
-    const name = str(args.name, 12).trim() || "裂空者";
-    const map = mapById(str(args.mapId, 32));
-    const mode = modeById(str(args.modeId, 32));
-    let code = makeCode();
-    for (let i = 0; i < 10 && rooms.has(code); i++) code = makeCode();
-    const playerId = makeId(), token = makeId() + makeId();
-    const team = mode.teamSize > 0 ? 0 : -1;
-    const room = {
-      code, hostId: playerId, status: "lobby", targetKills: mode.targetKills,
-      mapId: map.id, modeId: mode.id, startedAt: null,
-      createdAt: Date.now(), updatedAt: Date.now(), players: [],
-    };
-    resetSeriesFields(room);
-    room.players.push(newPlayer({
-      playerId, token, name, weapon: str(args.weapon, 16) || "ar", isBot: 0,
-      team, color: colorFor(mode, team, 0), ...spawnValues(map, mode, team, 0),
-    }));
-    rooms.set(code, room);
-    return roomState(code, playerId, token);
+    return createRoomInternal({
+      name: str(args.name, 12).trim() || "裂空者",
+      weapon: str(args.weapon, 16) || "ar",
+      map: mapById(str(args.mapId, 32)),
+      mode: modeById(str(args.modeId, 32)),
+      visibility: args.visibility === "public" ? "public" : "private",
+    });
   },
 
   joinRoom(args) {
     const code = str(args.code, 8).trim().toUpperCase();
     const room = rooms.get(code);
     if (!room) return roomState(code, "");
-    const map = mapById(room.mapId), mode = modeById(room.modeId);
-    if (room.status !== "lobby") return fail(code, "", "這場比賽已經開始，請等房主回到大廳再加入");
-    const humans = room.players.filter((p) => p.isBot === 0);
-    if (humans.length >= mode.totalPlayers) {
-      return fail(code, "", `房間已滿（${mode.label}，共 ${mode.totalPlayers} 人）`);
+    return joinRoomInternal(room, {
+      name: str(args.name, 12).trim() || "裂空者",
+      weapon: str(args.weapon, 16) || "ar",
+    });
+  },
+
+  quickMatch(args) {
+    const name = str(args.name, 12).trim() || "裂空者";
+    const weapon = str(args.weapon, 16) || "ar";
+    const map = mapById(str(args.mapId, 32));
+    const mode = modeById(str(args.modeId, 32));
+    const now = Date.now();
+    const candidates = [];
+    for (const room of rooms.values()) {
+      if (room.status !== "lobby" || room.visibility !== "public" ||
+          room.modeId !== mode.id) continue;
+      const humans = room.players.filter((pl) => pl.isBot === 0);
+      if (humans.length === 0 || humans.length >= mode.totalPlayers) continue;
+      // Only match into rooms whose host is still in the lobby
+      // (the lobby polls syncRoom, keeping the host row fresh).
+      const host = humans.find((pl) => pl.playerId === room.hostId);
+      if (!host || now - host.updatedAt > 90_000) continue;
+      candidates.push({ room, humans: humans.length });
     }
-    const playerId = makeId(), token = makeId() + makeId();
-    const team = assignTeam(mode, room.players);
-    const slot = slotFor(mode, room.players, team);
-    room.players.push(newPlayer({
-      playerId, token, name: str(args.name, 12).trim() || "裂空者",
-      weapon: str(args.weapon, 16) || "ar", isBot: 0, team,
-      color: colorFor(mode, team, slot), ...spawnValues(map, mode, team, slot),
-    }));
+    candidates.sort((a, b) => {
+      const mapA = a.room.mapId === map.id ? 0 : 1;
+      const mapB = b.room.mapId === map.id ? 0 : 1;
+      if (mapA !== mapB) return mapA - mapB;
+      if (a.humans !== b.humans) return b.humans - a.humans;
+      return a.room.createdAt - b.room.createdAt;
+    });
+    for (const candidate of candidates) {
+      const joined = joinRoomInternal(candidate.room, { name, weapon }, true);
+      if (joined.ok) return joined;
+    }
+    // Nobody waiting: open a public room so the next quick-match
+    // player lands here.
+    return createRoomInternal({ name, weapon, map, mode, visibility: "public" });
+  },
+
+  setRoomVisibility(args) {
+    const gate = hostGate(args);
+    if (gate.error) return gate.error;
+    gate.room.visibility = args.visibility === "public" ? "public" : "private";
+    // Reopen recruitment after a finished match so new players can
+    // join the rematch lobby.
+    gate.room.status = "lobby";
+    gate.room.updatedAt = Date.now();
+    return roomState(gate.code, gate.playerId, "", false, true);
+  },
+
+  invitePlayer(args) {
+    const gate = hostGate(args);
+    if (gate.error) return gate.error;
+    const room = gate.room;
+    const name = str(args.name, 12).trim();
+    const failInvite = (error) => fail(gate.code, gate.playerId, error, true);
+    if (!name) return failInvite("請輸入要邀請的玩家名字");
+    if (room.players.some((pl) => pl.isBot === 0 && nameKey(pl.name) === nameKey(name))) {
+      return failInvite(`「${name}」已經在房間裡了`);
+    }
+    room.invites = room.invites || [];
+    if (room.invites.some((n) => nameKey(n) === nameKey(name))) {
+      return failInvite(`「${name}」已經在邀請名單上`);
+    }
+    if (room.invites.length >= 12) return failInvite("邀請名單最多 12 位玩家");
+    room.invites.push(name);
+    room.visibility = "private";
+    room.status = "lobby";
     room.updatedAt = Date.now();
-    return roomState(code, playerId, token);
+    return roomState(gate.code, gate.playerId, "", false, true);
+  },
+
+  removeInvite(args) {
+    const gate = hostGate(args);
+    if (gate.error) return gate.error;
+    const name = str(args.name, 12).trim();
+    gate.room.invites = (gate.room.invites || [])
+      .filter((n) => nameKey(n) !== nameKey(name));
+    gate.room.updatedAt = Date.now();
+    return roomState(gate.code, gate.playerId, "", false, true);
   },
 
   startRoom(args) {
@@ -275,7 +407,7 @@ const actions = {
     // 系列賽每場開頭都有準備倒數；大亂鬥直接開始。
     room.startedAt = Date.now() + (mode.seriesWins > 0 ? PREP_SECONDS * 1000 : 0);
     room.updatedAt = Date.now();
-    return roomState(code, playerId);
+    return roomState(code, playerId, "", false, true);
   },
 
   updateRoomSettings(args) {
@@ -311,7 +443,7 @@ const actions = {
     room.startedAt = null;
     resetSeriesFields(room);
     room.updatedAt = Date.now();
-    return roomState(code, playerId);
+    return roomState(code, playerId, "", false, true);
   },
 
   syncRoom(args) {
@@ -419,7 +551,7 @@ const actions = {
         room.transitionKind = "";
       }
       room.updatedAt = now;
-      return roomState(code, playerId);
+      return roomState(code, playerId, "", false, room.hostId === playerId);
     }
 
     // 勝負判定：系列賽全隊倒下或時間到換下一場，先贏 3 場或打滿 5 場結束；
@@ -494,7 +626,7 @@ const actions = {
     }
 
     room.updatedAt = now;
-    return roomState(code, playerId);
+    return roomState(code, playerId, "", false, room.hostId === playerId);
   },
 
   leaveRoom(args) {
@@ -603,7 +735,7 @@ const server = http.createServer((req, res) => {
     "server.js", "package.json", "package-lock.json", "procfile",
     "render.yaml", "readme.md", ".gitignore", ".env",
   ]);
-  if (BLOCKED.has(baseName.toLowerCase())) {
+  if (BLOCKED.has(baseName.toLowerCase()) || baseName.startsWith(".")) {
     return sendJson(res, 403, { error: "禁止存取" });
   }
   const ext = path.extname(baseName).toLowerCase();

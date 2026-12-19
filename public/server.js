@@ -7,7 +7,9 @@
 // 同時支援「public/ 資料夾」與「全部攤平在最外層」兩種佈局，
 // /assets/<檔名> 會自動對應到最外層的同名檔案。server.js 等伺服器
 // 檔案不會被下載。多人功能含快速配對（公開房）與指定玩家邀請名單：
-// 邀請名單只有通過 token 驗證的房主看得到。
+// 邀請名單只有通過 token 驗證的房主看得到。出生點由伺服器權威分配：
+// 大廳輪詢、準備倒數、死亡回放與剛重生的舊座標都不會覆蓋出生點，
+// 大亂鬥重生也會直接出現在最安全的出生點，不會先站在死亡地點再瞬移。
 // 房間狀態存在記憶體裡：伺服器重啟或免費主機休眠喚醒後，舊房間會消失，
 // 重新開房即可。累積戰績同樣存在記憶體，重啟後歸零。
 "use strict";
@@ -52,7 +54,12 @@ function spawnFor(map, mode, team, slot) {
   const halfW = map.width / 2, halfD = map.depth / 2;
   if (mode.teamSize > 0) {
     const side = team === 1 ? 1 : -1;
-    const spread = Math.min(halfD * 0.42, 13);
+    // Cap at 12: at 13 the outer 3v3 spawns landed inside arena
+    // geometry (dune-depot pillars, aurora-lab chamber corners), so
+    // players spawned stuck inside walls. Every spawn point at this
+    // spread is verified clear of colliders for all maps/modes, and
+    // it matches the client bundle's spawn table exactly.
+    const spread = Math.min(halfD * 0.42, 12);
     const offsets = mode.teamSize === 1 ? [0]
       : mode.teamSize === 2 ? [-spread * 0.55, spread * 0.55]
       : [-spread, 0, spread];
@@ -71,6 +78,57 @@ const spawnValues = (map, mode, team, slot) => {
   const s = spawnFor(map, mode, team, slot);
   return { x: s[0], y: s[1], z: s[2], yaw: s[3], pitch: 0 };
 };
+
+/**
+ * Server-authoritative respawn placement: the safest spawn point for
+ * this player given where everyone alive currently stands. The server
+ * chooses and writes the point itself — when each client picked its
+ * own, other players first saw the respawned player standing at their
+ * death spot, then teleporting (or gliding) to the real spawn.
+ */
+function safestSpawnValues(map, mode, player, players) {
+  const team = normalizedTeam(mode, player.team);
+  const slots = mode.teamSize > 0 ? mode.teamSize : mode.totalPlayers;
+  let best = spawnValues(map, mode, team, 0);
+  let bestScore = -Infinity;
+  for (let slot = 0; slot < slots; slot++) {
+    const spawn = spawnFor(map, mode, team, slot);
+    let nearestEnemy = Infinity;
+    let nearestAnyone = Infinity;
+    for (const other of players) {
+      if (other.playerId === player.playerId || other.alive !== 1) continue;
+      const d = Math.hypot(spawn[0] - other.x, spawn[2] - other.z);
+      nearestAnyone = Math.min(nearestAnyone, d);
+      const isEnemy = mode.teamSize > 0
+        ? normalizedTeam(mode, other.team) !== team
+        : true;
+      if (isEnemy) nearestEnemy = Math.min(nearestEnemy, d);
+    }
+    const score = Math.min(nearestEnemy, 80) * 2 + Math.min(nearestAnyone, 24);
+    if (score > bestScore) {
+      bestScore = score;
+      best = { x: spawn[0], y: spawn[1], z: spawn[2], yaw: spawn[3], pitch: 0 };
+    }
+  }
+  return best;
+}
+
+/**
+ * Keep a synced position inside the arena no matter what a client
+ * sends. A missing/non-finite coordinate keeps the current value
+ * instead of snapping the player to the map centre (0,0) — that
+ * centre-snap was another way to end up at a wrong "spawn".
+ */
+function clampToArena(map, x, y, z, fallback) {
+  const clamp = (v, lo, hi, fb) =>
+    Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : fb;
+  return {
+    x: clamp(x, -map.width / 2 + 0.4, map.width / 2 - 0.4, fallback.x),
+    y: clamp(y, 0, 32, fallback.y),
+    z: clamp(z, -map.depth / 2 + 0.4, map.depth / 2 - 0.4, fallback.z),
+  };
+}
+const finiteOr = (v, fallback) => (Number.isFinite(v) ? v : fallback);
 
 // ---- 記憶體資料庫 ----
 const rooms = new Map(); // code -> room { ..., players: [] }
@@ -472,12 +530,26 @@ const actions = {
     const transitionPending = room.status === "playing" && room.transitionAt !== null;
     const live = room.status === "playing" && !intermission && !transitionPending;
     let lastKillChanged = false;
+    // Who was alive when this call began. A player who was dead (or
+    // just respawned below) has not seen their spawn point yet, so
+    // the coordinates in this call are their death spot — accepting
+    // them would clobber the spawn the server just assigned. That
+    // clobber, plus lobby polls doing the same after match start and
+    // round resets, is what put players at the wrong spawn.
+    const wasAlive = new Map(players.map((pl) => [pl.playerId, pl.alive === 1]));
+    // False from the lobby poll: it only reads state, and its stale
+    // coordinates must never overwrite an authoritative spawn.
+    // Older clients omit the flag; the status/countdown/wasAlive
+    // gates below still protect their spawns.
+    const inGame = args.inGame !== false;
 
     const hits = live && Array.isArray(args.hits) ? args.hits.slice(0, 40) : [];
     for (const hit of hits) {
+      if (!hit || typeof hit !== "object") continue;
       const target = byId.get(str(hit.targetId, 40));
       const shooter = byId.get(str(hit.shooterId, 40));
-      if (!target || !shooter || target.alive !== 1 || shooter === target) continue;
+      if (!target || !shooter || target.alive !== 1 || shooter.alive !== 1 ||
+          shooter === target) continue;
       if (mode.teamSize > 0 &&
           normalizedTeam(mode, shooter.team) === normalizedTeam(mode, target.team)) continue;
       const shooterOwned = shooter.playerId === playerId ||
@@ -506,32 +578,55 @@ const actions = {
       }
     }
 
-    // 大亂鬥重生計時。
+    // 大亂鬥重生計時。伺服器選最安全的出生點並與復活同時寫入，
+    // 所有人看到的都是直接出現在出生點，不會先站在死亡地點。
     if (live && mode.seriesWins === 0) {
       for (const p of players) {
         if (p.alive === 0 && p.respawnAt !== null && p.respawnAt <= now) {
-          p.alive = 1; p.hp = 100; p.firing = 0; p.respawnAt = null;
+          const spawn = safestSpawnValues(map, mode, p, players);
+          Object.assign(p, {
+            alive: 1, hp: 100, firing: 0, respawnAt: null, ...spawn,
+          });
         }
       }
     }
 
-    // 自己的位置（死亡時保留倒下地點由前端演出，位置仍照常同步）。
+    // 位置寫入有門檻：只有進行中、已在遊戲內、且本輪同步開始時
+    // 就活著的玩家才能移動自己的座標。大廳輪詢、準備倒數、死亡
+    // 回放與剛重生者帶的都是舊座標，接受了就會覆蓋伺服器剛分配
+    // 的出生點。武器、開火與 updatedAt 照常更新，大廳換武器與
+    // 房主存活檢查不受影響。倒數中可以轉頭看（只凍結 xyz）。
+    const acceptPosition = (id) =>
+      inGame && room.status === "playing" && !intermission &&
+      !transitionPending && wasAlive.get(id) === true;
+    const acceptAim = (id) =>
+      inGame && room.status === "playing" && wasAlive.get(id) === true;
+
+    const callerPos = acceptPosition(caller.playerId)
+      ? clampToArena(map, args.x, args.y, args.z, caller)
+      : { x: caller.x, y: caller.y, z: caller.z };
     Object.assign(caller, {
-      x: num(args.x), y: num(args.y), z: num(args.z),
-      yaw: num(args.yaw), pitch: num(args.pitch),
+      ...callerPos,
+      yaw: acceptAim(caller.playerId) ? finiteOr(args.yaw, caller.yaw) : caller.yaw,
+      pitch: acceptAim(caller.playerId) ? finiteOr(args.pitch, caller.pitch) : caller.pitch,
       weapon: str(args.weapon, 16) || caller.weapon,
       firing: live && caller.alive === 1 && args.firing ? 1 : 0,
       updatedAt: now,
     });
 
-    // AI 位置由房主權威同步。
-    if (room.hostId === playerId && Array.isArray(args.bots)) {
+    // AI 位置由房主權威同步（同樣受出生點門檻保護）。
+    if (room.hostId === playerId && inGame && Array.isArray(args.bots)) {
       for (const b of args.bots.slice(0, 7)) {
+        if (!b || typeof b !== "object") continue;
         const bot = byId.get(str(b.playerId, 40));
         if (!bot || bot.isBot !== 1) continue;
+        const botPos = acceptPosition(bot.playerId)
+          ? clampToArena(map, b.x, b.y, b.z, bot)
+          : { x: bot.x, y: bot.y, z: bot.z };
         Object.assign(bot, {
-          x: num(b.x), y: num(b.y), z: num(b.z),
-          yaw: num(b.yaw), pitch: num(b.pitch),
+          ...botPos,
+          yaw: acceptAim(bot.playerId) ? finiteOr(b.yaw, bot.yaw) : bot.yaw,
+          pitch: acceptAim(bot.playerId) ? finiteOr(b.pitch, bot.pitch) : bot.pitch,
           firing: live && bot.alive === 1 && b.firing ? 1 : 0,
           updatedAt: now,
         });
@@ -720,8 +815,23 @@ function sendStatic(req, res, filePath, ext, content, cacheControl) {
   res.end(req.method === "HEAD" ? undefined : body);
 }
 
+// Static files are cached in memory (keyed by path + mtime + size, so
+// an updated upload is never served stale). Re-reading the ~1 MB game
+// bundle from disk for every player opening the page only adds load
+// spikes that show up as multiplayer stutter for everyone else.
+const staticCache = new Map();
+
 const server = http.createServer((req, res) => {
-  const url = new URL(req.url || "/", "http://localhost");
+  // A phone switching networks mid-request must never take the whole
+  // server (and every room in it) down with an unhandled socket error.
+  req.on("error", () => {});
+  res.on("error", () => {});
+  let url;
+  try {
+    url = new URL(req.url || "/", "http://localhost");
+  } catch {
+    return sendJson(res, 400, { error: "請求格式錯誤" });
+  }
 
   if (url.pathname === "/healthz") {
     return sendJson(res, 200, { ok: true, rooms: rooms.size });
@@ -729,25 +839,33 @@ const server = http.createServer((req, res) => {
 
   if (url.pathname === "/actions" && req.method === "POST") {
     let size = 0;
+    let tooLarge = false;
     const chunks = [];
     req.on("data", (chunk) => {
       size += chunk.length;
-      if (size > 256 * 1024) req.destroy();
+      if (size > 256 * 1024) tooLarge = true;
       else chunks.push(chunk);
     });
     req.on("end", () => {
+      if (tooLarge) return sendJson(res, 413, { error: "請求太大" });
       let payload;
       try {
         payload = JSON.parse(Buffer.concat(chunks).toString("utf8") || "{}");
+        if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+          payload = {};
+        }
       } catch {
         return sendJson(res, 400, { error: "請求格式錯誤" });
       }
-      const handler = actions[payload.action];
+      const handler = typeof payload.action === "string"
+        ? actions[payload.action] : undefined;
       if (typeof handler !== "function") {
         return sendJson(res, 404, { error: `未知動作：${String(payload.action)}` });
       }
       try {
-        const data = handler(payload.args && typeof payload.args === "object" ? payload.args : {});
+        const args = payload.args && typeof payload.args === "object" &&
+          !Array.isArray(payload.args) ? payload.args : {};
+        const data = handler(args);
         return sendJson(res, 200, { data });
       } catch (err) {
         console.error("action failed", payload.action, err);
@@ -801,9 +919,19 @@ const server = http.createServer((req, res) => {
   ];
   const tryRead = (files, index, onFound, onMissing) => {
     if (index >= files.length) return onMissing();
-    fs.readFile(files[index], (err, content) => {
-      if (err) return tryRead(files, index + 1, onFound, onMissing);
-      return onFound(content, files[index]);
+    const filePath = files[index];
+    fs.stat(filePath, (statErr, stat) => {
+      if (statErr || !stat.isFile()) return tryRead(files, index + 1, onFound, onMissing);
+      const cached = staticCache.get(filePath);
+      if (cached && cached.mtimeMs === stat.mtimeMs && cached.size === stat.size) {
+        return onFound(cached.content, filePath);
+      }
+      fs.readFile(filePath, (err, content) => {
+        if (err) return tryRead(files, index + 1, onFound, onMissing);
+        if (staticCache.size > 16) staticCache.clear();
+        staticCache.set(filePath, { mtimeMs: stat.mtimeMs, size: stat.size, content });
+        return onFound(content, filePath);
+      });
     });
   };
   tryRead(candidates, 0, (content, filePath) => {
@@ -821,9 +949,20 @@ const server = http.createServer((req, res) => {
 // Multiplayer sync is many tiny request/response pairs: disable Nagle
 // delay and keep connections alive so polls reuse the same socket
 // instead of paying a fresh handshake (and its latency) every tick.
-server.on("connection", (socket) => socket.setNoDelay(true));
+server.on("connection", (socket) => {
+  socket.setNoDelay(true);
+  socket.on("error", () => {});
+});
+server.on("clientError", (err, socket) => {
+  if (socket.writable) {
+    socket.end("HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n");
+  } else {
+    socket.destroy();
+  }
+});
 server.keepAliveTimeout = 65_000;
 server.headersTimeout = 66_000;
+server.requestTimeout = 30_000;
 
 server.listen(PORT, "0.0.0.0", () => {
   console.log(`裂空戰線 RIFTLINE 伺服器已啟動： http://localhost:${PORT}`);

@@ -10,6 +10,17 @@
 // 邀請名單只有通過 token 驗證的房主看得到。出生點由伺服器權威分配：
 // 大廳輪詢、準備倒數、死亡回放與剛重生的舊座標都不會覆蓋出生點，
 // 大亂鬥重生也會直接出現在最安全的出生點，不會先站在死亡地點再瞬移。
+// 超狂暴機器人來襲：4–8 人可調，開局由伺服器抽一人當 Boss（聚光燈
+// 動畫在前端播），Boss 血量 2000–4000（每多一人 +500），專屬
+// 168×168 超大地圖；一人一條命、死亡不重生。獵人擊倒 Boss 獲勝，
+// Boss 把獵人全滅或撐滿 5 分鐘獲勝。Boss 跑速更快、攻擊附帶周圍
+// 360° 衝擊波、擊殺特寫拍機器人臉部（前端實作）。Boss 另有 500
+// 護盾（淺橙色網格，前端實作）：護盾還在時打他不扣血，護盾一破
+// 之後打他兩倍傷害，並進入 3 秒「對手護盾崩潰」（速度減半、受 4
+// 倍傷害，前端提示「趁現在趕快攻擊吧」）；崩潰結束後再過 5 秒，
+// 護盾恢復 500（伺服器權威，同步／讀取狀態時懶結算）；
+// 血量低於 500 進狂暴模式（跑速兩倍、攻擊濺射、紅眼發光），還會
+// 朝地圖隨機位置發射 6–7 顆飛彈（伺服器蓋章同步全房間）。
 // 房間狀態存在記憶體裡：伺服器重啟或免費主機休眠喚醒後，舊房間會消失，
 // 重新開房即可。累積戰績同樣存在記憶體，重啟後歸零。
 "use strict";
@@ -33,25 +44,125 @@ const MAPS = [
   { id: "sky-ring", width: 88, depth: 56 },
   { id: "aurora-lab", width: 70, depth: 70 },
   { id: "rift-fortress", width: 96, depth: 96 },
+  { id: "boss-colosseum", width: 168, depth: 168 },
 ];
 const MODES = [
   { id: "1v1", label: "1 VS 1 決鬥", totalPlayers: 2, teamSize: 1, targetKills: 1, matchSeconds: 90, seriesWins: 3 },
   { id: "2v2", label: "2 VS 2 雙人小隊", totalPlayers: 4, teamSize: 2, targetKills: 2, matchSeconds: 120, seriesWins: 3 },
   { id: "3v3", label: "3 VS 3 三人小隊", totalPlayers: 6, teamSize: 3, targetKills: 3, matchSeconds: 150, seriesWins: 3 },
   { id: "ffa7", label: "7 人大亂鬥", totalPlayers: 7, teamSize: 0, targetKills: 15, matchSeconds: 360, seriesWins: 0 },
+  // totalPlayers is only the hard cap; the host picks 4-8 per room.
+  { id: "boss", label: "超狂暴機器人來襲", totalPlayers: 8, teamSize: 0, targetKills: 1, matchSeconds: 300, seriesWins: 0, kind: "boss" },
 ];
 const PREP_SECONDS = 4;
+const FFA_START_DELAY_SECONDS = 2.2;
+const BOSS_MAP_ID = "boss-colosseum";
+const BOSS_MIN_PLAYERS = 4;
+const BOSS_MAX_PLAYERS = 8;
+const BOSS_DEFAULT_PLAYERS = 6;
+// Spotlight draw (3.4s) + armor-drop transform (5.9s: giant mech
+// armor falls from the sky onto the chosen player, twitching and
+// short-circuiting, bowed head, slow raise, red eyes ignite):
+// combat and the match clock only start after the opening ceremony.
+const BOSS_INTRO_SECONDS = 3.4 + 5.9;
+// 500 shield absorbs every hit before HP moves; once broken, damage
+// reaching HP is doubled. Right after the break, 3s of shield
+// collapse (對手護盾崩潰): half run speed (client) and defense
+// halved again = 4x taken. 5s after the collapse ends, the shield
+// restores to the full 500 and must be broken again.
+const BOSS_SHIELD = 500;
+const BOSS_BROKEN_DAMAGE_MULT = 2;
+const BOSS_BROKEN_FORM_SECONDS = 3;
+const BOSS_BROKEN_FORM_DAMAGE_MULT = 4;
+const BOSS_SHIELD_RESTORE_SECONDS = 5;
+// Enrage below 500 HP: double run speed, splash, glowing red eyes
+// (client) plus a 6-7 missile barrage at random arena positions.
+const BOSS_ENRAGE_HP = 500;
+const BOSS_MISSILE_MIN = 6;
+const BOSS_MISSILE_MAX = 7;
+function applyBossShieldDamage(hp, shield, dmg, brokenForm) {
+  const raw = Math.max(0, dmg);
+  const shieldBefore = Math.max(0, shield);
+  const absorbed = Math.min(shieldBefore, raw);
+  const overflow = raw - absorbed;
+  // The breaking hit's overflow lands at the plain post-break double;
+  // the 4x broken-form window starts right after it.
+  const mult = shieldBefore > 0 ? BOSS_BROKEN_DAMAGE_MULT
+    : brokenForm ? BOSS_BROKEN_FORM_DAMAGE_MULT : BOSS_BROKEN_DAMAGE_MULT;
+  const hpDamage = overflow * mult;
+  return {
+    hp: Math.max(0, hp - hpDamage),
+    shield: shieldBefore - absorbed,
+    shieldDamage: absorbed,
+    hpDamage,
+    brokeShield: shieldBefore > 0 && shieldBefore - absorbed <= 0,
+  };
+}
+// Lazy shield restore: bossBrokenUntil stamps the collapse end, so
+// the shield comes back at bossBrokenUntil + 5s. Checked on every
+// state read and before hit/barrage settlement, so a plain sync poll
+// restores it even if nobody is shooting. Dead boss / finished match
+// (transition pending) never restores.
+function maybeRestoreBossShield(room, now = Date.now()) {
+  if (!room || room.modeId !== "boss" || room.status !== "playing" ||
+      room.transitionAt !== null || room.bossBrokenUntil == null) return false;
+  if (now < room.bossBrokenUntil + BOSS_SHIELD_RESTORE_SECONDS * 1000) {
+    return false;
+  }
+  const boss = room.players.find((p) => p.playerId === room.bossId);
+  if (!boss || boss.alive !== 1 || boss.hp <= 0 || (boss.shield || 0) > 0) {
+    return false;
+  }
+  boss.shield = BOSS_SHIELD;
+  room.bossBrokenUntil = null;
+  room.updatedAt = now;
+  return true;
+}
 const DEATH_ANIMATION_SECONDS = 2.6;
 const DEATH_CINEMATIC_SECONDS = 2.6 + 6.5;
 const BOT_NAMES = ["夜梟", "鐵壁", "疾風", "獵隼", "斷罪", "零式", "狂嵐"];
-const BOT_WEAPONS = ["burst", "smg", "launcher", "rail", "lmg", "dmr", "ar"];
+const BOT_WEAPONS = ["plasma", "scatter", "rocket", "boltgun", "minigun", "autoshot", "ar"];
 
 const mapById = (id) => MAPS.find((m) => m.id === id) || MAPS[2];
 const modeById = (id) => MODES.find((m) => m.id === id) || MODES[3];
 const seriesRounds = (mode) => (mode.seriesWins > 0 ? mode.seriesWins * 2 - 1 : 0);
+const isBossMode = (mode) => mode.kind === "boss";
+function clampBossPlayerCount(n) {
+  if (!n || !Number.isFinite(n)) return BOSS_DEFAULT_PLAYERS;
+  return Math.max(BOSS_MIN_PLAYERS, Math.min(BOSS_MAX_PLAYERS, Math.round(n)));
+}
+// 4 players = 2000 HP, 8 = 4000, evenly split: +500 per extra player.
+const bossHpForPlayers = (count) => clampBossPlayerCount(count) * 500;
+const modeCapacity = (mode, playerCount) =>
+  isBossMode(mode) ? clampBossPlayerCount(playerCount) : mode.totalPlayers;
+const roomCapacity = (room, mode) => modeCapacity(mode, room.playerCount);
+/**
+ * Boss mode always plays on its giant dedicated map with a host-chosen
+ * 4-8 roster; the dedicated map never leaks into regular modes.
+ */
+function resolveConfig(mapId, modeId, playerCount) {
+  const mode = modeById(modeId);
+  if (isBossMode(mode)) {
+    return { map: mapById(BOSS_MAP_ID), mode, playerCount: clampBossPlayerCount(playerCount) };
+  }
+  return {
+    map: mapById(mapId === BOSS_MAP_ID ? "neon-forge" : mapId),
+    mode, playerCount: 0,
+  };
+}
 
-function spawnFor(map, mode, team, slot) {
+function spawnFor(map, mode, team, slot, playerCount) {
   const halfW = map.width / 2, halfD = map.depth / 2;
+  if (isBossMode(mode)) {
+    // Everyone lines up in a ring on the central plaza facing the
+    // middle, so the opening spotlight can sweep across the whole
+    // roster and land on the chosen boss. Respawn reuses the ring.
+    const ringRadius = Math.min(halfW, halfD) * 0.19;
+    const angle = (slot / clampBossPlayerCount(playerCount)) * Math.PI * 2 - Math.PI / 2;
+    const x = Math.cos(angle) * ringRadius;
+    const z = Math.sin(angle) * ringRadius;
+    return [x, 0, z, Math.atan2(x, z)];
+  }
   if (mode.teamSize > 0) {
     const side = team === 1 ? 1 : -1;
     // Cap at 12: at 13 the outer 3v3 spawns landed inside arena
@@ -69,13 +180,13 @@ function spawnFor(map, mode, team, slot) {
   const insetX = halfW - 6, insetZ = halfD - 6;
   const points = [
     [-insetX, -insetZ], [insetX, -insetZ], [-insetX, insetZ], [insetX, insetZ],
-    [0, -halfD + 5], [0, halfD - 5], [-halfW + 5, 0],
+    [0, -halfD + 5], [0, halfD - 5], [-halfW + 5, 0], [halfW - 5, 0],
   ];
   const point = points[((slot % points.length) + points.length) % points.length] || [0, 0];
   return [point[0], 0, point[1], Math.atan2(point[0], point[1])];
 }
-const spawnValues = (map, mode, team, slot) => {
-  const s = spawnFor(map, mode, team, slot);
+const spawnValues = (map, mode, team, slot, playerCount) => {
+  const s = spawnFor(map, mode, team, slot, playerCount);
   return { x: s[0], y: s[1], z: s[2], yaw: s[3], pitch: 0 };
 };
 
@@ -86,20 +197,21 @@ const spawnValues = (map, mode, team, slot) => {
  * own, other players first saw the respawned player standing at their
  * death spot, then teleporting (or gliding) to the real spawn.
  */
-function safestSpawnValues(map, mode, player, players) {
+function safestSpawnValues(map, mode, player, players, playerCount) {
   const team = normalizedTeam(mode, player.team);
-  const slots = mode.teamSize > 0 ? mode.teamSize : mode.totalPlayers;
-  let best = spawnValues(map, mode, team, 0);
+  const slots = isBossMode(mode) ? clampBossPlayerCount(playerCount)
+    : mode.teamSize > 0 ? mode.teamSize : mode.totalPlayers;
+  let best = spawnValues(map, mode, team, 0, playerCount);
   let bestScore = -Infinity;
   for (let slot = 0; slot < slots; slot++) {
-    const spawn = spawnFor(map, mode, team, slot);
+    const spawn = spawnFor(map, mode, team, slot, playerCount);
     let nearestEnemy = Infinity;
     let nearestAnyone = Infinity;
     for (const other of players) {
       if (other.playerId === player.playerId || other.alive !== 1) continue;
       const d = Math.hypot(spawn[0] - other.x, spawn[2] - other.z);
       nearestAnyone = Math.min(nearestAnyone, d);
-      const isEnemy = mode.teamSize > 0
+      const isEnemy = mode.teamSize > 0 || isBossMode(mode)
         ? normalizedTeam(mode, other.team) !== team
         : true;
       if (isEnemy) nearestEnemy = Math.min(nearestEnemy, d);
@@ -146,7 +258,7 @@ const makeId = () => crypto.randomBytes(9).toString("base64url");
 function newPlayer(fields) {
   return Object.assign({
     seq: nextPlayerSeq++, token: "", weapon: "ar", isBot: 0, team: -1, color: 0,
-    x: 0, y: 0, z: 0, yaw: 0, pitch: 0, hp: 100, kills: 0, deaths: 0,
+    x: 0, y: 0, z: 0, yaw: 0, pitch: 0, hp: 100, shield: 0, kills: 0, deaths: 0,
     roundKills: 0, roundDeaths: 0, alive: 1, firing: 0, respawnAt: null,
     updatedAt: Date.now(),
   }, fields);
@@ -158,8 +270,11 @@ function colorFor(mode, team, slot) {
   }
   return ((slot % 7) + 7) % 7;
 }
-const normalizedTeam = (mode, team) => (mode.teamSize > 0 ? (team === 1 ? 1 : 0) : -1);
+const normalizedTeam = (mode, team) =>
+  isBossMode(mode) ? (team === 1 ? 1 : 0)
+  : mode.teamSize > 0 ? (team === 1 ? 1 : 0) : -1;
 function assignTeam(mode, players) {
+  if (isBossMode(mode)) return 0; // boss is drawn at match start
   if (mode.teamSize <= 0) return -1;
   const humans = players.filter((p) => p.isBot === 0);
   const counts = [0, 0];
@@ -179,7 +294,8 @@ const toPlayer = (p) => ({
   // high-frequency sync response as small as possible.
   x: round3(p.x), y: round3(p.y), z: round3(p.z),
   yaw: round3(p.yaw), pitch: round3(p.pitch),
-  hp: p.hp, kills: p.kills, deaths: p.deaths, roundKills: p.roundKills,
+  hp: p.hp, shield: p.shield || 0, kills: p.kills, deaths: p.deaths,
+  roundKills: p.roundKills,
   roundDeaths: p.roundDeaths, alive: p.alive === 1, firing: p.firing === 1,
 });
 
@@ -193,12 +309,15 @@ function roomState(code, playerId, myToken = "", matchedExisting = false, includ
       ok: false, error: "找不到這個房間代碼", code, playerId, myToken, hostId: "",
       status: "missing", mapId: "neon-forge", modeId: "ffa7",
       visibility: "private", invites: [], matchedExisting: false, totalPlayers: 7,
+      playerCount: 0, bossId: "", bossMaxHp: 0, bossBrokenUntil: null,
+      bossBarrageAt: null, bossBarrageSeed: 0, bossBarrageCount: 0,
       teamSize: 0, targetKills: 15, matchSeconds: 360, startedAt: null, seriesWins: 0,
       roundWins: [0, 0], roundNumber: 1, lastRoundWinner: -1, transitionAt: null,
       transitionKind: "", lastKillerId: "", lastVictimId: "", lastKillWeapon: "",
       lastKillHead: false, lastKillDamage: 0, lastDeathAt: null, players: [],
     };
   }
+  maybeRestoreBossShield(room);
   const map = mapById(room.mapId), mode = modeById(room.modeId);
   return {
     ok: true, error: null, code, playerId, myToken, hostId: room.hostId,
@@ -208,7 +327,14 @@ function roomState(code, playerId, myToken = "", matchedExisting = false, includ
     // holding the code could read an invited name and join under it.
     invites: includeInvites ? [...(room.invites || [])] : [],
     matchedExisting: matchedExisting === true,
-    totalPlayers: mode.totalPlayers, teamSize: mode.teamSize,
+    totalPlayers: roomCapacity(room, mode),
+    playerCount: isBossMode(mode) ? clampBossPlayerCount(room.playerCount) : 0,
+    bossId: room.bossId || "", bossMaxHp: room.bossMaxHp || 0,
+    bossBrokenUntil: room.bossBrokenUntil ?? null,
+    bossBarrageAt: room.bossBarrageAt ?? null,
+    bossBarrageSeed: room.bossBarrageSeed || 0,
+    bossBarrageCount: room.bossBarrageCount || 0,
+    teamSize: mode.teamSize,
     targetKills: room.targetKills, matchSeconds: mode.matchSeconds,
     startedAt: room.startedAt, seriesWins: mode.seriesWins,
     roundWins: [room.roundWins0, room.roundWins1], roundNumber: room.roundNumber,
@@ -228,12 +354,15 @@ function resetSeriesFields(room) {
     roundWins0: 0, roundWins1: 0, roundNumber: 1, lastRoundWinner: -1,
     transitionAt: null, transitionKind: "", lastKillerId: "", lastVictimId: "",
     lastKillWeapon: "", lastKillHead: 0, lastKillDamage: 0, lastDeathAt: null,
+    bossBrokenUntil: null, bossBarrageAt: null,
+    bossBarrageSeed: 0, bossBarrageCount: 0,
   });
 }
-function resetPlayerForRound(p, map, mode, team, slot) {
+function resetPlayerForRound(p, map, mode, team, slot, playerCount, hp = 100, shield = 0) {
   Object.assign(p, {
-    team, color: colorFor(mode, team, slot), hp: 100, alive: 1, firing: 0,
-    respawnAt: null, ...spawnValues(map, mode, team, slot), updatedAt: Date.now(),
+    team, color: colorFor(mode, team, slot), hp, shield, alive: 1, firing: 0,
+    respawnAt: null, ...spawnValues(map, mode, team, slot, playerCount),
+    updatedAt: Date.now(),
   });
 }
 
@@ -248,22 +377,26 @@ function authCaller(room, playerId, token) {
   return caller;
 }
 
-function createRoomInternal({ name, weapon, map, mode, visibility }) {
+function createRoomInternal({ name, weapon, map, mode, visibility, playerCount }) {
   let code = makeCode();
   for (let i = 0; i < 10 && rooms.has(code); i++) code = makeCode();
   const playerId = makeId(), token = makeId() + makeId();
-  const team = mode.teamSize > 0 ? 0 : -1;
+  const team = mode.teamSize > 0 || isBossMode(mode) ? 0 : -1;
   const room = {
     code, hostId: playerId, status: "lobby", targetKills: mode.targetKills,
     mapId: map.id, modeId: mode.id,
     visibility: visibility === "public" ? "public" : "private",
+    playerCount: isBossMode(mode) ? clampBossPlayerCount(playerCount) : 0,
+    bossId: "",
+    bossMaxHp: isBossMode(mode) ? bossHpForPlayers(playerCount) : 0,
     invites: [], startedAt: null,
     createdAt: Date.now(), updatedAt: Date.now(), players: [],
   };
   resetSeriesFields(room);
   room.players.push(newPlayer({
     playerId, token, name, weapon, isBot: 0,
-    team, color: colorFor(mode, team, 0), ...spawnValues(map, mode, team, 0),
+    team, color: colorFor(mode, team, 0),
+    ...spawnValues(map, mode, team, 0, room.playerCount),
   }));
   rooms.set(code, room);
   return roomState(code, playerId, token, false, true);
@@ -282,15 +415,17 @@ function joinRoomInternal(room, { name, weapon }, matchedExisting = false) {
     return fail(code, "", "這是指定玩家房間，你的名字不在邀請名單上，請用房主邀請的名字加入");
   }
   const humans = room.players.filter((p) => p.isBot === 0);
-  if (humans.length >= mode.totalPlayers) {
-    return fail(code, "", `房間已滿（${mode.label}，共 ${mode.totalPlayers} 人）`);
+  const capacity = roomCapacity(room, mode);
+  if (humans.length >= capacity) {
+    return fail(code, "", `房間已滿（${mode.label}，共 ${capacity} 人）`);
   }
   const playerId = makeId(), token = makeId() + makeId();
   const team = assignTeam(mode, room.players);
   const slot = slotFor(mode, room.players, team);
   room.players.push(newPlayer({
     playerId, token, name, weapon, isBot: 0, team,
-    color: colorFor(mode, team, slot), ...spawnValues(map, mode, team, slot),
+    color: colorFor(mode, team, slot),
+    ...spawnValues(map, mode, team, slot, room.playerCount),
   }));
   room.updatedAt = Date.now();
   return roomState(code, playerId, token, matchedExisting);
@@ -332,11 +467,12 @@ const actions = {
   },
 
   createRoom(args) {
+    const { map, mode, playerCount } = resolveConfig(
+      str(args.mapId, 32), str(args.modeId, 32), num(args.playerCount) || undefined);
     return createRoomInternal({
       name: str(args.name, 12).trim() || "裂空者",
       weapon: str(args.weapon, 16) || "ar",
-      map: mapById(str(args.mapId, 32)),
-      mode: modeById(str(args.modeId, 32)),
+      map, mode, playerCount,
       visibility: args.visibility === "public" ? "public" : "private",
     });
   },
@@ -354,15 +490,18 @@ const actions = {
   quickMatch(args) {
     const name = str(args.name, 12).trim() || "裂空者";
     const weapon = str(args.weapon, 16) || "ar";
-    const map = mapById(str(args.mapId, 32));
-    const mode = modeById(str(args.modeId, 32));
+    const { map, mode, playerCount } = resolveConfig(
+      str(args.mapId, 32), str(args.modeId, 32), num(args.playerCount) || undefined);
     const now = Date.now();
     const candidates = [];
     for (const room of rooms.values()) {
       if (room.status !== "lobby" || room.visibility !== "public" ||
           room.modeId !== mode.id) continue;
+      // Boss mode: only match the exact roster size the player chose.
+      if (isBossMode(mode) &&
+          clampBossPlayerCount(room.playerCount) !== playerCount) continue;
       const humans = room.players.filter((pl) => pl.isBot === 0);
-      if (humans.length === 0 || humans.length >= mode.totalPlayers) continue;
+      if (humans.length === 0 || humans.length >= roomCapacity(room, mode)) continue;
       // Only match into rooms whose host is still in the lobby
       // (the lobby polls syncRoom, keeping the host row fresh).
       const host = humans.find((pl) => pl.playerId === room.hostId);
@@ -382,7 +521,7 @@ const actions = {
     }
     // Nobody waiting: open a public room so the next quick-match
     // player lands here.
-    return createRoomInternal({ name, weapon, map, mode, visibility: "public" });
+    return createRoomInternal({ name, weapon, map, mode, playerCount, visibility: "public" });
   },
 
   setRoomVisibility(args) {
@@ -437,26 +576,47 @@ const actions = {
     if (room.hostId !== playerId) return fail(code, playerId, "只有房主可以開始比賽");
     const map = mapById(room.mapId), mode = modeById(room.modeId);
     const humans = room.players.filter((p) => p.isBot === 0);
-    if (humans.length > mode.totalPlayers) return fail(code, playerId, `真人數超過 ${mode.label} 上限`);
+    const capacity = roomCapacity(room, mode);
+    if (humans.length > capacity) {
+      return fail(code, playerId, `真人數超過 ${mode.label} 上限（${capacity} 人）`);
+    }
+    // 超狂暴機器人來襲: the spotlight draw happens here, once, on the
+    // server — uniformly random over the full roster (humans + the AI
+    // about to fill the room), so every client animates the same pick.
+    const bossMode = isBossMode(mode);
+    const playerCount = bossMode ? capacity : 0;
+    const bossMaxHp = bossMode ? bossHpForPlayers(playerCount) : 0;
+    const rosterIds = [
+      ...humans.map((p) => p.playerId),
+      ...Array.from({ length: capacity - humans.length }, (_, i) => `bot-${i}`),
+    ];
+    const bossId = bossMode
+      ? rosterIds[crypto.randomInt(rosterIds.length)] || "" : "";
 
     room.players = humans; // 移除舊 AI
     const teamCounts = [0, 0];
     let ffaSlot = 0;
     for (const p of humans) {
-      const team = normalizedTeam(mode, p.team);
-      const slot = team >= 0 ? teamCounts[team]++ : ffaSlot++;
+      const isBoss = bossMode && p.playerId === bossId;
+      const team = bossMode ? (isBoss ? 1 : 0) : normalizedTeam(mode, p.team);
+      const slot = bossMode ? ffaSlot++
+        : team >= 0 ? teamCounts[team]++ : ffaSlot++;
       Object.assign(p, { kills: 0, deaths: 0, roundKills: 0, roundDeaths: 0 });
-      resetPlayerForRound(p, map, mode, team, slot);
+      resetPlayerForRound(p, map, mode, team, slot, playerCount,
+        isBoss ? bossMaxHp : 100, isBoss ? BOSS_SHIELD : 0);
     }
     let botIndex = 0;
     const addBot = (team, slot) => {
       const i = botIndex++;
+      const isBoss = bossMode && `bot-${i}` === bossId;
       room.players.push(newPlayer({
         playerId: `bot-${i}`,
         name: BOT_NAMES[(humans.length + i) % BOT_NAMES.length] || `AI-${i}`,
         weapon: BOT_WEAPONS[i % BOT_WEAPONS.length] || "ar",
-        isBot: 1, team, color: colorFor(mode, team, slot),
-        ...spawnValues(map, mode, team, slot),
+        isBot: 1, team: bossMode ? (isBoss ? 1 : 0) : team,
+        color: colorFor(mode, team, slot),
+        hp: isBoss ? bossMaxHp : 100, shield: isBoss ? BOSS_SHIELD : 0,
+        ...spawnValues(map, mode, team, slot, playerCount),
       }));
     };
     if (mode.teamSize > 0) {
@@ -464,13 +624,22 @@ const actions = {
         for (let slot = teamCounts[team]; slot < mode.teamSize; slot++) addBot(team, slot);
       }
     } else {
-      for (let slot = humans.length; slot < mode.totalPlayers; slot++) addBot(-1, slot);
+      for (let slot = humans.length; slot < capacity; slot++) {
+        addBot(bossMode ? 0 : -1, slot);
+      }
     }
     room.status = "playing";
     room.targetKills = mode.targetKills;
+    room.playerCount = playerCount;
+    room.bossId = bossId;
+    room.bossMaxHp = bossMaxHp;
     resetSeriesFields(room);
-    // 系列賽每場開頭都有準備倒數；大亂鬥直接開始。
-    room.startedAt = Date.now() + (mode.seriesWins > 0 ? PREP_SECONDS * 1000 : 0);
+    // Shared countdown clock so everyone leaves spawn together: boss
+    // mode gets the spotlight+transform ceremony, series modes the
+    // preparation countdown, FFA a short delay covering lobby polls.
+    room.startedAt = Date.now() + (bossMode ? BOSS_INTRO_SECONDS
+      : mode.seriesWins > 0 ? PREP_SECONDS
+      : FFA_START_DELAY_SECONDS) * 1000;
     room.updatedAt = Date.now();
     return roomState(code, playerId, "", false, true);
   },
@@ -483,11 +652,13 @@ const actions = {
     if (!authCaller(room, playerId, str(args.token, 80))) return fail(code, playerId, "身分驗證失敗");
     if (room.hostId !== playerId) return fail(code, playerId, "只有房主可以切換地圖與模式");
     if (room.status === "playing") return fail(code, playerId, "比賽進行中不能切換地圖與模式");
-    const map = mapById(str(args.mapId, 32));
-    const mode = modeById(str(args.modeId, 32));
+    const { map, mode, playerCount } = resolveConfig(
+      str(args.mapId, 32), str(args.modeId, 32), num(args.playerCount) || undefined);
     const humans = room.players.filter((p) => p.isBot === 0);
-    if (humans.length > mode.totalPlayers) {
-      return fail(code, playerId, `目前有 ${humans.length} 名真人，超過 ${mode.label} 上限`);
+    const capacity = modeCapacity(mode, playerCount);
+    if (humans.length > capacity) {
+      return fail(code, playerId,
+        `目前有 ${humans.length} 名真人，超過 ${mode.label} 上限（${capacity} 人），請先提高人數或換模式`);
     }
     room.players = humans;
     const ordered = [
@@ -496,15 +667,18 @@ const actions = {
     ];
     const teamCounts = [0, 0];
     ordered.forEach((p, i) => {
-      const team = mode.teamSize > 0 ? i % 2 : -1;
-      const slot = team >= 0 ? teamCounts[team]++ : i;
+      const team = isBossMode(mode) ? 0 : mode.teamSize > 0 ? i % 2 : -1;
+      const slot = mode.teamSize > 0 ? teamCounts[team]++ : i;
       Object.assign(p, { kills: 0, deaths: 0, roundKills: 0, roundDeaths: 0 });
-      resetPlayerForRound(p, map, mode, team, slot);
+      resetPlayerForRound(p, map, mode, team, slot, playerCount);
     });
     room.status = "lobby";
     room.mapId = map.id;
     room.modeId = mode.id;
     room.targetKills = mode.targetKills;
+    room.playerCount = playerCount;
+    room.bossId = "";
+    room.bossMaxHp = isBossMode(mode) ? bossHpForPlayers(playerCount) : 0;
     room.startedAt = null;
     resetSeriesFields(room);
     room.updatedAt = Date.now();
@@ -543,6 +717,9 @@ const actions = {
     // gates below still protect their spawns.
     const inGame = args.inGame !== false;
 
+    // A due shield restore lands before any hit in this batch, so a
+    // shot fired after the restore hits the shield, not bare HP.
+    if (live) maybeRestoreBossShield(room, now);
     const hits = live && Array.isArray(args.hits) ? args.hits.slice(0, 40) : [];
     for (const hit of hits) {
       if (!hit || typeof hit !== "object") continue;
@@ -550,21 +727,41 @@ const actions = {
       const shooter = byId.get(str(hit.shooterId, 40));
       if (!target || !shooter || target.alive !== 1 || shooter.alive !== 1 ||
           shooter === target) continue;
-      if (mode.teamSize > 0 &&
+      if ((mode.teamSize > 0 || isBossMode(mode)) &&
           normalizedTeam(mode, shooter.team) === normalizedTeam(mode, target.team)) continue;
       const shooterOwned = shooter.playerId === playerId ||
         (room.hostId === playerId && shooter.isBot === 1);
       if (!shooterOwned) continue;
-      const dmg = Math.round(Math.max(0, Math.min(300, num(hit.dmg))));
-      target.hp = Math.max(0, target.hp - dmg);
+      const dmg = Math.round(Math.max(0, Math.min(600, num(hit.dmg))));
+      // Boss shield rule (authoritative here): the 500 shield absorbs
+      // every hit before HP moves; once it breaks, damage reaching HP
+      // is doubled, and 4x during the 3s shield-collapse window.
+      const targetIsBoss = isBossMode(mode) && target.playerId === room.bossId;
+      const settled = targetIsBoss
+        ? applyBossShieldDamage(target.hp, target.shield || 0, dmg,
+            room.bossBrokenUntil !== null && now < room.bossBrokenUntil)
+        : null;
+      if (settled) {
+        target.hp = settled.hp;
+        target.shield = settled.shield;
+        if (settled.brokeShield) {
+          // Shield collapse starts now; stamped on the room so every
+          // client (and later hits in this batch) agree on the window.
+          // Clients derive the restore moment as this stamp + 5s.
+          room.bossBrokenUntil = now + BOSS_BROKEN_FORM_SECONDS * 1000;
+        }
+      } else {
+        target.hp = Math.max(0, target.hp - dmg);
+      }
       if (target.hp <= 0) {
         target.alive = 0;
         target.firing = 0;
         target.deaths += 1;
         target.roundDeaths += 1;
-        // 系列賽一命制：死者等下一場準備倒數，不在本場重生。
-        // 大亂鬥：真人看完死亡動畫＋回放才重生，AI 只等倒下動畫。
-        target.respawnAt = mode.seriesWins > 0 ? null
+        // 系列賽與 Boss 模式都是一人一條命：死者不重生（Boss 模式
+        // 死後觀戰存活獵人）。大亂鬥：真人看完死亡動畫＋回放才重生，
+        // AI 只等倒下動畫。
+        target.respawnAt = mode.seriesWins > 0 || isBossMode(mode) ? null
           : now + (target.isBot === 1 ? DEATH_ANIMATION_SECONDS : DEATH_CINEMATIC_SECONDS) * 1000;
         shooter.kills += 1;
         shooter.roundKills += 1;
@@ -572,7 +769,7 @@ const actions = {
         room.lastVictimId = target.playerId;
         room.lastKillWeapon = str(hit.weapon, 16) || shooter.weapon;
         room.lastKillHead = hit.head ? 1 : 0;
-        room.lastKillDamage = dmg;
+        room.lastKillDamage = settled ? Math.round(settled.hpDamage) : dmg;
         room.lastDeathAt = now;
         lastKillChanged = true;
       }
@@ -580,10 +777,11 @@ const actions = {
 
     // 大亂鬥重生計時。伺服器選最安全的出生點並與復活同時寫入，
     // 所有人看到的都是直接出現在出生點，不會先站在死亡地點。
-    if (live && mode.seriesWins === 0) {
+    if (live && mode.seriesWins === 0 && !isBossMode(mode)) {
       for (const p of players) {
-        if (p.alive === 0 && p.respawnAt !== null && p.respawnAt <= now) {
-          const spawn = safestSpawnValues(map, mode, p, players);
+        if (p.alive === 0 && p.playerId !== room.bossId &&
+            p.respawnAt !== null && p.respawnAt <= now) {
+          const spawn = safestSpawnValues(map, mode, p, players, room.playerCount);
           Object.assign(p, {
             alive: 1, hp: 100, firing: 0, respawnAt: null, ...spawn,
           });
@@ -663,7 +861,34 @@ const actions = {
         now - room.startedAt >= mode.matchSeconds * 1000;
       const cinematicEndsAt = room.lastDeathAt
         ? room.lastDeathAt + DEATH_CINEMATIC_SECONDS * 1000 + 350 : 0;
-      if (mode.seriesWins > 0) {
+      if (isBossMode(mode)) {
+        // One life each. Hunters win when the boss falls (or leaves);
+        // the boss wins by wiping out every hunter or surviving the
+        // full five minutes.
+        const boss = players.find((p) => p.playerId === room.bossId);
+        const bossDown = !boss || boss.alive !== 1;
+        const huntersAlive = players.filter(
+          (p) => p.playerId !== room.bossId && p.alive === 1).length;
+        const huntersWiped = huntersAlive === 0;
+        if (bossDown || huntersWiped || timeUp) {
+          const winner = bossDown ? 0 : 1;
+          // A wiped squad waits for the final hunter's death replay
+          // and boss face close-up. A fallen boss goes straight to
+          // its explosion ending instead of waiting out a replay.
+          const transitionAtMs = bossDown
+            ? now
+            : huntersWiped && lastKillChanged
+              ? now + DEATH_CINEMATIC_SECONDS * 1000 + 350
+              : Math.max(now, cinematicEndsAt);
+          room.lastRoundWinner = winner;
+          if (transitionAtMs > now + 75) {
+            room.transitionAt = transitionAtMs;
+            room.transitionKind = "finished";
+          } else {
+            room.status = "finished";
+          }
+        }
+      } else if (mode.seriesWins > 0) {
         const aliveCounts = [0, 0], aliveHp = [0, 0], roundScores = [0, 0];
         const totalKills = [0, 0], totalDeaths = [0, 0];
         for (const p of players) {
@@ -729,6 +954,40 @@ const actions = {
 
     room.updatedAt = now;
     return roomState(code, playerId, "", false, room.hostId === playerId);
+  },
+
+  bossBarrage(args) {
+    // 狂暴模式特殊招：血量低於 500 的 Boss（或房主代 AI Boss）發射
+    // 6–7 顆飛彈到地圖隨機位置，伺服器蓋章時間與種子同步全房間。
+    const code = str(args.code, 8).toUpperCase();
+    const playerId = str(args.playerId, 40);
+    const room = rooms.get(code);
+    if (!room) return roomState(code, playerId);
+    if (!authCaller(room, playerId, str(args.token, 80))) return fail(code, playerId, "身分驗證失敗");
+    const mode = modeById(room.modeId);
+    const boss = room.players.find((p) => p.playerId === room.bossId);
+    const now = Date.now();
+    const live = room.status === "playing" && room.startedAt !== null &&
+      now >= room.startedAt && room.transitionAt === null;
+    const authorized = playerId === room.bossId ||
+      (room.hostId === playerId && boss && boss.isBot === 1);
+    // Enrage is HP-based (matches the client): a restored shield does
+    // not switch it off, so barrage stays legal below 500 HP.
+    if (live) maybeRestoreBossShield(room, now);
+    const enraged = !!boss && boss.alive === 1 && boss.hp < BOSS_ENRAGE_HP;
+    const cooledDown = room.bossBarrageAt == null ||
+      now - room.bossBarrageAt >= 9000;
+    if (!isBossMode(mode) || !live || !authorized || !enraged || !cooledDown) {
+      // Not a legal barrage right now; hand back current state so the
+      // caller resyncs its cooldown instead of erroring.
+      return roomState(code, playerId);
+    }
+    room.bossBarrageAt = now;
+    room.bossBarrageSeed = crypto.randomInt(2147483647);
+    room.bossBarrageCount = BOSS_MISSILE_MIN +
+      crypto.randomInt(BOSS_MISSILE_MAX - BOSS_MISSILE_MIN + 1);
+    room.updatedAt = now;
+    return roomState(code, playerId);
   },
 
   leaveRoom(args) {

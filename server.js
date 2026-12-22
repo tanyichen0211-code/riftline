@@ -8729,7 +8729,7 @@ var MIME = {
 var CORS = {
   "access-control-allow-origin": "*",
   "access-control-allow-methods": "GET, POST, OPTIONS",
-  "access-control-allow-headers": "content-type"
+  "access-control-allow-headers": "content-type, x-request-id"
 };
 function sendJson(req, res, status, body) {
   let buf = Buffer.from(JSON.stringify(body), "utf8");
@@ -8775,6 +8775,7 @@ function sendStatic(req, res, filePath, ext, content, cacheControl) {
   res.writeHead(200, headers);
   res.end(req.method === "HEAD" ? undefined : body);
 }
+var lastActionError = null;
 var server = import_node_http.default.createServer((req, res) => {
   req.on("error", () => {});
   res.on("error", () => {});
@@ -8789,7 +8790,7 @@ var server = import_node_http.default.createServer((req, res) => {
     return res.end();
   }
   if (url.pathname === "/healthz") {
-    return sendJson(req, res, 200, { ok: true, rooms: (tables.get("rooms") || []).length });
+    return sendJson(req, res, 200, { ok: true, version: "3.4", rooms: (tables.get("rooms") || []).length, accounts: (tables.get("accounts") || []).length, lastActionError });
   }
   if (url.pathname === "/actions" && req.method === "POST") {
     let size = 0;
@@ -8824,8 +8825,9 @@ var server = import_node_http.default.createServer((req, res) => {
         const data = await cfg.handler(ctx, args);
         return sendJson(req, res, 200, { data });
       } catch (err) {
+        lastActionError = { action: String(payload.action), name: String(err?.name || "Error"), message: String(err?.message || err).slice(0, 300), at: new Date().toISOString() };
         if (err?.name === "ZodError") {
-          return sendJson(req, res, 400, { error: "請求參數錯誤" });
+          return sendJson(req, res, 400, { error: "請求參數錯誤", detail: String(err?.message || "").slice(0, 500) });
         }
         console.error("action failed", payload.action, err);
         return sendJson(req, res, 500, { error: "伺服器發生錯誤，請稍後再試" });

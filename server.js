@@ -56,6 +56,7 @@ __export(exports_schema, {
 
 // entry.ts
 var import_node_http = __toESM(require("node:http"));
+var nodeCrypto = require("node:crypto");
 var import_node_fs = __toESM(require("node:fs"));
 var import_node_path = __toESM(require("node:path"));
 var import_node_zlib = __toESM(require("node:zlib"));
@@ -5849,7 +5850,7 @@ function creditDailyTarget(progress, runId, score) {
 // transfer-code.ts
 var TRANSFER_CODE_LENGTH = 16;
 var TRANSFER_CODE_ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
-function makeTransferCode(randomBytes = (n) => crypto.getRandomValues(new Uint8Array(n))) {
+function makeTransferCode(randomBytes = (n) => nodeCrypto.randomBytes(n)) {
   const bytes = randomBytes(TRANSFER_CODE_LENGTH);
   let code = "";
   for (let i = 0;i < TRANSFER_CODE_LENGTH; i++) {
@@ -7246,18 +7247,13 @@ function toAccountProfile(row) {
   };
 }
 function secureRoll() {
-  const bytes = new Uint32Array(1);
-  crypto.getRandomValues(bytes);
-  return (bytes[0] ?? 0) / 4294967296;
+  return nodeCrypto.randomBytes(4).readUInt32LE(0) / 4294967296;
 }
 async function hashToken(token) {
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token));
-  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  return nodeCrypto.createHash("sha256").update(token).digest("hex");
 }
 function makeSecret() {
-  const bytes = new Uint8Array(24);
-  crypto.getRandomValues(bytes);
-  return [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+  return nodeCrypto.randomBytes(24).toString("hex");
 }
 async function authedAccount(ctx, accountId, token) {
   if (!accountId || !token)

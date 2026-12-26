@@ -1,3 +1,4 @@
+var import_node_module = require("node:module");
 var __create = Object.create;
 var __getProtoOf = Object.getPrototypeOf;
 var __defProp = Object.defineProperty;
@@ -44,7 +45,289 @@ var __export = (target, all) => {
     });
 };
 
-// schema.ts
+// ../../../../ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/core/regexes.js
+var exports_regexes = {};
+__export(exports_regexes, {
+  base64: () => base64,
+  base64url: () => base64url,
+  bigint: () => bigint,
+  boolean: () => boolean,
+  browserEmail: () => browserEmail,
+  cidrv4: () => cidrv4,
+  cidrv6: () => cidrv6,
+  cuid: () => cuid,
+  cuid2: () => cuid2,
+  date: () => date,
+  datetime: () => datetime,
+  domain: () => domain,
+  duration: () => duration,
+  e164: () => e164,
+  email: () => email,
+  emoji: () => emoji,
+  extendedDuration: () => extendedDuration,
+  guid: () => guid,
+  hex: () => hex,
+  hostname: () => hostname,
+  html5Email: () => html5Email,
+  httpProtocol: () => httpProtocol,
+  idnEmail: () => idnEmail,
+  integer: () => integer,
+  ipv4: () => ipv4,
+  ipv6: () => ipv6,
+  ksuid: () => ksuid,
+  lowercase: () => lowercase,
+  mac: () => mac,
+  md5_base64: () => md5_base64,
+  md5_base64url: () => md5_base64url,
+  md5_hex: () => md5_hex,
+  nanoid: () => nanoid,
+  null: () => _null,
+  number: () => number,
+  rfc5322Email: () => rfc5322Email,
+  sha1_base64: () => sha1_base64,
+  sha1_base64url: () => sha1_base64url,
+  sha1_hex: () => sha1_hex,
+  sha256_base64: () => sha256_base64,
+  sha256_base64url: () => sha256_base64url,
+  sha256_hex: () => sha256_hex,
+  sha384_base64: () => sha384_base64,
+  sha384_base64url: () => sha384_base64url,
+  sha384_hex: () => sha384_hex,
+  sha512_base64: () => sha512_base64,
+  sha512_base64url: () => sha512_base64url,
+  sha512_hex: () => sha512_hex,
+  string: () => string,
+  time: () => time,
+  ulid: () => ulid,
+  undefined: () => _undefined,
+  unicodeEmail: () => unicodeEmail,
+  uppercase: () => uppercase,
+  uuid: () => uuid,
+  uuid4: () => uuid4,
+  uuid6: () => uuid6,
+  uuid7: () => uuid7,
+  xid: () => xid
+});
+
+// ../../../../ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/classic/schemas.js
+var exports_schemas2 = {};
+__export(exports_schemas2, {
+  ZodAny: () => ZodAny,
+  ZodArray: () => ZodArray,
+  ZodBase64: () => ZodBase64,
+  ZodBase64URL: () => ZodBase64URL,
+  ZodBigInt: () => ZodBigInt,
+  ZodBigIntFormat: () => ZodBigIntFormat,
+  ZodBoolean: () => ZodBoolean,
+  ZodCIDRv4: () => ZodCIDRv4,
+  ZodCIDRv6: () => ZodCIDRv6,
+  ZodCUID: () => ZodCUID,
+  ZodCUID2: () => ZodCUID2,
+  ZodCatch: () => ZodCatch,
+  ZodCodec: () => ZodCodec,
+  ZodCustom: () => ZodCustom,
+  ZodCustomStringFormat: () => ZodCustomStringFormat,
+  ZodDate: () => ZodDate,
+  ZodDefault: () => ZodDefault,
+  ZodDiscriminatedUnion: () => ZodDiscriminatedUnion,
+  ZodE164: () => ZodE164,
+  ZodEmail: () => ZodEmail,
+  ZodEmoji: () => ZodEmoji,
+  ZodEnum: () => ZodEnum,
+  ZodExactOptional: () => ZodExactOptional,
+  ZodFile: () => ZodFile,
+  ZodFunction: () => ZodFunction,
+  ZodGUID: () => ZodGUID,
+  ZodIPv4: () => ZodIPv4,
+  ZodIPv6: () => ZodIPv6,
+  ZodIntersection: () => ZodIntersection,
+  ZodJWT: () => ZodJWT,
+  ZodKSUID: () => ZodKSUID,
+  ZodLazy: () => ZodLazy,
+  ZodLiteral: () => ZodLiteral,
+  ZodMAC: () => ZodMAC,
+  ZodMap: () => ZodMap,
+  ZodNaN: () => ZodNaN,
+  ZodNanoID: () => ZodNanoID,
+  ZodNever: () => ZodNever,
+  ZodNonOptional: () => ZodNonOptional,
+  ZodNull: () => ZodNull,
+  ZodNullable: () => ZodNullable,
+  ZodNumber: () => ZodNumber,
+  ZodNumberFormat: () => ZodNumberFormat,
+  ZodObject: () => ZodObject,
+  ZodOptional: () => ZodOptional,
+  ZodPipe: () => ZodPipe,
+  ZodPrefault: () => ZodPrefault,
+  ZodPreprocess: () => ZodPreprocess,
+  ZodPromise: () => ZodPromise,
+  ZodReadonly: () => ZodReadonly,
+  ZodRecord: () => ZodRecord,
+  ZodSet: () => ZodSet,
+  ZodString: () => ZodString,
+  ZodStringFormat: () => ZodStringFormat,
+  ZodSuccess: () => ZodSuccess,
+  ZodSymbol: () => ZodSymbol,
+  ZodTemplateLiteral: () => ZodTemplateLiteral,
+  ZodTransform: () => ZodTransform,
+  ZodTuple: () => ZodTuple,
+  ZodType: () => ZodType,
+  ZodULID: () => ZodULID,
+  ZodURL: () => ZodURL,
+  ZodUUID: () => ZodUUID,
+  ZodUndefined: () => ZodUndefined,
+  ZodUnion: () => ZodUnion,
+  ZodUnknown: () => ZodUnknown,
+  ZodVoid: () => ZodVoid,
+  ZodXID: () => ZodXID,
+  ZodXor: () => ZodXor,
+  _ZodString: () => _ZodString,
+  _default: () => _default,
+  _function: () => _function,
+  any: () => any,
+  array: () => array,
+  base64: () => base642,
+  base64url: () => base64url2,
+  bigint: () => bigint2,
+  boolean: () => boolean2,
+  catch: () => _catch,
+  check: () => check,
+  cidrv4: () => cidrv42,
+  cidrv6: () => cidrv62,
+  codec: () => codec,
+  cuid: () => cuid3,
+  cuid2: () => cuid22,
+  custom: () => custom,
+  date: () => date3,
+  describe: () => describe2,
+  discriminatedUnion: () => discriminatedUnion,
+  e164: () => e1642,
+  email: () => email2,
+  emoji: () => emoji2,
+  enum: () => _enum,
+  exactOptional: () => exactOptional,
+  file: () => file,
+  float32: () => float32,
+  float64: () => float64,
+  function: () => _function,
+  guid: () => guid2,
+  hash: () => hash,
+  hex: () => hex2,
+  hostname: () => hostname2,
+  httpUrl: () => httpUrl,
+  instanceof: () => _instanceof,
+  int: () => int,
+  int32: () => int32,
+  int64: () => int64,
+  intersection: () => intersection,
+  invertCodec: () => invertCodec,
+  ipv4: () => ipv42,
+  ipv6: () => ipv62,
+  json: () => json,
+  jwt: () => jwt,
+  keyof: () => keyof,
+  ksuid: () => ksuid2,
+  lazy: () => lazy,
+  literal: () => literal,
+  looseObject: () => looseObject,
+  looseRecord: () => looseRecord,
+  mac: () => mac2,
+  map: () => map,
+  meta: () => meta2,
+  nan: () => nan,
+  nanoid: () => nanoid2,
+  nativeEnum: () => nativeEnum,
+  never: () => never,
+  nonoptional: () => nonoptional,
+  null: () => _null3,
+  nullable: () => nullable,
+  nullish: () => nullish2,
+  number: () => number2,
+  object: () => object,
+  optional: () => optional,
+  partialRecord: () => partialRecord,
+  pipe: () => pipe,
+  prefault: () => prefault,
+  preprocess: () => preprocess,
+  promise: () => promise,
+  readonly: () => readonly,
+  record: () => record,
+  refine: () => refine,
+  set: () => set,
+  strictObject: () => strictObject,
+  string: () => string2,
+  stringFormat: () => stringFormat,
+  stringbool: () => stringbool,
+  success: () => success,
+  superRefine: () => superRefine,
+  symbol: () => symbol,
+  templateLiteral: () => templateLiteral,
+  transform: () => transform,
+  tuple: () => tuple,
+  uint32: () => uint32,
+  uint64: () => uint64,
+  ulid: () => ulid2,
+  undefined: () => _undefined3,
+  union: () => union,
+  unknown: () => unknown,
+  url: () => url,
+  uuid: () => uuid2,
+  uuidv4: () => uuidv4,
+  uuidv6: () => uuidv6,
+  uuidv7: () => uuidv7,
+  void: () => _void2,
+  xid: () => xid2,
+  xor: () => xor
+});
+
+// ../../../../ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/classic/checks.js
+var exports_checks2 = {};
+__export(exports_checks2, {
+  endsWith: () => _endsWith,
+  gt: () => _gt,
+  gte: () => _gte,
+  includes: () => _includes,
+  length: () => _length,
+  lowercase: () => _lowercase,
+  lt: () => _lt,
+  lte: () => _lte,
+  maxLength: () => _maxLength,
+  maxSize: () => _maxSize,
+  mime: () => _mime,
+  minLength: () => _minLength,
+  minSize: () => _minSize,
+  multipleOf: () => _multipleOf,
+  negative: () => _negative,
+  nonnegative: () => _nonnegative,
+  nonpositive: () => _nonpositive,
+  normalize: () => _normalize,
+  overwrite: () => _overwrite,
+  positive: () => _positive,
+  property: () => _property,
+  regex: () => _regex,
+  size: () => _size,
+  slugify: () => _slugify,
+  startsWith: () => _startsWith,
+  toLowerCase: () => _toLowerCase,
+  toUpperCase: () => _toUpperCase,
+  trim: () => _trim,
+  uppercase: () => _uppercase
+});
+
+// ../../../../ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/classic/iso.js
+var exports_iso = {};
+__export(exports_iso, {
+  ZodISODate: () => ZodISODate,
+  ZodISODateTime: () => ZodISODateTime,
+  ZodISODuration: () => ZodISODuration,
+  ZodISOTime: () => ZodISOTime,
+  date: () => date2,
+  datetime: () => datetime2,
+  duration: () => duration2,
+  time: () => time2
+});
+
+// ../../../../ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/server/src/schema.ts
 var exports_schema = {};
 __export(exports_schema, {
   accounts: () => accounts,
@@ -56,12 +339,12 @@ __export(exports_schema, {
 
 // entry.ts
 var import_node_http = __toESM(require("node:http"));
-var nodeCrypto = require("node:crypto");
 var import_node_fs = __toESM(require("node:fs"));
 var import_node_path = __toESM(require("node:path"));
 var import_node_zlib = __toESM(require("node:zlib"));
+var import_node_crypto = require("node:crypto");
 
-// ../../../home/hatch/workspace/ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/core/core.js
+// ../../../../ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/core/core.js
 var _a;
 function $constructor(name, initializer, params) {
   function init(inst, def) {
@@ -136,11 +419,14 @@ function config(newConfig) {
     Object.assign(globalConfig, newConfig);
   return globalConfig;
 }
-// ../../../home/hatch/workspace/ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/core/util.js
+// ../../../../ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/core/util.js
 function getEnumValues(entries) {
   const numericValues = Object.values(entries).filter((v) => typeof v === "number");
   const values = Object.entries(entries).filter(([k, _]) => numericValues.indexOf(+k) === -1).map(([_, v]) => v);
   return values;
+}
+function joinValues(array, separator = "|") {
+  return array.map((val) => stringifyPrimitive(val)).join(separator);
 }
 function jsonStringifyReplacer(_, value) {
   if (typeof value === "bigint")
@@ -267,6 +553,14 @@ function shallowClone(o) {
   return o;
 }
 var propertyKeyTypes = /* @__PURE__ */ new Set(["string", "number", "symbol"]);
+var primitiveTypes = /* @__PURE__ */ new Set([
+  "string",
+  "number",
+  "bigint",
+  "boolean",
+  "symbol",
+  "undefined"
+]);
 function escapeRegex(str) {
   return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
@@ -292,6 +586,13 @@ function normalizeParams(_params) {
     return { ...params, error: () => params.error };
   return params;
 }
+function stringifyPrimitive(value) {
+  if (typeof value === "bigint")
+    return value.toString() + "n";
+  if (typeof value === "string")
+    return `"${value}"`;
+  return `${value}`;
+}
 function optionalKeys(shape) {
   return Object.keys(shape).filter((k) => {
     return shape[k]._zod.optin === "optional" && shape[k]._zod.optout === "optional";
@@ -303,6 +604,10 @@ var NUMBER_FORMAT_RANGES = {
   uint32: [0, 4294967295],
   float32: [-340282346638528860000000000000000000000, 340282346638528860000000000000000000000],
   float64: [-Number.MAX_VALUE, Number.MAX_VALUE]
+};
+var BIGINT_FORMAT_RANGES = {
+  int64: [/* @__PURE__ */ BigInt("-9223372036854775808"), /* @__PURE__ */ BigInt("9223372036854775807")],
+  uint64: [/* @__PURE__ */ BigInt(0), /* @__PURE__ */ BigInt("18446744073709551615")]
 };
 function pick(schema, mask) {
   const currDef = schema._zod.def;
@@ -517,12 +822,42 @@ function finalizeIssue(iss, ctx, config) {
   }
   return rest;
 }
+function getSizableOrigin(input) {
+  if (input instanceof Set)
+    return "set";
+  if (input instanceof Map)
+    return "map";
+  if (input instanceof File)
+    return "file";
+  return "unknown";
+}
 function getLengthableOrigin(input) {
   if (Array.isArray(input))
     return "array";
   if (typeof input === "string")
     return "string";
   return "unknown";
+}
+function parsedType(data) {
+  const t = typeof data;
+  switch (t) {
+    case "number": {
+      return Number.isNaN(data) ? "nan" : "number";
+    }
+    case "object": {
+      if (data === null) {
+        return "null";
+      }
+      if (Array.isArray(data)) {
+        return "array";
+      }
+      const obj = data;
+      if (obj && Object.getPrototypeOf(obj) !== Object.prototype && "constructor" in obj && obj.constructor) {
+        return obj.constructor.name;
+      }
+    }
+  }
+  return t;
 }
 function issue(...args) {
   const [iss, input, inst] = args;
@@ -537,7 +872,7 @@ function issue(...args) {
   return { ...iss };
 }
 
-// ../../../home/hatch/workspace/ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/core/errors.js
+// ../../../../ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/core/errors.js
 var initializer = (inst, def) => {
   inst.name = "$ZodError";
   Object.defineProperty(inst, "_zod", {
@@ -606,7 +941,7 @@ function formatError(error, mapper = (issue) => issue.message) {
   return fieldErrors;
 }
 
-// ../../../home/hatch/workspace/ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/core/parse.js
+// ../../../../ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/core/parse.js
 var _parse = (_Err) => (schema, value, _ctx, _params) => {
   const ctx = _ctx ? { ..._ctx, async: false } : { async: false };
   const result = schema._zod.run({ value, issues: [] }, ctx);
@@ -620,6 +955,7 @@ var _parse = (_Err) => (schema, value, _ctx, _params) => {
   }
   return result.value;
 };
+var parse = /* @__PURE__ */ _parse($ZodRealError);
 var _parseAsync = (_Err) => async (schema, value, _ctx, params) => {
   const ctx = _ctx ? { ..._ctx, async: true } : { async: true };
   let result = schema._zod.run({ value, issues: [] }, ctx);
@@ -632,6 +968,7 @@ var _parseAsync = (_Err) => async (schema, value, _ctx, params) => {
   }
   return result.value;
 };
+var parseAsync = /* @__PURE__ */ _parseAsync($ZodRealError);
 var _safeParse = (_Err) => (schema, value, _ctx) => {
   const ctx = _ctx ? { ..._ctx, async: false } : { async: false };
   const result = schema._zod.run({ value, issues: [] }, ctx);
@@ -683,7 +1020,7 @@ var _safeEncodeAsync = (_Err) => async (schema, value, _ctx) => {
 var _safeDecodeAsync = (_Err) => async (schema, value, _ctx) => {
   return _safeParseAsync(_Err)(schema, value, _ctx);
 };
-// ../../../home/hatch/workspace/ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/core/regexes.js
+// ../../../../ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/core/regexes.js
 var cuid = /^[cC][0-9a-z]{6,}$/;
 var cuid2 = /^[0-9a-z]+$/;
 var ulid = /^[0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{26}$/;
@@ -691,23 +1028,38 @@ var xid = /^[0-9a-vA-V]{20}$/;
 var ksuid = /^[A-Za-z0-9]{27}$/;
 var nanoid = /^[a-zA-Z0-9_-]{21}$/;
 var duration = /^P(?:(\d+W)|(?!.*W)(?=\d|T\d)(\d+Y)?(\d+M)?(\d+D)?(T(?=\d)(\d+H)?(\d+M)?(\d+([.,]\d+)?S)?)?)$/;
+var extendedDuration = /^[-+]?P(?!$)(?:(?:[-+]?\d+Y)|(?:[-+]?\d+[.,]\d+Y$))?(?:(?:[-+]?\d+M)|(?:[-+]?\d+[.,]\d+M$))?(?:(?:[-+]?\d+W)|(?:[-+]?\d+[.,]\d+W$))?(?:(?:[-+]?\d+D)|(?:[-+]?\d+[.,]\d+D$))?(?:T(?=[\d+-])(?:(?:[-+]?\d+H)|(?:[-+]?\d+[.,]\d+H$))?(?:(?:[-+]?\d+M)|(?:[-+]?\d+[.,]\d+M$))?(?:[-+]?\d+(?:[.,]\d+)?S)?)??$/;
 var guid = /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$/;
 var uuid = (version) => {
   if (!version)
     return /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/;
   return new RegExp(`^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-${version}[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$`);
 };
+var uuid4 = /* @__PURE__ */ uuid(4);
+var uuid6 = /* @__PURE__ */ uuid(6);
+var uuid7 = /* @__PURE__ */ uuid(7);
 var email = /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/;
+var html5Email = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
+var rfc5322Email = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+var unicodeEmail = /^[^\s@"]{1,64}@[^\s@]{1,255}$/u;
+var idnEmail = unicodeEmail;
+var browserEmail = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
 var _emoji = `^(\\p{Extended_Pictographic}|\\p{Emoji_Component})+$`;
 function emoji() {
   return new RegExp(_emoji, "u");
 }
 var ipv4 = /^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])$/;
 var ipv6 = /^(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:))$/;
+var mac = (delimiter) => {
+  const escapedDelim = escapeRegex(delimiter ?? ":");
+  return new RegExp(`^(?:[0-9A-F]{2}${escapedDelim}){5}[0-9A-F]{2}$|^(?:[0-9a-f]{2}${escapedDelim}){5}[0-9a-f]{2}$`);
+};
 var cidrv4 = /^((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\/([0-9]|[1-2][0-9]|3[0-2])$/;
 var cidrv6 = /^(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|::|([0-9a-fA-F]{1,4})?::([0-9a-fA-F]{1,4}:?){0,6})\/(12[0-8]|1[01][0-9]|[1-9]?[0-9])$/;
 var base64 = /^$|^(?:[0-9a-zA-Z+/]{4})*(?:(?:[0-9a-zA-Z+/]{2}==)|(?:[0-9a-zA-Z+/]{3}=))?$/;
 var base64url = /^[A-Za-z0-9_-]*$/;
+var hostname = /^(?=.{1,253}\.?$)[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[-0-9a-zA-Z]{0,61}[0-9a-zA-Z])?)*\.?$/;
+var domain = /^([a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,}$/;
 var httpProtocol = /^https?$/;
 var e164 = /^\+[1-9]\d{6,14}$/;
 var dateSource = `(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))`;
@@ -721,26 +1073,51 @@ function time(args) {
   return new RegExp(`^${timeSource(args)}$`);
 }
 function datetime(args) {
-  const time = timeSource({ precision: args.precision });
+  const time2 = timeSource({ precision: args.precision });
   const opts = ["Z"];
   if (args.local)
     opts.push("");
   if (args.offset)
     opts.push(`([+-](?:[01]\\d|2[0-3]):[0-5]\\d)`);
-  const timeRegex = `${time}(?:${opts.join("|")})`;
+  const timeRegex = `${time2}(?:${opts.join("|")})`;
   return new RegExp(`^${dateSource}T(?:${timeRegex})$`);
 }
 var string = (params) => {
   const regex = params ? `[\\s\\S]{${params?.minimum ?? 0},${params?.maximum ?? ""}}` : `[\\s\\S]*`;
   return new RegExp(`^${regex}$`);
 };
+var bigint = /^-?\d+n?$/;
 var integer = /^-?\d+$/;
 var number = /^-?\d+(?:\.\d+)?$/;
 var boolean = /^(?:true|false)$/i;
+var _null = /^null$/i;
+var _undefined = /^undefined$/i;
 var lowercase = /^[^A-Z]*$/;
 var uppercase = /^[^a-z]*$/;
+var hex = /^[0-9a-fA-F]*$/;
+function fixedBase64(bodyLength, padding) {
+  return new RegExp(`^[A-Za-z0-9+/]{${bodyLength}}${padding}$`);
+}
+function fixedBase64url(length) {
+  return new RegExp(`^[A-Za-z0-9_-]{${length}}$`);
+}
+var md5_hex = /^[0-9a-fA-F]{32}$/;
+var md5_base64 = /* @__PURE__ */ fixedBase64(22, "==");
+var md5_base64url = /* @__PURE__ */ fixedBase64url(22);
+var sha1_hex = /^[0-9a-fA-F]{40}$/;
+var sha1_base64 = /* @__PURE__ */ fixedBase64(27, "=");
+var sha1_base64url = /* @__PURE__ */ fixedBase64url(27);
+var sha256_hex = /^[0-9a-fA-F]{64}$/;
+var sha256_base64 = /* @__PURE__ */ fixedBase64(43, "=");
+var sha256_base64url = /* @__PURE__ */ fixedBase64url(43);
+var sha384_hex = /^[0-9a-fA-F]{96}$/;
+var sha384_base64 = /* @__PURE__ */ fixedBase64(64, "");
+var sha384_base64url = /* @__PURE__ */ fixedBase64url(64);
+var sha512_hex = /^[0-9a-fA-F]{128}$/;
+var sha512_base64 = /* @__PURE__ */ fixedBase64(86, "==");
+var sha512_base64url = /* @__PURE__ */ fixedBase64url(86);
 
-// ../../../home/hatch/workspace/ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/core/checks.js
+// ../../../../ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/core/checks.js
 var $ZodCheck = /* @__PURE__ */ $constructor("$ZodCheck", (inst, def) => {
   var _a;
   inst._zod ?? (inst._zod = {});
@@ -907,6 +1284,127 @@ var $ZodCheckNumberFormat = /* @__PURE__ */ $constructor("$ZodCheckNumberFormat"
         continue: !def.abort
       });
     }
+  };
+});
+var $ZodCheckBigIntFormat = /* @__PURE__ */ $constructor("$ZodCheckBigIntFormat", (inst, def) => {
+  $ZodCheck.init(inst, def);
+  const [minimum, maximum] = BIGINT_FORMAT_RANGES[def.format];
+  inst._zod.onattach.push((inst) => {
+    const bag = inst._zod.bag;
+    bag.format = def.format;
+    bag.minimum = minimum;
+    bag.maximum = maximum;
+  });
+  inst._zod.check = (payload) => {
+    const input = payload.value;
+    if (input < minimum) {
+      payload.issues.push({
+        origin: "bigint",
+        input,
+        code: "too_small",
+        minimum,
+        inclusive: true,
+        inst,
+        continue: !def.abort
+      });
+    }
+    if (input > maximum) {
+      payload.issues.push({
+        origin: "bigint",
+        input,
+        code: "too_big",
+        maximum,
+        inclusive: true,
+        inst,
+        continue: !def.abort
+      });
+    }
+  };
+});
+var $ZodCheckMaxSize = /* @__PURE__ */ $constructor("$ZodCheckMaxSize", (inst, def) => {
+  var _a;
+  $ZodCheck.init(inst, def);
+  (_a = inst._zod.def).when ?? (_a.when = (payload) => {
+    const val = payload.value;
+    return !nullish(val) && val.size !== undefined;
+  });
+  inst._zod.onattach.push((inst) => {
+    const curr = inst._zod.bag.maximum ?? Number.POSITIVE_INFINITY;
+    if (def.maximum < curr)
+      inst._zod.bag.maximum = def.maximum;
+  });
+  inst._zod.check = (payload) => {
+    const input = payload.value;
+    const size = input.size;
+    if (size <= def.maximum)
+      return;
+    payload.issues.push({
+      origin: getSizableOrigin(input),
+      code: "too_big",
+      maximum: def.maximum,
+      inclusive: true,
+      input,
+      inst,
+      continue: !def.abort
+    });
+  };
+});
+var $ZodCheckMinSize = /* @__PURE__ */ $constructor("$ZodCheckMinSize", (inst, def) => {
+  var _a;
+  $ZodCheck.init(inst, def);
+  (_a = inst._zod.def).when ?? (_a.when = (payload) => {
+    const val = payload.value;
+    return !nullish(val) && val.size !== undefined;
+  });
+  inst._zod.onattach.push((inst) => {
+    const curr = inst._zod.bag.minimum ?? Number.NEGATIVE_INFINITY;
+    if (def.minimum > curr)
+      inst._zod.bag.minimum = def.minimum;
+  });
+  inst._zod.check = (payload) => {
+    const input = payload.value;
+    const size = input.size;
+    if (size >= def.minimum)
+      return;
+    payload.issues.push({
+      origin: getSizableOrigin(input),
+      code: "too_small",
+      minimum: def.minimum,
+      inclusive: true,
+      input,
+      inst,
+      continue: !def.abort
+    });
+  };
+});
+var $ZodCheckSizeEquals = /* @__PURE__ */ $constructor("$ZodCheckSizeEquals", (inst, def) => {
+  var _a;
+  $ZodCheck.init(inst, def);
+  (_a = inst._zod.def).when ?? (_a.when = (payload) => {
+    const val = payload.value;
+    return !nullish(val) && val.size !== undefined;
+  });
+  inst._zod.onattach.push((inst) => {
+    const bag = inst._zod.bag;
+    bag.minimum = def.size;
+    bag.maximum = def.size;
+    bag.size = def.size;
+  });
+  inst._zod.check = (payload) => {
+    const input = payload.value;
+    const size = input.size;
+    if (size === def.size)
+      return;
+    const tooBig = size > def.size;
+    payload.issues.push({
+      origin: getSizableOrigin(input),
+      ...tooBig ? { code: "too_big", maximum: def.size } : { code: "too_small", minimum: def.size },
+      inclusive: true,
+      exact: true,
+      input: payload.value,
+      inst,
+      continue: !def.abort
+    });
   };
 });
 var $ZodCheckMaxLength = /* @__PURE__ */ $constructor("$ZodCheckMaxLength", (inst, def) => {
@@ -1122,6 +1620,43 @@ var $ZodCheckEndsWith = /* @__PURE__ */ $constructor("$ZodCheckEndsWith", (inst,
     });
   };
 });
+function handleCheckPropertyResult(result, payload, property) {
+  if (result.issues.length) {
+    payload.issues.push(...prefixIssues(property, result.issues));
+  }
+}
+var $ZodCheckProperty = /* @__PURE__ */ $constructor("$ZodCheckProperty", (inst, def) => {
+  $ZodCheck.init(inst, def);
+  inst._zod.check = (payload) => {
+    const result = def.schema._zod.run({
+      value: payload.value[def.property],
+      issues: []
+    }, {});
+    if (result instanceof Promise) {
+      return result.then((result) => handleCheckPropertyResult(result, payload, def.property));
+    }
+    handleCheckPropertyResult(result, payload, def.property);
+    return;
+  };
+});
+var $ZodCheckMimeType = /* @__PURE__ */ $constructor("$ZodCheckMimeType", (inst, def) => {
+  $ZodCheck.init(inst, def);
+  const mimeSet = new Set(def.mime);
+  inst._zod.onattach.push((inst) => {
+    inst._zod.bag.mime = def.mime;
+  });
+  inst._zod.check = (payload) => {
+    if (mimeSet.has(payload.value.type))
+      return;
+    payload.issues.push({
+      code: "invalid_value",
+      values: def.mime,
+      input: payload.value.type,
+      inst,
+      continue: !def.abort
+    });
+  };
+});
 var $ZodCheckOverwrite = /* @__PURE__ */ $constructor("$ZodCheckOverwrite", (inst, def) => {
   $ZodCheck.init(inst, def);
   inst._zod.check = (payload) => {
@@ -1129,7 +1664,7 @@ var $ZodCheckOverwrite = /* @__PURE__ */ $constructor("$ZodCheckOverwrite", (ins
   };
 });
 
-// ../../../home/hatch/workspace/ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/core/doc.js
+// ../../../../ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/core/doc.js
 class Doc {
   constructor(args = []) {
     this.content = [];
@@ -1167,14 +1702,14 @@ class Doc {
   }
 }
 
-// ../../../home/hatch/workspace/ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/core/versions.js
+// ../../../../ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/core/versions.js
 var version = {
   major: 4,
   minor: 4,
   patch: 3
 };
 
-// ../../../home/hatch/workspace/ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/core/schemas.js
+// ../../../../ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/core/schemas.js
 var $ZodType = /* @__PURE__ */ $constructor("$ZodType", (inst, def) => {
   var _a;
   inst ?? (inst = {});
@@ -1468,6 +2003,11 @@ var $ZodIPv6 = /* @__PURE__ */ $constructor("$ZodIPv6", (inst, def) => {
     }
   };
 });
+var $ZodMAC = /* @__PURE__ */ $constructor("$ZodMAC", (inst, def) => {
+  def.pattern ?? (def.pattern = mac(def.delimiter));
+  $ZodStringFormat.init(inst, def);
+  inst._zod.bag.format = `mac`;
+});
 var $ZodCIDRv4 = /* @__PURE__ */ $constructor("$ZodCIDRv4", (inst, def) => {
   def.pattern ?? (def.pattern = cidrv4);
   $ZodStringFormat.init(inst, def);
@@ -1591,6 +2131,20 @@ var $ZodJWT = /* @__PURE__ */ $constructor("$ZodJWT", (inst, def) => {
     });
   };
 });
+var $ZodCustomStringFormat = /* @__PURE__ */ $constructor("$ZodCustomStringFormat", (inst, def) => {
+  $ZodStringFormat.init(inst, def);
+  inst._zod.check = (payload) => {
+    if (def.fn(payload.value))
+      return;
+    payload.issues.push({
+      code: "invalid_format",
+      format: def.format,
+      input: payload.value,
+      inst,
+      continue: !def.abort
+    });
+  };
+});
 var $ZodNumber = /* @__PURE__ */ $constructor("$ZodNumber", (inst, def) => {
   $ZodType.init(inst, def);
   inst._zod.pattern = inst._zod.bag.pattern ?? number;
@@ -1638,6 +2192,82 @@ var $ZodBoolean = /* @__PURE__ */ $constructor("$ZodBoolean", (inst, def) => {
     return payload;
   };
 });
+var $ZodBigInt = /* @__PURE__ */ $constructor("$ZodBigInt", (inst, def) => {
+  $ZodType.init(inst, def);
+  inst._zod.pattern = bigint;
+  inst._zod.parse = (payload, _ctx) => {
+    if (def.coerce)
+      try {
+        payload.value = BigInt(payload.value);
+      } catch (_) {}
+    if (typeof payload.value === "bigint")
+      return payload;
+    payload.issues.push({
+      expected: "bigint",
+      code: "invalid_type",
+      input: payload.value,
+      inst
+    });
+    return payload;
+  };
+});
+var $ZodBigIntFormat = /* @__PURE__ */ $constructor("$ZodBigIntFormat", (inst, def) => {
+  $ZodCheckBigIntFormat.init(inst, def);
+  $ZodBigInt.init(inst, def);
+});
+var $ZodSymbol = /* @__PURE__ */ $constructor("$ZodSymbol", (inst, def) => {
+  $ZodType.init(inst, def);
+  inst._zod.parse = (payload, _ctx) => {
+    const input = payload.value;
+    if (typeof input === "symbol")
+      return payload;
+    payload.issues.push({
+      expected: "symbol",
+      code: "invalid_type",
+      input,
+      inst
+    });
+    return payload;
+  };
+});
+var $ZodUndefined = /* @__PURE__ */ $constructor("$ZodUndefined", (inst, def) => {
+  $ZodType.init(inst, def);
+  inst._zod.pattern = _undefined;
+  inst._zod.values = new Set([undefined]);
+  inst._zod.parse = (payload, _ctx) => {
+    const input = payload.value;
+    if (typeof input === "undefined")
+      return payload;
+    payload.issues.push({
+      expected: "undefined",
+      code: "invalid_type",
+      input,
+      inst
+    });
+    return payload;
+  };
+});
+var $ZodNull = /* @__PURE__ */ $constructor("$ZodNull", (inst, def) => {
+  $ZodType.init(inst, def);
+  inst._zod.pattern = _null;
+  inst._zod.values = new Set([null]);
+  inst._zod.parse = (payload, _ctx) => {
+    const input = payload.value;
+    if (input === null)
+      return payload;
+    payload.issues.push({
+      expected: "null",
+      code: "invalid_type",
+      input,
+      inst
+    });
+    return payload;
+  };
+});
+var $ZodAny = /* @__PURE__ */ $constructor("$ZodAny", (inst, def) => {
+  $ZodType.init(inst, def);
+  inst._zod.parse = (payload) => payload;
+});
 var $ZodUnknown = /* @__PURE__ */ $constructor("$ZodUnknown", (inst, def) => {
   $ZodType.init(inst, def);
   inst._zod.parse = (payload) => payload;
@@ -1649,6 +2279,44 @@ var $ZodNever = /* @__PURE__ */ $constructor("$ZodNever", (inst, def) => {
       expected: "never",
       code: "invalid_type",
       input: payload.value,
+      inst
+    });
+    return payload;
+  };
+});
+var $ZodVoid = /* @__PURE__ */ $constructor("$ZodVoid", (inst, def) => {
+  $ZodType.init(inst, def);
+  inst._zod.parse = (payload, _ctx) => {
+    const input = payload.value;
+    if (typeof input === "undefined")
+      return payload;
+    payload.issues.push({
+      expected: "void",
+      code: "invalid_type",
+      input,
+      inst
+    });
+    return payload;
+  };
+});
+var $ZodDate = /* @__PURE__ */ $constructor("$ZodDate", (inst, def) => {
+  $ZodType.init(inst, def);
+  inst._zod.parse = (payload, _ctx) => {
+    if (def.coerce) {
+      try {
+        payload.value = new Date(payload.value);
+      } catch (_err) {}
+    }
+    const input = payload.value;
+    const isDate = input instanceof Date;
+    const isValidDate = isDate && !Number.isNaN(input.getTime());
+    if (isValidDate)
+      return payload;
+    payload.issues.push({
+      expected: "date",
+      code: "invalid_type",
+      input,
+      ...isDate ? { received: "Invalid Date" } : {},
       inst
     });
     return payload;
@@ -2029,6 +2697,126 @@ var $ZodUnion = /* @__PURE__ */ $constructor("$ZodUnion", (inst, def) => {
     });
   };
 });
+function handleExclusiveUnionResults(results, final, inst, ctx) {
+  const successes = results.filter((r) => r.issues.length === 0);
+  if (successes.length === 1) {
+    final.value = successes[0].value;
+    return final;
+  }
+  if (successes.length === 0) {
+    final.issues.push({
+      code: "invalid_union",
+      input: final.value,
+      inst,
+      errors: results.map((result) => result.issues.map((iss) => finalizeIssue(iss, ctx, config())))
+    });
+  } else {
+    final.issues.push({
+      code: "invalid_union",
+      input: final.value,
+      inst,
+      errors: [],
+      inclusive: false
+    });
+  }
+  return final;
+}
+var $ZodXor = /* @__PURE__ */ $constructor("$ZodXor", (inst, def) => {
+  $ZodUnion.init(inst, def);
+  def.inclusive = false;
+  const first = def.options.length === 1 ? def.options[0]._zod.run : null;
+  inst._zod.parse = (payload, ctx) => {
+    if (first) {
+      return first(payload, ctx);
+    }
+    let async = false;
+    const results = [];
+    for (const option of def.options) {
+      const result = option._zod.run({
+        value: payload.value,
+        issues: []
+      }, ctx);
+      if (result instanceof Promise) {
+        results.push(result);
+        async = true;
+      } else {
+        results.push(result);
+      }
+    }
+    if (!async)
+      return handleExclusiveUnionResults(results, payload, inst, ctx);
+    return Promise.all(results).then((results) => {
+      return handleExclusiveUnionResults(results, payload, inst, ctx);
+    });
+  };
+});
+var $ZodDiscriminatedUnion = /* @__PURE__ */ $constructor("$ZodDiscriminatedUnion", (inst, def) => {
+  def.inclusive = false;
+  $ZodUnion.init(inst, def);
+  const _super = inst._zod.parse;
+  defineLazy(inst._zod, "propValues", () => {
+    const propValues = {};
+    for (const option of def.options) {
+      const pv = option._zod.propValues;
+      if (!pv || Object.keys(pv).length === 0)
+        throw new Error(`Invalid discriminated union option at index "${def.options.indexOf(option)}"`);
+      for (const [k, v] of Object.entries(pv)) {
+        if (!propValues[k])
+          propValues[k] = new Set;
+        for (const val of v) {
+          propValues[k].add(val);
+        }
+      }
+    }
+    return propValues;
+  });
+  const disc = cached(() => {
+    const opts = def.options;
+    const map = new Map;
+    for (const o of opts) {
+      const values = o._zod.propValues?.[def.discriminator];
+      if (!values || values.size === 0)
+        throw new Error(`Invalid discriminated union option at index "${def.options.indexOf(o)}"`);
+      for (const v of values) {
+        if (map.has(v)) {
+          throw new Error(`Duplicate discriminator value "${String(v)}"`);
+        }
+        map.set(v, o);
+      }
+    }
+    return map;
+  });
+  inst._zod.parse = (payload, ctx) => {
+    const input = payload.value;
+    if (!isObject(input)) {
+      payload.issues.push({
+        code: "invalid_type",
+        expected: "object",
+        input,
+        inst
+      });
+      return payload;
+    }
+    const opt = disc.value.get(input?.[def.discriminator]);
+    if (opt) {
+      return opt._zod.run(payload, ctx);
+    }
+    if (def.unionFallback || ctx.direction === "backward") {
+      return _super(payload, ctx);
+    }
+    payload.issues.push({
+      code: "invalid_union",
+      errors: [],
+      note: "No matching discriminator",
+      discriminator: def.discriminator,
+      options: Array.from(disc.value.keys()),
+      input,
+      path: [def.discriminator],
+      inst
+    });
+    return payload;
+  };
+});
 var $ZodIntersection = /* @__PURE__ */ $constructor("$ZodIntersection", (inst, def) => {
   $ZodType.init(inst, def);
   inst._zod.parse = (payload, ctx) => {
@@ -2126,6 +2914,112 @@ function handleIntersectionResults(result, left, right) {
   }
   result.value = merged.data;
   return result;
+}
+var $ZodTuple = /* @__PURE__ */ $constructor("$ZodTuple", (inst, def) => {
+  $ZodType.init(inst, def);
+  const items = def.items;
+  inst._zod.parse = (payload, ctx) => {
+    const input = payload.value;
+    if (!Array.isArray(input)) {
+      payload.issues.push({
+        input,
+        inst,
+        expected: "tuple",
+        code: "invalid_type"
+      });
+      return payload;
+    }
+    payload.value = [];
+    const proms = [];
+    const optinStart = getTupleOptStart(items, "optin");
+    const optoutStart = getTupleOptStart(items, "optout");
+    if (!def.rest) {
+      if (input.length < optinStart) {
+        payload.issues.push({
+          code: "too_small",
+          minimum: optinStart,
+          inclusive: true,
+          input,
+          inst,
+          origin: "array"
+        });
+        return payload;
+      }
+      if (input.length > items.length) {
+        payload.issues.push({
+          code: "too_big",
+          maximum: items.length,
+          inclusive: true,
+          input,
+          inst,
+          origin: "array"
+        });
+      }
+    }
+    const itemResults = new Array(items.length);
+    for (let i = 0;i < items.length; i++) {
+      const r = items[i]._zod.run({ value: input[i], issues: [] }, ctx);
+      if (r instanceof Promise) {
+        proms.push(r.then((rr) => {
+          itemResults[i] = rr;
+        }));
+      } else {
+        itemResults[i] = r;
+      }
+    }
+    if (def.rest) {
+      let i = items.length - 1;
+      const rest = input.slice(items.length);
+      for (const el of rest) {
+        i++;
+        const result = def.rest._zod.run({ value: el, issues: [] }, ctx);
+        if (result instanceof Promise) {
+          proms.push(result.then((r) => handleTupleResult(r, payload, i)));
+        } else {
+          handleTupleResult(result, payload, i);
+        }
+      }
+    }
+    if (proms.length) {
+      return Promise.all(proms).then(() => handleTupleResults(itemResults, payload, items, input, optoutStart));
+    }
+    return handleTupleResults(itemResults, payload, items, input, optoutStart);
+  };
+});
+function getTupleOptStart(items, key) {
+  for (let i = items.length - 1;i >= 0; i--) {
+    if (items[i]._zod[key] !== "optional")
+      return i + 1;
+  }
+  return 0;
+}
+function handleTupleResult(result, final, index) {
+  if (result.issues.length) {
+    final.issues.push(...prefixIssues(index, result.issues));
+  }
+  final.value[index] = result.value;
+}
+function handleTupleResults(itemResults, final, items, input, optoutStart) {
+  for (let i = 0;i < items.length; i++) {
+    const r = itemResults[i];
+    const isPresent = i < input.length;
+    if (r.issues.length) {
+      if (!isPresent && i >= optoutStart) {
+        final.value.length = i;
+        break;
+      }
+      final.issues.push(...prefixIssues(i, r.issues));
+    }
+    final.value[i] = r.value;
+  }
+  for (let i = final.value.length - 1;i >= input.length; i--) {
+    if (items[i]._zod.optout === "optional" && final.value[i] === undefined) {
+      final.value.length = i;
+    } else {
+      break;
+    }
+  }
+  return final;
 }
 var $ZodRecord = /* @__PURE__ */ $constructor("$ZodRecord", (inst, def) => {
   $ZodType.init(inst, def);
@@ -2253,6 +3147,100 @@ var $ZodRecord = /* @__PURE__ */ $constructor("$ZodRecord", (inst, def) => {
     return payload;
   };
 });
+var $ZodMap = /* @__PURE__ */ $constructor("$ZodMap", (inst, def) => {
+  $ZodType.init(inst, def);
+  inst._zod.parse = (payload, ctx) => {
+    const input = payload.value;
+    if (!(input instanceof Map)) {
+      payload.issues.push({
+        expected: "map",
+        code: "invalid_type",
+        input,
+        inst
+      });
+      return payload;
+    }
+    const proms = [];
+    payload.value = new Map;
+    for (const [key, value] of input) {
+      const keyResult = def.keyType._zod.run({ value: key, issues: [] }, ctx);
+      const valueResult = def.valueType._zod.run({ value, issues: [] }, ctx);
+      if (keyResult instanceof Promise || valueResult instanceof Promise) {
+        proms.push(Promise.all([keyResult, valueResult]).then(([keyResult, valueResult]) => {
+          handleMapResult(keyResult, valueResult, payload, key, input, inst, ctx);
+        }));
+      } else {
+        handleMapResult(keyResult, valueResult, payload, key, input, inst, ctx);
+      }
+    }
+    if (proms.length)
+      return Promise.all(proms).then(() => payload);
+    return payload;
+  };
+});
+function handleMapResult(keyResult, valueResult, final, key, input, inst, ctx) {
+  if (keyResult.issues.length) {
+    if (propertyKeyTypes.has(typeof key)) {
+      final.issues.push(...prefixIssues(key, keyResult.issues));
+    } else {
+      final.issues.push({
+        code: "invalid_key",
+        origin: "map",
+        input,
+        inst,
+        issues: keyResult.issues.map((iss) => finalizeIssue(iss, ctx, config()))
+      });
+    }
+  }
+  if (valueResult.issues.length) {
+    if (propertyKeyTypes.has(typeof key)) {
+      final.issues.push(...prefixIssues(key, valueResult.issues));
+    } else {
+      final.issues.push({
+        origin: "map",
+        code: "invalid_element",
+        input,
+        inst,
+        key,
+        issues: valueResult.issues.map((iss) => finalizeIssue(iss, ctx, config()))
+      });
+    }
+  }
+  final.value.set(keyResult.value, valueResult.value);
+}
+var $ZodSet = /* @__PURE__ */ $constructor("$ZodSet", (inst, def) => {
+  $ZodType.init(inst, def);
+  inst._zod.parse = (payload, ctx) => {
+    const input = payload.value;
+    if (!(input instanceof Set)) {
+      payload.issues.push({
+        input,
+        inst,
+        expected: "set",
+        code: "invalid_type"
+      });
+      return payload;
+    }
+    const proms = [];
+    payload.value = new Set;
+    for (const item of input) {
+      const result = def.valueType._zod.run({ value: item, issues: [] }, ctx);
+      if (result instanceof Promise) {
+        proms.push(result.then((result) => handleSetResult(result, payload)));
+      } else
+        handleSetResult(result, payload);
+    }
+    if (proms.length)
+      return Promise.all(proms).then(() => payload);
+    return payload;
+  };
+});
+function handleSetResult(result, final) {
+  if (result.issues.length) {
+    final.issues.push(...result.issues);
+  }
+  final.value.add(result.value);
+}
 var $ZodEnum = /* @__PURE__ */ $constructor("$ZodEnum", (inst, def) => {
   $ZodType.init(inst, def);
   const values = getEnumValues(def.entries);
@@ -2289,6 +3277,21 @@ var $ZodLiteral = /* @__PURE__ */ $constructor("$ZodLiteral", (inst, def) => {
     payload.issues.push({
       code: "invalid_value",
       values: def.values,
+      input,
+      inst
+    });
+    return payload;
+  };
+});
+var $ZodFile = /* @__PURE__ */ $constructor("$ZodFile", (inst, def) => {
+  $ZodType.init(inst, def);
+  inst._zod.parse = (payload, _ctx) => {
+    const input = payload.value;
+    if (input instanceof File)
+      return payload;
+    payload.issues.push({
+      expected: "file",
+      code: "invalid_type",
       input,
       inst
     });
@@ -2439,6 +3442,23 @@ function handleNonOptionalResult(payload, inst) {
   }
   return payload;
 }
+var $ZodSuccess = /* @__PURE__ */ $constructor("$ZodSuccess", (inst, def) => {
+  $ZodType.init(inst, def);
+  inst._zod.parse = (payload, ctx) => {
+    if (ctx.direction === "backward") {
+      throw new $ZodEncodeError("ZodSuccess");
+    }
+    const result = def.innerType._zod.run(payload, ctx);
+    if (result instanceof Promise) {
+      return result.then((result) => {
+        payload.value = result.issues.length === 0;
+        return payload;
+      });
+    }
+    payload.value = result.issues.length === 0;
+    return payload;
+  };
+});
 var $ZodCatch = /* @__PURE__ */ $constructor("$ZodCatch", (inst, def) => {
   $ZodType.init(inst, def);
   inst._zod.optin = "optional";
@@ -2481,6 +3501,21 @@ var $ZodCatch = /* @__PURE__ */ $constructor("$ZodCatch", (inst, def) => {
     return payload;
   };
 });
+var $ZodNaN = /* @__PURE__ */ $constructor("$ZodNaN", (inst, def) => {
+  $ZodType.init(inst, def);
+  inst._zod.parse = (payload, _ctx) => {
+    if (typeof payload.value !== "number" || !Number.isNaN(payload.value)) {
+      payload.issues.push({
+        input: payload.value,
+        inst,
+        expected: "nan",
+        code: "invalid_type"
+      });
+      return payload;
+    }
+    return payload;
+  };
+});
 var $ZodPipe = /* @__PURE__ */ $constructor("$ZodPipe", (inst, def) => {
   $ZodType.init(inst, def);
   defineLazy(inst._zod, "values", () => def.in._zod.values);
@@ -2509,6 +3544,59 @@ function handlePipeResult(left, next, ctx) {
   }
   return next._zod.run({ value: left.value, issues: left.issues, fallback: left.fallback }, ctx);
 }
+var $ZodCodec = /* @__PURE__ */ $constructor("$ZodCodec", (inst, def) => {
+  $ZodType.init(inst, def);
+  defineLazy(inst._zod, "values", () => def.in._zod.values);
+  defineLazy(inst._zod, "optin", () => def.in._zod.optin);
+  defineLazy(inst._zod, "optout", () => def.out._zod.optout);
+  defineLazy(inst._zod, "propValues", () => def.in._zod.propValues);
+  inst._zod.parse = (payload, ctx) => {
+    const direction = ctx.direction || "forward";
+    if (direction === "forward") {
+      const left = def.in._zod.run(payload, ctx);
+      if (left instanceof Promise) {
+        return left.then((left) => handleCodecAResult(left, def, ctx));
+      }
+      return handleCodecAResult(left, def, ctx);
+    } else {
+      const right = def.out._zod.run(payload, ctx);
+      if (right instanceof Promise) {
+        return right.then((right) => handleCodecAResult(right, def, ctx));
+      }
+      return handleCodecAResult(right, def, ctx);
+    }
+  };
+});
+function handleCodecAResult(result, def, ctx) {
+  if (result.issues.length) {
+    result.aborted = true;
+    return result;
+  }
+  const direction = ctx.direction || "forward";
+  if (direction === "forward") {
+    const transformed = def.transform(result.value, result);
+    if (transformed instanceof Promise) {
+      return transformed.then((value) => handleCodecTxResult(result, value, def.out, ctx));
+    }
+    return handleCodecTxResult(result, transformed, def.out, ctx);
+  } else {
+    const transformed = def.reverseTransform(result.value, result);
+    if (transformed instanceof Promise) {
+      return transformed.then((value) => handleCodecTxResult(result, value, def.in, ctx));
+    }
+    return handleCodecTxResult(result, transformed, def.in, ctx);
+  }
+}
+function handleCodecTxResult(left, value, nextSchema, ctx) {
+  if (left.issues.length) {
+    left.aborted = true;
+    return left;
+  }
+  return nextSchema._zod.run({ value, issues: left.issues }, ctx);
+}
+var $ZodPreprocess = /* @__PURE__ */ $constructor("$ZodPreprocess", (inst, def) => {
+  $ZodPipe.init(inst, def);
+});
 var $ZodReadonly = /* @__PURE__ */ $constructor("$ZodReadonly", (inst, def) => {
   $ZodType.init(inst, def);
   defineLazy(inst._zod, "propValues", () => def.innerType._zod.propValues);
@@ -2530,6 +3618,151 @@ function handleReadonlyResult(payload) {
   payload.value = Object.freeze(payload.value);
   return payload;
 }
+var $ZodTemplateLiteral = /* @__PURE__ */ $constructor("$ZodTemplateLiteral", (inst, def) => {
+  $ZodType.init(inst, def);
+  const regexParts = [];
+  for (const part of def.parts) {
+    if (typeof part === "object" && part !== null) {
+      if (!part._zod.pattern) {
+        throw new Error(`Invalid template literal part, no pattern found: ${[...part._zod.traits].shift()}`);
+      }
+      const source = part._zod.pattern instanceof RegExp ? part._zod.pattern.source : part._zod.pattern;
+      if (!source)
+        throw new Error(`Invalid template literal part: ${part._zod.traits}`);
+      const start = source.startsWith("^") ? 1 : 0;
+      const end = source.endsWith("$") ? source.length - 1 : source.length;
+      regexParts.push(source.slice(start, end));
+    } else if (part === null || primitiveTypes.has(typeof part)) {
+      regexParts.push(escapeRegex(`${part}`));
+    } else {
+      throw new Error(`Invalid template literal part: ${part}`);
+    }
+  }
+  inst._zod.pattern = new RegExp(`^${regexParts.join("")}$`);
+  inst._zod.parse = (payload, _ctx) => {
+    if (typeof payload.value !== "string") {
+      payload.issues.push({
+        input: payload.value,
+        inst,
+        expected: "string",
+        code: "invalid_type"
+      });
+      return payload;
+    }
+    inst._zod.pattern.lastIndex = 0;
+    if (!inst._zod.pattern.test(payload.value)) {
+      payload.issues.push({
+        input: payload.value,
+        inst,
+        code: "invalid_format",
+        format: def.format ?? "template_literal",
+        pattern: inst._zod.pattern.source
+      });
+      return payload;
+    }
+    return payload;
+  };
+});
+var $ZodFunction = /* @__PURE__ */ $constructor("$ZodFunction", (inst, def) => {
+  $ZodType.init(inst, def);
+  inst._def = def;
+  inst._zod.def = def;
+  inst.implement = (func) => {
+    if (typeof func !== "function") {
+      throw new Error("implement() must be called with a function");
+    }
+    return function(...args) {
+      const parsedArgs = inst._def.input ? parse(inst._def.input, args) : args;
+      const result = Reflect.apply(func, this, parsedArgs);
+      if (inst._def.output) {
+        return parse(inst._def.output, result);
+      }
+      return result;
+    };
+  };
+  inst.implementAsync = (func) => {
+    if (typeof func !== "function") {
+      throw new Error("implementAsync() must be called with a function");
+    }
+    return async function(...args) {
+      const parsedArgs = inst._def.input ? await parseAsync(inst._def.input, args) : args;
+      const result = await Reflect.apply(func, this, parsedArgs);
+      if (inst._def.output) {
+        return await parseAsync(inst._def.output, result);
+      }
+      return result;
+    };
+  };
+  inst._zod.parse = (payload, _ctx) => {
+    if (typeof payload.value !== "function") {
+      payload.issues.push({
+        code: "invalid_type",
+        expected: "function",
+        input: payload.value,
+        inst
+      });
+      return payload;
+    }
+    const hasPromiseOutput = inst._def.output && inst._def.output._zod.def.type === "promise";
+    if (hasPromiseOutput) {
+      payload.value = inst.implementAsync(payload.value);
+    } else {
+      payload.value = inst.implement(payload.value);
+    }
+    return payload;
+  };
+  inst.input = (...args) => {
+    const F = inst.constructor;
+    if (Array.isArray(args[0])) {
+      return new F({
+        type: "function",
+        input: new $ZodTuple({
+          type: "tuple",
+          items: args[0],
+          rest: args[1]
+        }),
+        output: inst._def.output
+      });
+    }
+    return new F({
+      type: "function",
+      input: args[0],
+      output: inst._def.output
+    });
+  };
+  inst.output = (output) => {
+    const F = inst.constructor;
+    return new F({
+      type: "function",
+      input: inst._def.input,
+      output
+    });
+  };
+  return inst;
+});
+var $ZodPromise = /* @__PURE__ */ $constructor("$ZodPromise", (inst, def) => {
+  $ZodType.init(inst, def);
+  inst._zod.parse = (payload, ctx) => {
+    return Promise.resolve(payload.value).then((inner) => def.innerType._zod.run({ value: inner, issues: [] }, ctx));
+  };
+});
+var $ZodLazy = /* @__PURE__ */ $constructor("$ZodLazy", (inst, def) => {
+  $ZodType.init(inst, def);
+  defineLazy(inst._zod, "innerType", () => {
+    const d = def;
+    if (!d._cachedInner)
+      d._cachedInner = def.getter();
+    return d._cachedInner;
+  });
+  defineLazy(inst._zod, "pattern", () => inst._zod.innerType?._zod?.pattern);
+  defineLazy(inst._zod, "propValues", () => inst._zod.innerType?._zod?.propValues);
+  defineLazy(inst._zod, "optin", () => inst._zod.innerType?._zod?.optin ?? undefined);
+  defineLazy(inst._zod, "optout", () => inst._zod.innerType?._zod?.optout ?? undefined);
+  inst._zod.parse = (payload, ctx) => {
+    const inner = inst._zod.innerType;
+    return inner._zod.run(payload, ctx);
+  };
+});
 var $ZodCustom = /* @__PURE__ */ $constructor("$ZodCustom", (inst, def) => {
   $ZodCheck.init(inst, def);
   $ZodType.init(inst, def);
@@ -2560,7 +3793,117 @@ function handleRefineResult(result, payload, input, inst) {
     payload.issues.push(issue(_iss));
   }
 }
-// ../../../home/hatch/workspace/ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/core/registries.js
+// ../../../../ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/locales/en.js
+var error = () => {
+  const Sizable = {
+    string: { unit: "characters", verb: "to have" },
+    file: { unit: "bytes", verb: "to have" },
+    array: { unit: "items", verb: "to have" },
+    set: { unit: "items", verb: "to have" },
+    map: { unit: "entries", verb: "to have" }
+  };
+  function getSizing(origin) {
+    return Sizable[origin] ?? null;
+  }
+  const FormatDictionary = {
+    regex: "input",
+    email: "email address",
+    url: "URL",
+    emoji: "emoji",
+    uuid: "UUID",
+    uuidv4: "UUIDv4",
+    uuidv6: "UUIDv6",
+    nanoid: "nanoid",
+    guid: "GUID",
+    cuid: "cuid",
+    cuid2: "cuid2",
+    ulid: "ULID",
+    xid: "XID",
+    ksuid: "KSUID",
+    datetime: "ISO datetime",
+    date: "ISO date",
+    time: "ISO time",
+    duration: "ISO duration",
+    ipv4: "IPv4 address",
+    ipv6: "IPv6 address",
+    mac: "MAC address",
+    cidrv4: "IPv4 range",
+    cidrv6: "IPv6 range",
+    base64: "base64-encoded string",
+    base64url: "base64url-encoded string",
+    json_string: "JSON string",
+    e164: "E.164 number",
+    jwt: "JWT",
+    template_literal: "input"
+  };
+  const TypeDictionary = {
+    nan: "NaN"
+  };
+  return (issue) => {
+    switch (issue.code) {
+      case "invalid_type": {
+        const expected = TypeDictionary[issue.expected] ?? issue.expected;
+        const receivedType = parsedType(issue.input);
+        const received = TypeDictionary[receivedType] ?? receivedType;
+        return `Invalid input: expected ${expected}, received ${received}`;
+      }
+      case "invalid_value":
+        if (issue.values.length === 1)
+          return `Invalid input: expected ${stringifyPrimitive(issue.values[0])}`;
+        return `Invalid option: expected one of ${joinValues(issue.values, "|")}`;
+      case "too_big": {
+        const adj = issue.inclusive ? "<=" : "<";
+        const sizing = getSizing(issue.origin);
+        if (sizing)
+          return `Too big: expected ${issue.origin ?? "value"} to have ${adj}${issue.maximum.toString()} ${sizing.unit ?? "elements"}`;
+        return `Too big: expected ${issue.origin ?? "value"} to be ${adj}${issue.maximum.toString()}`;
+      }
+      case "too_small": {
+        const adj = issue.inclusive ? ">=" : ">";
+        const sizing = getSizing(issue.origin);
+        if (sizing) {
+          return `Too small: expected ${issue.origin} to have ${adj}${issue.minimum.toString()} ${sizing.unit}`;
+        }
+        return `Too small: expected ${issue.origin} to be ${adj}${issue.minimum.toString()}`;
+      }
+      case "invalid_format": {
+        const _issue = issue;
+        if (_issue.format === "starts_with") {
+          return `Invalid string: must start with "${_issue.prefix}"`;
+        }
+        if (_issue.format === "ends_with")
+          return `Invalid string: must end with "${_issue.suffix}"`;
+        if (_issue.format === "includes")
+          return `Invalid string: must include "${_issue.includes}"`;
+        if (_issue.format === "regex")
+          return `Invalid string: must match pattern ${_issue.pattern}`;
+        return `Invalid ${FormatDictionary[_issue.format] ?? issue.format}`;
+      }
+      case "not_multiple_of":
+        return `Invalid number: must be a multiple of ${issue.divisor}`;
+      case "unrecognized_keys":
+        return `Unrecognized key${issue.keys.length > 1 ? "s" : ""}: ${joinValues(issue.keys, ", ")}`;
+      case "invalid_key":
+        return `Invalid key in ${issue.origin}`;
+      case "invalid_union":
+        if (issue.options && Array.isArray(issue.options) && issue.options.length > 0) {
+          const opts = issue.options.map((o) => `'${o}'`).join(" | ");
+          return `Invalid discriminator value. Expected ${opts}`;
+        }
+        return "Invalid input";
+      case "invalid_element":
+        return `Invalid value in ${issue.origin}`;
+      default:
+        return `Invalid input`;
+    }
+  };
+};
+function en_default() {
+  return {
+    localeError: error()
+  };
+}
+// ../../../../ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/core/registries.js
 var _a2;
 var $output = Symbol("ZodOutput");
 var $input = Symbol("ZodInput");
@@ -2610,7 +3953,7 @@ function registry() {
 }
 (_a2 = globalThis).__zod_globalRegistry ?? (_a2.__zod_globalRegistry = registry());
 var globalRegistry = globalThis.__zod_globalRegistry;
-// ../../../home/hatch/workspace/ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/core/api.js
+// ../../../../ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/core/api.js
 function _string(Class, params) {
   return new Class({
     type: "string",
@@ -2764,6 +4107,15 @@ function _ipv6(Class, params) {
     ...normalizeParams(params)
   });
 }
+function _mac(Class, params) {
+  return new Class({
+    type: "string",
+    format: "mac",
+    check: "string_format",
+    abort: false,
+    ...normalizeParams(params)
+  });
+}
 function _cidrv4(Class, params) {
   return new Class({
     type: "string",
@@ -2870,10 +4222,93 @@ function _int(Class, params) {
     ...normalizeParams(params)
   });
 }
+function _float32(Class, params) {
+  return new Class({
+    type: "number",
+    check: "number_format",
+    abort: false,
+    format: "float32",
+    ...normalizeParams(params)
+  });
+}
+function _float64(Class, params) {
+  return new Class({
+    type: "number",
+    check: "number_format",
+    abort: false,
+    format: "float64",
+    ...normalizeParams(params)
+  });
+}
+function _int32(Class, params) {
+  return new Class({
+    type: "number",
+    check: "number_format",
+    abort: false,
+    format: "int32",
+    ...normalizeParams(params)
+  });
+}
+function _uint32(Class, params) {
+  return new Class({
+    type: "number",
+    check: "number_format",
+    abort: false,
+    format: "uint32",
+    ...normalizeParams(params)
+  });
+}
 function _boolean(Class, params) {
   return new Class({
     type: "boolean",
     ...normalizeParams(params)
+  });
+}
+function _bigint(Class, params) {
+  return new Class({
+    type: "bigint",
+    ...normalizeParams(params)
+  });
+}
+function _int64(Class, params) {
+  return new Class({
+    type: "bigint",
+    check: "bigint_format",
+    abort: false,
+    format: "int64",
+    ...normalizeParams(params)
+  });
+}
+function _uint64(Class, params) {
+  return new Class({
+    type: "bigint",
+    check: "bigint_format",
+    abort: false,
+    format: "uint64",
+    ...normalizeParams(params)
+  });
+}
+function _symbol(Class, params) {
+  return new Class({
+    type: "symbol",
+    ...normalizeParams(params)
+  });
+}
+function _undefined2(Class, params) {
+  return new Class({
+    type: "undefined",
+    ...normalizeParams(params)
+  });
+}
+function _null2(Class, params) {
+  return new Class({
+    type: "null",
+    ...normalizeParams(params)
+  });
+}
+function _any(Class) {
+  return new Class({
+    type: "any"
   });
 }
 function _unknown(Class) {
@@ -2884,6 +4319,24 @@ function _unknown(Class) {
 function _never(Class, params) {
   return new Class({
     type: "never",
+    ...normalizeParams(params)
+  });
+}
+function _void(Class, params) {
+  return new Class({
+    type: "void",
+    ...normalizeParams(params)
+  });
+}
+function _date(Class, params) {
+  return new Class({
+    type: "date",
+    ...normalizeParams(params)
+  });
+}
+function _nan(Class, params) {
+  return new Class({
+    type: "nan",
     ...normalizeParams(params)
   });
 }
@@ -2919,11 +4372,44 @@ function _gte(value, params) {
     inclusive: true
   });
 }
+function _positive(params) {
+  return _gt(0, params);
+}
+function _negative(params) {
+  return _lt(0, params);
+}
+function _nonpositive(params) {
+  return _lte(0, params);
+}
+function _nonnegative(params) {
+  return _gte(0, params);
+}
 function _multipleOf(value, params) {
   return new $ZodCheckMultipleOf({
     check: "multiple_of",
     ...normalizeParams(params),
     value
+  });
+}
+function _maxSize(maximum, params) {
+  return new $ZodCheckMaxSize({
+    check: "max_size",
+    ...normalizeParams(params),
+    maximum
+  });
+}
+function _minSize(minimum, params) {
+  return new $ZodCheckMinSize({
+    check: "min_size",
+    ...normalizeParams(params),
+    minimum
+  });
+}
+function _size(size, params) {
+  return new $ZodCheckSizeEquals({
+    check: "size_equals",
+    ...normalizeParams(params),
+    size
   });
 }
 function _maxLength(maximum, params) {
@@ -2994,6 +4480,21 @@ function _endsWith(suffix, params) {
     suffix
   });
 }
+function _property(property, schema, params) {
+  return new $ZodCheckProperty({
+    check: "property",
+    property,
+    schema,
+    ...normalizeParams(params)
+  });
+}
+function _mime(types, params) {
+  return new $ZodCheckMimeType({
+    check: "mime_type",
+    mime: types,
+    ...normalizeParams(params)
+  });
+}
 function _overwrite(tx) {
   return new $ZodCheckOverwrite({
     check: "overwrite",
@@ -3021,6 +4522,23 @@ function _array(Class, element, params) {
     element,
     ...normalizeParams(params)
   });
+}
+function _file(Class, params) {
+  return new Class({
+    type: "file",
+    ...normalizeParams(params)
+  });
+}
+function _custom(Class, fn, _params) {
+  const norm = normalizeParams(_params);
+  norm.abort ?? (norm.abort = true);
+  const schema = new Class({
+    type: "custom",
+    check: "custom",
+    fn,
+    ...norm
+  });
+  return schema;
 }
 function _refine(Class, fn, _params) {
   const schema = new Class({
@@ -3059,7 +4577,95 @@ function _check(fn, params) {
   ch._zod.check = fn;
   return ch;
 }
-// ../../../home/hatch/workspace/ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/core/to-json-schema.js
+function describe(description) {
+  const ch = new $ZodCheck({ check: "describe" });
+  ch._zod.onattach = [
+    (inst) => {
+      const existing = globalRegistry.get(inst) ?? {};
+      globalRegistry.add(inst, { ...existing, description });
+    }
+  ];
+  ch._zod.check = () => {};
+  return ch;
+}
+function meta(metadata) {
+  const ch = new $ZodCheck({ check: "meta" });
+  ch._zod.onattach = [
+    (inst) => {
+      const existing = globalRegistry.get(inst) ?? {};
+      globalRegistry.add(inst, { ...existing, ...metadata });
+    }
+  ];
+  ch._zod.check = () => {};
+  return ch;
+}
+function _stringbool(Classes, _params) {
+  const params = normalizeParams(_params);
+  let truthyArray = params.truthy ?? ["true", "1", "yes", "on", "y", "enabled"];
+  let falsyArray = params.falsy ?? ["false", "0", "no", "off", "n", "disabled"];
+  if (params.case !== "sensitive") {
+    truthyArray = truthyArray.map((v) => typeof v === "string" ? v.toLowerCase() : v);
+    falsyArray = falsyArray.map((v) => typeof v === "string" ? v.toLowerCase() : v);
+  }
+  const truthySet = new Set(truthyArray);
+  const falsySet = new Set(falsyArray);
+  const _Codec = Classes.Codec ?? $ZodCodec;
+  const _Boolean = Classes.Boolean ?? $ZodBoolean;
+  const _String = Classes.String ?? $ZodString;
+  const stringSchema = new _String({ type: "string", error: params.error });
+  const booleanSchema = new _Boolean({ type: "boolean", error: params.error });
+  const codec = new _Codec({
+    type: "pipe",
+    in: stringSchema,
+    out: booleanSchema,
+    transform: (input, payload) => {
+      let data = input;
+      if (params.case !== "sensitive")
+        data = data.toLowerCase();
+      if (truthySet.has(data)) {
+        return true;
+      } else if (falsySet.has(data)) {
+        return false;
+      } else {
+        payload.issues.push({
+          code: "invalid_value",
+          expected: "stringbool",
+          values: [...truthySet, ...falsySet],
+          input: payload.value,
+          inst: codec,
+          continue: false
+        });
+        return {};
+      }
+    },
+    reverseTransform: (input, _payload) => {
+      if (input === true) {
+        return truthyArray[0] || "true";
+      } else {
+        return falsyArray[0] || "false";
+      }
+    },
+    error: params.error
+  });
+  return codec;
+}
+function _stringFormat(Class, format, fnOrRegex, _params = {}) {
+  const params = normalizeParams(_params);
+  const def = {
+    ...normalizeParams(_params),
+    check: "string_format",
+    type: "string",
+    format,
+    fn: typeof fnOrRegex === "function" ? fnOrRegex : (val) => fnOrRegex.test(val),
+    ...params
+  };
+  if (fnOrRegex instanceof RegExp) {
+    def.pattern = fnOrRegex;
+  }
+  const inst = new Class(def);
+  return inst;
+}
+// ../../../../ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/core/to-json-schema.js
 function initializeContext(params) {
   let target = params?.target ?? "draft-2020-12";
   if (target === "draft-4")
@@ -3411,7 +5017,7 @@ var createStandardJSONSchemaMethod = (schema, io, processors = {}) => (params) =
   extractDefs(ctx, schema);
   return finalize(ctx, schema);
 };
-// ../../../home/hatch/workspace/ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/core/json-schema-processors.js
+// ../../../../ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/core/json-schema-processors.js
 var formatMap = {
   guid: "uuid",
   url: "uri",
@@ -3487,10 +5093,45 @@ var numberProcessor = (schema, ctx, _json, _params) => {
 var booleanProcessor = (_schema, _ctx, json, _params) => {
   json.type = "boolean";
 };
+var bigintProcessor = (_schema, ctx, _json, _params) => {
+  if (ctx.unrepresentable === "throw") {
+    throw new Error("BigInt cannot be represented in JSON Schema");
+  }
+};
+var symbolProcessor = (_schema, ctx, _json, _params) => {
+  if (ctx.unrepresentable === "throw") {
+    throw new Error("Symbols cannot be represented in JSON Schema");
+  }
+};
+var nullProcessor = (_schema, ctx, json, _params) => {
+  if (ctx.target === "openapi-3.0") {
+    json.type = "string";
+    json.nullable = true;
+    json.enum = [null];
+  } else {
+    json.type = "null";
+  }
+};
+var undefinedProcessor = (_schema, ctx, _json, _params) => {
+  if (ctx.unrepresentable === "throw") {
+    throw new Error("Undefined cannot be represented in JSON Schema");
+  }
+};
+var voidProcessor = (_schema, ctx, _json, _params) => {
+  if (ctx.unrepresentable === "throw") {
+    throw new Error("Void cannot be represented in JSON Schema");
+  }
+};
 var neverProcessor = (_schema, _ctx, json, _params) => {
   json.not = {};
 };
+var anyProcessor = (_schema, _ctx, _json, _params) => {};
 var unknownProcessor = (_schema, _ctx, _json, _params) => {};
+var dateProcessor = (_schema, ctx, _json, _params) => {
+  if (ctx.unrepresentable === "throw") {
+    throw new Error("Date cannot be represented in JSON Schema");
+  }
+};
 var enumProcessor = (schema, _ctx, json, _params) => {
   const def = schema._zod.def;
   const values = getEnumValues(def.entries);
@@ -3538,14 +5179,69 @@ var literalProcessor = (schema, ctx, json, _params) => {
     json.enum = vals;
   }
 };
+var nanProcessor = (_schema, ctx, _json, _params) => {
+  if (ctx.unrepresentable === "throw") {
+    throw new Error("NaN cannot be represented in JSON Schema");
+  }
+};
+var templateLiteralProcessor = (schema, _ctx, json, _params) => {
+  const _json = json;
+  const pattern = schema._zod.pattern;
+  if (!pattern)
+    throw new Error("Pattern not found in template literal");
+  _json.type = "string";
+  _json.pattern = pattern.source;
+};
+var fileProcessor = (schema, _ctx, json, _params) => {
+  const _json = json;
+  const file = {
+    type: "string",
+    format: "binary",
+    contentEncoding: "binary"
+  };
+  const { minimum, maximum, mime } = schema._zod.bag;
+  if (minimum !== undefined)
+    file.minLength = minimum;
+  if (maximum !== undefined)
+    file.maxLength = maximum;
+  if (mime) {
+    if (mime.length === 1) {
+      file.contentMediaType = mime[0];
+      Object.assign(_json, file);
+    } else {
+      Object.assign(_json, file);
+      _json.anyOf = mime.map((m) => ({ contentMediaType: m }));
+    }
+  } else {
+    Object.assign(_json, file);
+  }
+};
+var successProcessor = (_schema, _ctx, json, _params) => {
+  json.type = "boolean";
+};
 var customProcessor = (_schema, ctx, _json, _params) => {
   if (ctx.unrepresentable === "throw") {
     throw new Error("Custom types cannot be represented in JSON Schema");
   }
 };
+var functionProcessor = (_schema, ctx, _json, _params) => {
+  if (ctx.unrepresentable === "throw") {
+    throw new Error("Function types cannot be represented in JSON Schema");
+  }
+};
 var transformProcessor = (_schema, ctx, _json, _params) => {
   if (ctx.unrepresentable === "throw") {
     throw new Error("Transforms cannot be represented in JSON Schema");
+  }
+};
+var mapProcessor = (_schema, ctx, _json, _params) => {
+  if (ctx.unrepresentable === "throw") {
+    throw new Error("Map cannot be represented in JSON Schema");
+  }
+};
+var setProcessor = (_schema, ctx, _json, _params) => {
+  if (ctx.unrepresentable === "throw") {
+    throw new Error("Set cannot be represented in JSON Schema");
   }
 };
 var arrayProcessor = (schema, ctx, _json, params) => {
@@ -3627,6 +5323,48 @@ var intersectionProcessor = (schema, ctx, json, params) => {
     ...isSimpleIntersection(b) ? b.allOf : [b]
   ];
   json.allOf = allOf;
+};
+var tupleProcessor = (schema, ctx, _json, params) => {
+  const json = _json;
+  const def = schema._zod.def;
+  json.type = "array";
+  const prefixPath = ctx.target === "draft-2020-12" ? "prefixItems" : "items";
+  const restPath = ctx.target === "draft-2020-12" ? "items" : ctx.target === "openapi-3.0" ? "items" : "additionalItems";
+  const prefixItems = def.items.map((x, i) => process2(x, ctx, {
+    ...params,
+    path: [...params.path, prefixPath, i]
+  }));
+  const rest = def.rest ? process2(def.rest, ctx, {
+    ...params,
+    path: [...params.path, restPath, ...ctx.target === "openapi-3.0" ? [def.items.length] : []]
+  }) : null;
+  if (ctx.target === "draft-2020-12") {
+    json.prefixItems = prefixItems;
+    if (rest) {
+      json.items = rest;
+    }
+  } else if (ctx.target === "openapi-3.0") {
+    json.items = {
+      anyOf: prefixItems
+    };
+    if (rest) {
+      json.items.anyOf.push(rest);
+    }
+    json.minItems = prefixItems.length;
+    if (!rest) {
+      json.maxItems = prefixItems.length;
+    }
+  } else {
+    json.items = prefixItems;
+    if (rest) {
+      json.additionalItems = rest;
+    }
+  }
+  const { minimum, maximum } = schema._zod.bag;
+  if (typeof minimum === "number")
+    json.minItems = minimum;
+  if (typeof maximum === "number")
+    json.maxItems = maximum;
 };
 var recordProcessor = (schema, ctx, _json, params) => {
   const json = _json;
@@ -3724,13 +5462,25 @@ var readonlyProcessor = (schema, ctx, json, params) => {
   seen.ref = def.innerType;
   json.readOnly = true;
 };
+var promiseProcessor = (schema, ctx, _json, params) => {
+  const def = schema._zod.def;
+  process2(def.innerType, ctx, params);
+  const seen = ctx.seen.get(schema);
+  seen.ref = def.innerType;
+};
 var optionalProcessor = (schema, ctx, _json, params) => {
   const def = schema._zod.def;
   process2(def.innerType, ctx, params);
   const seen = ctx.seen.get(schema);
   seen.ref = def.innerType;
 };
-// ../../../home/hatch/workspace/ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/classic/iso.js
+var lazyProcessor = (schema, ctx, _json, params) => {
+  const innerType = schema._zod.innerType;
+  process2(innerType, ctx, params);
+  const seen = ctx.seen.get(schema);
+  seen.ref = innerType;
+};
+// ../../../../ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/classic/iso.js
 var ZodISODateTime = /* @__PURE__ */ $constructor("ZodISODateTime", (inst, def) => {
   $ZodISODateTime.init(inst, def);
   ZodStringFormat.init(inst, def);
@@ -3760,7 +5510,7 @@ function duration2(params) {
   return _isoDuration(ZodISODuration, params);
 }
 
-// ../../../home/hatch/workspace/ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/classic/errors.js
+// ../../../../ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/classic/errors.js
 var initializer2 = (inst, issues) => {
   $ZodError.init(inst, issues);
   inst.name = "ZodError";
@@ -3794,7 +5544,7 @@ var ZodRealError = /* @__PURE__ */ $constructor("ZodError", initializer2, {
   Parent: Error
 });
 
-// ../../../home/hatch/workspace/ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/classic/parse.js
+// ../../../../ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/classic/parse.js
 var parse3 = /* @__PURE__ */ _parse(ZodRealError);
 var parseAsync2 = /* @__PURE__ */ _parseAsync(ZodRealError);
 var safeParse2 = /* @__PURE__ */ _safeParse(ZodRealError);
@@ -3808,7 +5558,7 @@ var safeDecode = /* @__PURE__ */ _safeDecode(ZodRealError);
 var safeEncodeAsync = /* @__PURE__ */ _safeEncodeAsync(ZodRealError);
 var safeDecodeAsync = /* @__PURE__ */ _safeDecodeAsync(ZodRealError);
 
-// ../../../home/hatch/workspace/ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/classic/schemas.js
+// ../../../../ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/classic/schemas.js
 var _installedGroups = /* @__PURE__ */ new WeakMap;
 function _installLazyMethods(inst, group, methods) {
   const proto = Object.getPrototypeOf(inst);
@@ -3894,8 +5644,8 @@ var ZodType = /* @__PURE__ */ $constructor("ZodType", (inst, def) => {
       reg.add(this, meta);
       return this;
     },
-    refine(check, params) {
-      return this.check(refine(check, params));
+    refine(check2, params) {
+      return this.check(refine(check2, params));
     },
     superRefine(refinement, params) {
       return this.check(superRefine(refinement, params));
@@ -3978,7 +5728,7 @@ var ZodType = /* @__PURE__ */ $constructor("ZodType", (inst, def) => {
 var _ZodString = /* @__PURE__ */ $constructor("_ZodString", (inst, def) => {
   $ZodString.init(inst, def);
   ZodType.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json, params) => stringProcessor(inst, ctx, json, params);
+  inst._zod.processJSONSchema = (ctx, json2, params) => stringProcessor(inst, ctx, json2, params);
   const bag = inst._zod.bag;
   inst.format = bag.format ?? null;
   inst.minLength = bag.minimum ?? null;
@@ -4073,82 +5823,183 @@ var ZodEmail = /* @__PURE__ */ $constructor("ZodEmail", (inst, def) => {
   $ZodEmail.init(inst, def);
   ZodStringFormat.init(inst, def);
 });
+function email2(params) {
+  return _email(ZodEmail, params);
+}
 var ZodGUID = /* @__PURE__ */ $constructor("ZodGUID", (inst, def) => {
   $ZodGUID.init(inst, def);
   ZodStringFormat.init(inst, def);
 });
+function guid2(params) {
+  return _guid(ZodGUID, params);
+}
 var ZodUUID = /* @__PURE__ */ $constructor("ZodUUID", (inst, def) => {
   $ZodUUID.init(inst, def);
   ZodStringFormat.init(inst, def);
 });
+function uuid2(params) {
+  return _uuid(ZodUUID, params);
+}
+function uuidv4(params) {
+  return _uuidv4(ZodUUID, params);
+}
+function uuidv6(params) {
+  return _uuidv6(ZodUUID, params);
+}
+function uuidv7(params) {
+  return _uuidv7(ZodUUID, params);
+}
 var ZodURL = /* @__PURE__ */ $constructor("ZodURL", (inst, def) => {
   $ZodURL.init(inst, def);
   ZodStringFormat.init(inst, def);
 });
+function url(params) {
+  return _url(ZodURL, params);
+}
+function httpUrl(params) {
+  return _url(ZodURL, {
+    protocol: httpProtocol,
+    hostname: domain,
+    ...normalizeParams(params)
+  });
+}
 var ZodEmoji = /* @__PURE__ */ $constructor("ZodEmoji", (inst, def) => {
   $ZodEmoji.init(inst, def);
   ZodStringFormat.init(inst, def);
 });
+function emoji2(params) {
+  return _emoji2(ZodEmoji, params);
+}
 var ZodNanoID = /* @__PURE__ */ $constructor("ZodNanoID", (inst, def) => {
   $ZodNanoID.init(inst, def);
   ZodStringFormat.init(inst, def);
 });
+function nanoid2(params) {
+  return _nanoid(ZodNanoID, params);
+}
 var ZodCUID = /* @__PURE__ */ $constructor("ZodCUID", (inst, def) => {
   $ZodCUID.init(inst, def);
   ZodStringFormat.init(inst, def);
 });
+function cuid3(params) {
+  return _cuid(ZodCUID, params);
+}
 var ZodCUID2 = /* @__PURE__ */ $constructor("ZodCUID2", (inst, def) => {
   $ZodCUID2.init(inst, def);
   ZodStringFormat.init(inst, def);
 });
+function cuid22(params) {
+  return _cuid2(ZodCUID2, params);
+}
 var ZodULID = /* @__PURE__ */ $constructor("ZodULID", (inst, def) => {
   $ZodULID.init(inst, def);
   ZodStringFormat.init(inst, def);
 });
+function ulid2(params) {
+  return _ulid(ZodULID, params);
+}
 var ZodXID = /* @__PURE__ */ $constructor("ZodXID", (inst, def) => {
   $ZodXID.init(inst, def);
   ZodStringFormat.init(inst, def);
 });
+function xid2(params) {
+  return _xid(ZodXID, params);
+}
 var ZodKSUID = /* @__PURE__ */ $constructor("ZodKSUID", (inst, def) => {
   $ZodKSUID.init(inst, def);
   ZodStringFormat.init(inst, def);
 });
+function ksuid2(params) {
+  return _ksuid(ZodKSUID, params);
+}
 var ZodIPv4 = /* @__PURE__ */ $constructor("ZodIPv4", (inst, def) => {
   $ZodIPv4.init(inst, def);
   ZodStringFormat.init(inst, def);
 });
+function ipv42(params) {
+  return _ipv4(ZodIPv4, params);
+}
+var ZodMAC = /* @__PURE__ */ $constructor("ZodMAC", (inst, def) => {
+  $ZodMAC.init(inst, def);
+  ZodStringFormat.init(inst, def);
+});
+function mac2(params) {
+  return _mac(ZodMAC, params);
+}
 var ZodIPv6 = /* @__PURE__ */ $constructor("ZodIPv6", (inst, def) => {
   $ZodIPv6.init(inst, def);
   ZodStringFormat.init(inst, def);
 });
+function ipv62(params) {
+  return _ipv6(ZodIPv6, params);
+}
 var ZodCIDRv4 = /* @__PURE__ */ $constructor("ZodCIDRv4", (inst, def) => {
   $ZodCIDRv4.init(inst, def);
   ZodStringFormat.init(inst, def);
 });
+function cidrv42(params) {
+  return _cidrv4(ZodCIDRv4, params);
+}
 var ZodCIDRv6 = /* @__PURE__ */ $constructor("ZodCIDRv6", (inst, def) => {
   $ZodCIDRv6.init(inst, def);
   ZodStringFormat.init(inst, def);
 });
+function cidrv62(params) {
+  return _cidrv6(ZodCIDRv6, params);
+}
 var ZodBase64 = /* @__PURE__ */ $constructor("ZodBase64", (inst, def) => {
   $ZodBase64.init(inst, def);
   ZodStringFormat.init(inst, def);
 });
+function base642(params) {
+  return _base64(ZodBase64, params);
+}
 var ZodBase64URL = /* @__PURE__ */ $constructor("ZodBase64URL", (inst, def) => {
   $ZodBase64URL.init(inst, def);
   ZodStringFormat.init(inst, def);
 });
+function base64url2(params) {
+  return _base64url(ZodBase64URL, params);
+}
 var ZodE164 = /* @__PURE__ */ $constructor("ZodE164", (inst, def) => {
   $ZodE164.init(inst, def);
   ZodStringFormat.init(inst, def);
 });
+function e1642(params) {
+  return _e164(ZodE164, params);
+}
 var ZodJWT = /* @__PURE__ */ $constructor("ZodJWT", (inst, def) => {
   $ZodJWT.init(inst, def);
   ZodStringFormat.init(inst, def);
 });
+function jwt(params) {
+  return _jwt(ZodJWT, params);
+}
+var ZodCustomStringFormat = /* @__PURE__ */ $constructor("ZodCustomStringFormat", (inst, def) => {
+  $ZodCustomStringFormat.init(inst, def);
+  ZodStringFormat.init(inst, def);
+});
+function stringFormat(format, fnOrRegex, _params = {}) {
+  return _stringFormat(ZodCustomStringFormat, format, fnOrRegex, _params);
+}
+function hostname2(_params) {
+  return _stringFormat(ZodCustomStringFormat, "hostname", hostname, _params);
+}
+function hex2(_params) {
+  return _stringFormat(ZodCustomStringFormat, "hex", hex, _params);
+}
+function hash(alg, params) {
+  const enc = params?.enc ?? "hex";
+  const format = `${alg}_${enc}`;
+  const regex = exports_regexes[format];
+  if (!regex)
+    throw new Error(`Unrecognized hash format: ${format}`);
+  return _stringFormat(ZodCustomStringFormat, format, regex, params);
+}
 var ZodNumber = /* @__PURE__ */ $constructor("ZodNumber", (inst, def) => {
   $ZodNumber.init(inst, def);
   ZodType.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json, params) => numberProcessor(inst, ctx, json, params);
+  inst._zod.processJSONSchema = (ctx, json2, params) => numberProcessor(inst, ctx, json2, params);
   _installLazyMethods(inst, "ZodNumber", {
     gt(value, params) {
       return this.check(_gt(value, params));
@@ -4213,18 +6064,97 @@ var ZodNumberFormat = /* @__PURE__ */ $constructor("ZodNumberFormat", (inst, def
 function int(params) {
   return _int(ZodNumberFormat, params);
 }
+function float32(params) {
+  return _float32(ZodNumberFormat, params);
+}
+function float64(params) {
+  return _float64(ZodNumberFormat, params);
+}
+function int32(params) {
+  return _int32(ZodNumberFormat, params);
+}
+function uint32(params) {
+  return _uint32(ZodNumberFormat, params);
+}
 var ZodBoolean = /* @__PURE__ */ $constructor("ZodBoolean", (inst, def) => {
   $ZodBoolean.init(inst, def);
   ZodType.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json, params) => booleanProcessor(inst, ctx, json, params);
+  inst._zod.processJSONSchema = (ctx, json2, params) => booleanProcessor(inst, ctx, json2, params);
 });
 function boolean2(params) {
   return _boolean(ZodBoolean, params);
 }
+var ZodBigInt = /* @__PURE__ */ $constructor("ZodBigInt", (inst, def) => {
+  $ZodBigInt.init(inst, def);
+  ZodType.init(inst, def);
+  inst._zod.processJSONSchema = (ctx, json2, params) => bigintProcessor(inst, ctx, json2, params);
+  inst.gte = (value, params) => inst.check(_gte(value, params));
+  inst.min = (value, params) => inst.check(_gte(value, params));
+  inst.gt = (value, params) => inst.check(_gt(value, params));
+  inst.gte = (value, params) => inst.check(_gte(value, params));
+  inst.min = (value, params) => inst.check(_gte(value, params));
+  inst.lt = (value, params) => inst.check(_lt(value, params));
+  inst.lte = (value, params) => inst.check(_lte(value, params));
+  inst.max = (value, params) => inst.check(_lte(value, params));
+  inst.positive = (params) => inst.check(_gt(BigInt(0), params));
+  inst.negative = (params) => inst.check(_lt(BigInt(0), params));
+  inst.nonpositive = (params) => inst.check(_lte(BigInt(0), params));
+  inst.nonnegative = (params) => inst.check(_gte(BigInt(0), params));
+  inst.multipleOf = (value, params) => inst.check(_multipleOf(value, params));
+  const bag = inst._zod.bag;
+  inst.minValue = bag.minimum ?? null;
+  inst.maxValue = bag.maximum ?? null;
+  inst.format = bag.format ?? null;
+});
+function bigint2(params) {
+  return _bigint(ZodBigInt, params);
+}
+var ZodBigIntFormat = /* @__PURE__ */ $constructor("ZodBigIntFormat", (inst, def) => {
+  $ZodBigIntFormat.init(inst, def);
+  ZodBigInt.init(inst, def);
+});
+function int64(params) {
+  return _int64(ZodBigIntFormat, params);
+}
+function uint64(params) {
+  return _uint64(ZodBigIntFormat, params);
+}
+var ZodSymbol = /* @__PURE__ */ $constructor("ZodSymbol", (inst, def) => {
+  $ZodSymbol.init(inst, def);
+  ZodType.init(inst, def);
+  inst._zod.processJSONSchema = (ctx, json2, params) => symbolProcessor(inst, ctx, json2, params);
+});
+function symbol(params) {
+  return _symbol(ZodSymbol, params);
+}
+var ZodUndefined = /* @__PURE__ */ $constructor("ZodUndefined", (inst, def) => {
+  $ZodUndefined.init(inst, def);
+  ZodType.init(inst, def);
+  inst._zod.processJSONSchema = (ctx, json2, params) => undefinedProcessor(inst, ctx, json2, params);
+});
+function _undefined3(params) {
+  return _undefined2(ZodUndefined, params);
+}
+var ZodNull = /* @__PURE__ */ $constructor("ZodNull", (inst, def) => {
+  $ZodNull.init(inst, def);
+  ZodType.init(inst, def);
+  inst._zod.processJSONSchema = (ctx, json2, params) => nullProcessor(inst, ctx, json2, params);
+});
+function _null3(params) {
+  return _null2(ZodNull, params);
+}
+var ZodAny = /* @__PURE__ */ $constructor("ZodAny", (inst, def) => {
+  $ZodAny.init(inst, def);
+  ZodType.init(inst, def);
+  inst._zod.processJSONSchema = (ctx, json2, params) => anyProcessor(inst, ctx, json2, params);
+});
+function any() {
+  return _any(ZodAny);
+}
 var ZodUnknown = /* @__PURE__ */ $constructor("ZodUnknown", (inst, def) => {
   $ZodUnknown.init(inst, def);
   ZodType.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json, params) => unknownProcessor(inst, ctx, json, params);
+  inst._zod.processJSONSchema = (ctx, json2, params) => unknownProcessor(inst, ctx, json2, params);
 });
 function unknown() {
   return _unknown(ZodUnknown);
@@ -4232,15 +6162,36 @@ function unknown() {
 var ZodNever = /* @__PURE__ */ $constructor("ZodNever", (inst, def) => {
   $ZodNever.init(inst, def);
   ZodType.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json, params) => neverProcessor(inst, ctx, json, params);
+  inst._zod.processJSONSchema = (ctx, json2, params) => neverProcessor(inst, ctx, json2, params);
 });
 function never(params) {
   return _never(ZodNever, params);
 }
+var ZodVoid = /* @__PURE__ */ $constructor("ZodVoid", (inst, def) => {
+  $ZodVoid.init(inst, def);
+  ZodType.init(inst, def);
+  inst._zod.processJSONSchema = (ctx, json2, params) => voidProcessor(inst, ctx, json2, params);
+});
+function _void2(params) {
+  return _void(ZodVoid, params);
+}
+var ZodDate = /* @__PURE__ */ $constructor("ZodDate", (inst, def) => {
+  $ZodDate.init(inst, def);
+  ZodType.init(inst, def);
+  inst._zod.processJSONSchema = (ctx, json2, params) => dateProcessor(inst, ctx, json2, params);
+  inst.min = (value, params) => inst.check(_gte(value, params));
+  inst.max = (value, params) => inst.check(_lte(value, params));
+  const c = inst._zod.bag;
+  inst.minDate = c.minimum ? new Date(c.minimum) : null;
+  inst.maxDate = c.maximum ? new Date(c.maximum) : null;
+});
+function date3(params) {
+  return _date(ZodDate, params);
+}
 var ZodArray = /* @__PURE__ */ $constructor("ZodArray", (inst, def) => {
   $ZodArray.init(inst, def);
   ZodType.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json, params) => arrayProcessor(inst, ctx, json, params);
+  inst._zod.processJSONSchema = (ctx, json2, params) => arrayProcessor(inst, ctx, json2, params);
   inst.element = def.element;
   _installLazyMethods(inst, "ZodArray", {
     min(n, params) {
@@ -4263,10 +6214,14 @@ var ZodArray = /* @__PURE__ */ $constructor("ZodArray", (inst, def) => {
 function array(element, params) {
   return _array(ZodArray, element, params);
 }
+function keyof(schema) {
+  const shape = schema._zod.def.shape;
+  return _enum(Object.keys(shape));
+}
 var ZodObject = /* @__PURE__ */ $constructor("ZodObject", (inst, def) => {
   $ZodObjectJIT.init(inst, def);
   ZodType.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json, params) => objectProcessor(inst, ctx, json, params);
+  inst._zod.processJSONSchema = (ctx, json2, params) => objectProcessor(inst, ctx, json2, params);
   defineLazy(inst, "shape", () => {
     return def.shape;
   });
@@ -4320,10 +6275,26 @@ function object(shape, params) {
   };
   return new ZodObject(def);
 }
+function strictObject(shape, params) {
+  return new ZodObject({
+    type: "object",
+    shape,
+    catchall: never(),
+    ...normalizeParams(params)
+  });
+}
+function looseObject(shape, params) {
+  return new ZodObject({
+    type: "object",
+    shape,
+    catchall: unknown(),
+    ...normalizeParams(params)
+  });
+}
 var ZodUnion = /* @__PURE__ */ $constructor("ZodUnion", (inst, def) => {
   $ZodUnion.init(inst, def);
   ZodType.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json, params) => unionProcessor(inst, ctx, json, params);
+  inst._zod.processJSONSchema = (ctx, json2, params) => unionProcessor(inst, ctx, json2, params);
   inst.options = def.options;
 });
 function union(options, params) {
@@ -4333,10 +6304,36 @@ function union(options, params) {
     ...normalizeParams(params)
   });
 }
+var ZodXor = /* @__PURE__ */ $constructor("ZodXor", (inst, def) => {
+  ZodUnion.init(inst, def);
+  $ZodXor.init(inst, def);
+  inst._zod.processJSONSchema = (ctx, json2, params) => unionProcessor(inst, ctx, json2, params);
+  inst.options = def.options;
+});
+function xor(options, params) {
+  return new ZodXor({
+    type: "union",
+    options,
+    inclusive: false,
+    ...normalizeParams(params)
+  });
+}
+var ZodDiscriminatedUnion = /* @__PURE__ */ $constructor("ZodDiscriminatedUnion", (inst, def) => {
+  ZodUnion.init(inst, def);
+  $ZodDiscriminatedUnion.init(inst, def);
+});
+function discriminatedUnion(discriminator, options, params) {
+  return new ZodDiscriminatedUnion({
+    type: "union",
+    options,
+    discriminator,
+    ...normalizeParams(params)
+  });
+}
 var ZodIntersection = /* @__PURE__ */ $constructor("ZodIntersection", (inst, def) => {
   $ZodIntersection.init(inst, def);
   ZodType.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json, params) => intersectionProcessor(inst, ctx, json, params);
+  inst._zod.processJSONSchema = (ctx, json2, params) => intersectionProcessor(inst, ctx, json2, params);
 });
 function intersection(left, right) {
   return new ZodIntersection({
@@ -4345,10 +6342,30 @@ function intersection(left, right) {
     right
   });
 }
+var ZodTuple = /* @__PURE__ */ $constructor("ZodTuple", (inst, def) => {
+  $ZodTuple.init(inst, def);
+  ZodType.init(inst, def);
+  inst._zod.processJSONSchema = (ctx, json2, params) => tupleProcessor(inst, ctx, json2, params);
+  inst.rest = (rest) => inst.clone({
+    ...inst._zod.def,
+    rest
+  });
+});
+function tuple(items, _paramsOrRest, _params) {
+  const hasRest = _paramsOrRest instanceof $ZodType;
+  const params = hasRest ? _params : _paramsOrRest;
+  const rest = hasRest ? _paramsOrRest : null;
+  return new ZodTuple({
+    type: "tuple",
+    items,
+    rest,
+    ...normalizeParams(params)
+  });
+}
 var ZodRecord = /* @__PURE__ */ $constructor("ZodRecord", (inst, def) => {
   $ZodRecord.init(inst, def);
   ZodType.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json, params) => recordProcessor(inst, ctx, json, params);
+  inst._zod.processJSONSchema = (ctx, json2, params) => recordProcessor(inst, ctx, json2, params);
   inst.keyType = def.keyType;
   inst.valueType = def.valueType;
 });
@@ -4368,10 +6385,64 @@ function record(keyType, valueType, params) {
     ...normalizeParams(params)
   });
 }
+function partialRecord(keyType, valueType, params) {
+  const k = clone(keyType);
+  k._zod.values = undefined;
+  return new ZodRecord({
+    type: "record",
+    keyType: k,
+    valueType,
+    ...normalizeParams(params)
+  });
+}
+function looseRecord(keyType, valueType, params) {
+  return new ZodRecord({
+    type: "record",
+    keyType,
+    valueType,
+    mode: "loose",
+    ...normalizeParams(params)
+  });
+}
+var ZodMap = /* @__PURE__ */ $constructor("ZodMap", (inst, def) => {
+  $ZodMap.init(inst, def);
+  ZodType.init(inst, def);
+  inst._zod.processJSONSchema = (ctx, json2, params) => mapProcessor(inst, ctx, json2, params);
+  inst.keyType = def.keyType;
+  inst.valueType = def.valueType;
+  inst.min = (...args) => inst.check(_minSize(...args));
+  inst.nonempty = (params) => inst.check(_minSize(1, params));
+  inst.max = (...args) => inst.check(_maxSize(...args));
+  inst.size = (...args) => inst.check(_size(...args));
+});
+function map(keyType, valueType, params) {
+  return new ZodMap({
+    type: "map",
+    keyType,
+    valueType,
+    ...normalizeParams(params)
+  });
+}
+var ZodSet = /* @__PURE__ */ $constructor("ZodSet", (inst, def) => {
+  $ZodSet.init(inst, def);
+  ZodType.init(inst, def);
+  inst._zod.processJSONSchema = (ctx, json2, params) => setProcessor(inst, ctx, json2, params);
+  inst.min = (...args) => inst.check(_minSize(...args));
+  inst.nonempty = (params) => inst.check(_minSize(1, params));
+  inst.max = (...args) => inst.check(_maxSize(...args));
+  inst.size = (...args) => inst.check(_size(...args));
+});
+function set(valueType, params) {
+  return new ZodSet({
+    type: "set",
+    valueType,
+    ...normalizeParams(params)
+  });
+}
 var ZodEnum = /* @__PURE__ */ $constructor("ZodEnum", (inst, def) => {
   $ZodEnum.init(inst, def);
   ZodType.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json, params) => enumProcessor(inst, ctx, json, params);
+  inst._zod.processJSONSchema = (ctx, json2, params) => enumProcessor(inst, ctx, json2, params);
   inst.enum = def.entries;
   inst.options = Object.values(def.entries);
   const keys = new Set(Object.keys(def.entries));
@@ -4414,10 +6485,17 @@ function _enum(values, params) {
     ...normalizeParams(params)
   });
 }
+function nativeEnum(entries, params) {
+  return new ZodEnum({
+    type: "enum",
+    entries,
+    ...normalizeParams(params)
+  });
+}
 var ZodLiteral = /* @__PURE__ */ $constructor("ZodLiteral", (inst, def) => {
   $ZodLiteral.init(inst, def);
   ZodType.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json, params) => literalProcessor(inst, ctx, json, params);
+  inst._zod.processJSONSchema = (ctx, json2, params) => literalProcessor(inst, ctx, json2, params);
   inst.values = new Set(def.values);
   Object.defineProperty(inst, "value", {
     get() {
@@ -4435,10 +6513,21 @@ function literal(value, params) {
     ...normalizeParams(params)
   });
 }
+var ZodFile = /* @__PURE__ */ $constructor("ZodFile", (inst, def) => {
+  $ZodFile.init(inst, def);
+  ZodType.init(inst, def);
+  inst._zod.processJSONSchema = (ctx, json2, params) => fileProcessor(inst, ctx, json2, params);
+  inst.min = (size, params) => inst.check(_minSize(size, params));
+  inst.max = (size, params) => inst.check(_maxSize(size, params));
+  inst.mime = (types, params) => inst.check(_mime(Array.isArray(types) ? types : [types], params));
+});
+function file(params) {
+  return _file(ZodFile, params);
+}
 var ZodTransform = /* @__PURE__ */ $constructor("ZodTransform", (inst, def) => {
   $ZodTransform.init(inst, def);
   ZodType.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json, params) => transformProcessor(inst, ctx, json, params);
+  inst._zod.processJSONSchema = (ctx, json2, params) => transformProcessor(inst, ctx, json2, params);
   inst._zod.parse = (payload, _ctx) => {
     if (_ctx.direction === "backward") {
       throw new $ZodEncodeError(inst.constructor.name);
@@ -4478,7 +6567,7 @@ function transform(fn) {
 var ZodOptional = /* @__PURE__ */ $constructor("ZodOptional", (inst, def) => {
   $ZodOptional.init(inst, def);
   ZodType.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json, params) => optionalProcessor(inst, ctx, json, params);
+  inst._zod.processJSONSchema = (ctx, json2, params) => optionalProcessor(inst, ctx, json2, params);
   inst.unwrap = () => inst._zod.def.innerType;
 });
 function optional(innerType) {
@@ -4490,7 +6579,7 @@ function optional(innerType) {
 var ZodExactOptional = /* @__PURE__ */ $constructor("ZodExactOptional", (inst, def) => {
   $ZodExactOptional.init(inst, def);
   ZodType.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json, params) => optionalProcessor(inst, ctx, json, params);
+  inst._zod.processJSONSchema = (ctx, json2, params) => optionalProcessor(inst, ctx, json2, params);
   inst.unwrap = () => inst._zod.def.innerType;
 });
 function exactOptional(innerType) {
@@ -4502,7 +6591,7 @@ function exactOptional(innerType) {
 var ZodNullable = /* @__PURE__ */ $constructor("ZodNullable", (inst, def) => {
   $ZodNullable.init(inst, def);
   ZodType.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json, params) => nullableProcessor(inst, ctx, json, params);
+  inst._zod.processJSONSchema = (ctx, json2, params) => nullableProcessor(inst, ctx, json2, params);
   inst.unwrap = () => inst._zod.def.innerType;
 });
 function nullable(innerType) {
@@ -4511,10 +6600,13 @@ function nullable(innerType) {
     innerType
   });
 }
+function nullish2(innerType) {
+  return optional(nullable(innerType));
+}
 var ZodDefault = /* @__PURE__ */ $constructor("ZodDefault", (inst, def) => {
   $ZodDefault.init(inst, def);
   ZodType.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json, params) => defaultProcessor(inst, ctx, json, params);
+  inst._zod.processJSONSchema = (ctx, json2, params) => defaultProcessor(inst, ctx, json2, params);
   inst.unwrap = () => inst._zod.def.innerType;
   inst.removeDefault = inst.unwrap;
 });
@@ -4530,7 +6622,7 @@ function _default(innerType, defaultValue) {
 var ZodPrefault = /* @__PURE__ */ $constructor("ZodPrefault", (inst, def) => {
   $ZodPrefault.init(inst, def);
   ZodType.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json, params) => prefaultProcessor(inst, ctx, json, params);
+  inst._zod.processJSONSchema = (ctx, json2, params) => prefaultProcessor(inst, ctx, json2, params);
   inst.unwrap = () => inst._zod.def.innerType;
 });
 function prefault(innerType, defaultValue) {
@@ -4545,7 +6637,7 @@ function prefault(innerType, defaultValue) {
 var ZodNonOptional = /* @__PURE__ */ $constructor("ZodNonOptional", (inst, def) => {
   $ZodNonOptional.init(inst, def);
   ZodType.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json, params) => nonoptionalProcessor(inst, ctx, json, params);
+  inst._zod.processJSONSchema = (ctx, json2, params) => nonoptionalProcessor(inst, ctx, json2, params);
   inst.unwrap = () => inst._zod.def.innerType;
 });
 function nonoptional(innerType, params) {
@@ -4555,10 +6647,22 @@ function nonoptional(innerType, params) {
     ...normalizeParams(params)
   });
 }
+var ZodSuccess = /* @__PURE__ */ $constructor("ZodSuccess", (inst, def) => {
+  $ZodSuccess.init(inst, def);
+  ZodType.init(inst, def);
+  inst._zod.processJSONSchema = (ctx, json2, params) => successProcessor(inst, ctx, json2, params);
+  inst.unwrap = () => inst._zod.def.innerType;
+});
+function success(innerType) {
+  return new ZodSuccess({
+    type: "success",
+    innerType
+  });
+}
 var ZodCatch = /* @__PURE__ */ $constructor("ZodCatch", (inst, def) => {
   $ZodCatch.init(inst, def);
   ZodType.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json, params) => catchProcessor(inst, ctx, json, params);
+  inst._zod.processJSONSchema = (ctx, json2, params) => catchProcessor(inst, ctx, json2, params);
   inst.unwrap = () => inst._zod.def.innerType;
   inst.removeCatch = inst.unwrap;
 });
@@ -4569,10 +6673,18 @@ function _catch(innerType, catchValue) {
     catchValue: typeof catchValue === "function" ? catchValue : () => catchValue
   });
 }
+var ZodNaN = /* @__PURE__ */ $constructor("ZodNaN", (inst, def) => {
+  $ZodNaN.init(inst, def);
+  ZodType.init(inst, def);
+  inst._zod.processJSONSchema = (ctx, json2, params) => nanProcessor(inst, ctx, json2, params);
+});
+function nan(params) {
+  return _nan(ZodNaN, params);
+}
 var ZodPipe = /* @__PURE__ */ $constructor("ZodPipe", (inst, def) => {
   $ZodPipe.init(inst, def);
   ZodType.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json, params) => pipeProcessor(inst, ctx, json, params);
+  inst._zod.processJSONSchema = (ctx, json2, params) => pipeProcessor(inst, ctx, json2, params);
   inst.in = def.in;
   inst.out = def.out;
 });
@@ -4583,10 +6695,37 @@ function pipe(in_, out) {
     out
   });
 }
+var ZodCodec = /* @__PURE__ */ $constructor("ZodCodec", (inst, def) => {
+  ZodPipe.init(inst, def);
+  $ZodCodec.init(inst, def);
+});
+function codec(in_, out, params) {
+  return new ZodCodec({
+    type: "pipe",
+    in: in_,
+    out,
+    transform: params.decode,
+    reverseTransform: params.encode
+  });
+}
+function invertCodec(codec2) {
+  const def = codec2._zod.def;
+  return new ZodCodec({
+    type: "pipe",
+    in: def.out,
+    out: def.in,
+    transform: def.reverseTransform,
+    reverseTransform: def.transform
+  });
+}
+var ZodPreprocess = /* @__PURE__ */ $constructor("ZodPreprocess", (inst, def) => {
+  ZodPipe.init(inst, def);
+  $ZodPreprocess.init(inst, def);
+});
 var ZodReadonly = /* @__PURE__ */ $constructor("ZodReadonly", (inst, def) => {
   $ZodReadonly.init(inst, def);
   ZodType.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json, params) => readonlyProcessor(inst, ctx, json, params);
+  inst._zod.processJSONSchema = (ctx, json2, params) => readonlyProcessor(inst, ctx, json2, params);
   inst.unwrap = () => inst._zod.def.innerType;
 });
 function readonly(innerType) {
@@ -4595,17 +6734,129 @@ function readonly(innerType) {
     innerType
   });
 }
+var ZodTemplateLiteral = /* @__PURE__ */ $constructor("ZodTemplateLiteral", (inst, def) => {
+  $ZodTemplateLiteral.init(inst, def);
+  ZodType.init(inst, def);
+  inst._zod.processJSONSchema = (ctx, json2, params) => templateLiteralProcessor(inst, ctx, json2, params);
+});
+function templateLiteral(parts, params) {
+  return new ZodTemplateLiteral({
+    type: "template_literal",
+    parts,
+    ...normalizeParams(params)
+  });
+}
+var ZodLazy = /* @__PURE__ */ $constructor("ZodLazy", (inst, def) => {
+  $ZodLazy.init(inst, def);
+  ZodType.init(inst, def);
+  inst._zod.processJSONSchema = (ctx, json2, params) => lazyProcessor(inst, ctx, json2, params);
+  inst.unwrap = () => inst._zod.def.getter();
+});
+function lazy(getter) {
+  return new ZodLazy({
+    type: "lazy",
+    getter
+  });
+}
+var ZodPromise = /* @__PURE__ */ $constructor("ZodPromise", (inst, def) => {
+  $ZodPromise.init(inst, def);
+  ZodType.init(inst, def);
+  inst._zod.processJSONSchema = (ctx, json2, params) => promiseProcessor(inst, ctx, json2, params);
+  inst.unwrap = () => inst._zod.def.innerType;
+});
+function promise(innerType) {
+  return new ZodPromise({
+    type: "promise",
+    innerType
+  });
+}
+var ZodFunction = /* @__PURE__ */ $constructor("ZodFunction", (inst, def) => {
+  $ZodFunction.init(inst, def);
+  ZodType.init(inst, def);
+  inst._zod.processJSONSchema = (ctx, json2, params) => functionProcessor(inst, ctx, json2, params);
+});
+function _function(params) {
+  return new ZodFunction({
+    type: "function",
+    input: Array.isArray(params?.input) ? tuple(params?.input) : params?.input ?? array(unknown()),
+    output: params?.output ?? unknown()
+  });
+}
 var ZodCustom = /* @__PURE__ */ $constructor("ZodCustom", (inst, def) => {
   $ZodCustom.init(inst, def);
   ZodType.init(inst, def);
-  inst._zod.processJSONSchema = (ctx, json, params) => customProcessor(inst, ctx, json, params);
+  inst._zod.processJSONSchema = (ctx, json2, params) => customProcessor(inst, ctx, json2, params);
 });
+function check(fn) {
+  const ch = new $ZodCheck({
+    check: "custom"
+  });
+  ch._zod.check = fn;
+  return ch;
+}
+function custom(fn, _params) {
+  return _custom(ZodCustom, fn ?? (() => true), _params);
+}
 function refine(fn, _params = {}) {
   return _refine(ZodCustom, fn, _params);
 }
 function superRefine(fn, params) {
   return _superRefine(fn, params);
 }
+var describe2 = describe;
+var meta2 = meta;
+function _instanceof(cls, params = {}) {
+  const inst = new ZodCustom({
+    type: "custom",
+    check: "custom",
+    fn: (data) => data instanceof cls,
+    abort: true,
+    ...normalizeParams(params)
+  });
+  inst._zod.bag.Class = cls;
+  inst._zod.check = (payload) => {
+    if (!(payload.value instanceof cls)) {
+      payload.issues.push({
+        code: "invalid_type",
+        expected: cls.name,
+        input: payload.value,
+        inst,
+        path: [...inst._zod.def.path ?? []]
+      });
+    }
+  };
+  return inst;
+}
+var stringbool = (...args) => _stringbool({
+  Codec: ZodCodec,
+  Boolean: ZodBoolean,
+  String: ZodString
+}, ...args);
+function json(params) {
+  const jsonSchema = lazy(() => {
+    return union([string2(params), number2(), boolean2(), _null3(), array(jsonSchema), record(string2(), jsonSchema)]);
+  });
+  return jsonSchema;
+}
+function preprocess(fn, schema) {
+  return new ZodPreprocess({
+    type: "pipe",
+    in: transform(fn),
+    out: schema
+  });
+}
+// ../../../../ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/classic/compat.js
+var ZodFirstPartyTypeKind;
+(function(ZodFirstPartyTypeKind) {})(ZodFirstPartyTypeKind || (ZodFirstPartyTypeKind = {}));
+// ../../../../ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/classic/from-json-schema.js
+var z = {
+  ...exports_schemas2,
+  ...exports_checks2,
+  iso: exports_iso
+};
+
+// ../../../../ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/node_modules/zod/v4/classic/external.js
+config(en_default());
 // shim-sdk.ts
 function defineAction(cfg) {
   return cfg;
@@ -4614,16 +6865,38 @@ function defineAction(cfg) {
 // shim-drizzle.ts
 var eqVal = (a, b) => a instanceof Date || b instanceof Date ? new Date(a).getTime() === new Date(b).getTime() : a === b;
 function eq(col, val) {
-  return (row) => eqVal(row[col.__col], val);
+  const pred = (row) => eqVal(row[col.__col], val);
+  pred.__eqCol = col.__col;
+  pred.__eqVal = val;
+  return pred;
+}
+function inArray(col, vals) {
+  const set = new Set(vals);
+  const pred = (row) => set.has(row[col.__col]);
+  return pred;
+}
+function lt(col, val) {
+  const pred = (row) => {
+    const a = row[col.__col];
+    const av = a instanceof Date ? a.getTime() : a;
+    const bv = val instanceof Date ? val.getTime() : val;
+    return av < bv;
+  };
+  return pred;
 }
 function and(...preds) {
-  return (row) => preds.every((p) => p(row));
+  const pred = (row) => preds.every((p) => p(row));
+  pred.__preds = preds;
+  return pred;
 }
 function asc(col) {
   return { __asc: col.__col };
 }
+function desc(col) {
+  return { __desc: col.__col };
+}
 
-// match-config.ts
+// ../../../../ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/server/src/match-config.ts
 var MAP_IDS = [
   "core-pit",
   "subway-vault",
@@ -5125,21 +7398,26 @@ function spawnFor(map, mode, team, slot, playerCount) {
 
 // shim-sqlite.ts
 function column() {
-  const c = { __col: "", __default: undefined, __defaultFn: undefined, __auto: false };
-  c.primaryKey = (opts) => {
-    if (opts?.autoIncrement)
-      c.__auto = true;
-    return c;
-  };
-  c.notNull = () => c;
-  c.unique = () => c;
-  c.default = (v) => {
-    c.__default = v;
-    return c;
-  };
-  c.$defaultFn = (fn) => {
-    c.__defaultFn = fn;
-    return c;
+  const c = {
+    __col: "",
+    __default: undefined,
+    __defaultFn: undefined,
+    __auto: false,
+    primaryKey(opts) {
+      if (opts?.autoIncrement)
+        c.__auto = true;
+      return c;
+    },
+    notNull: () => c,
+    unique: () => c,
+    default(v) {
+      c.__default = v;
+      return c;
+    },
+    $defaultFn(fn) {
+      c.__defaultFn = fn;
+      return c;
+    }
   };
   return c;
 }
@@ -5156,7 +7434,7 @@ function sqliteTable(name, cols, _extra) {
   return t;
 }
 
-// schema.ts
+// ../../../../ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/server/src/schema.ts
 var rooms = sqliteTable("rooms", {
   id: integer2("id").primaryKey({ autoIncrement: true }),
   code: text("code").notNull().unique(),
@@ -5191,7 +7469,11 @@ var rooms = sqliteTable("rooms", {
   startedAt: integer2("started_at", { mode: "timestamp_ms" }),
   createdAt: integer2("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date),
   updatedAt: integer2("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
-}, (t) => [index("idx_rooms_status_visibility").on(t.status, t.visibility)]);
+}, (t) => [
+  index("idx_rooms_status_visibility").on(t.status, t.visibility),
+  index("idx_rooms_matchmaking").on(t.status, t.visibility, t.modeId, t.updatedAt),
+  index("idx_rooms_updated_at").on(t.updatedAt)
+]);
 var roomPlayers = sqliteTable("room_players", {
   id: integer2("id").primaryKey({ autoIncrement: true }),
   roomCode: text("room_code").notNull(),
@@ -5220,7 +7502,10 @@ var roomPlayers = sqliteTable("room_players", {
   firing: integer2("firing").notNull().default(0),
   respawnAt: integer2("respawn_at", { mode: "timestamp_ms" }),
   updatedAt: integer2("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
-}, (t) => [index("idx_room_players_room_code").on(t.roomCode)]);
+}, (t) => [
+  index("idx_room_players_room_code").on(t.roomCode),
+  index("idx_room_players_room_player").on(t.roomCode, t.playerId)
+]);
 var roomInvites = sqliteTable("room_invites", {
   id: integer2("id").primaryKey({ autoIncrement: true }),
   roomCode: text("room_code").notNull(),
@@ -5266,7 +7551,7 @@ var accounts = sqliteTable("accounts", {
   updatedAt: integer2("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
 }, (t) => [index("idx_accounts_transfer_code_hash").on(t.transferCodeHash)]);
 
-// gacha.ts
+// ../../../../ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/server/src/gacha.ts
 var GEM_CAP = 9999;
 var GACHA_COST = 10;
 var GACHA_TEN_COST = 100;
@@ -5847,10 +8132,10 @@ function creditDailyTarget(progress, runId, score) {
   return delta;
 }
 
-// transfer-code.ts
+// ../../../../ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/server/src/transfer-code.ts
 var TRANSFER_CODE_LENGTH = 16;
 var TRANSFER_CODE_ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
-function makeTransferCode(randomBytes = (n) => nodeCrypto.randomBytes(n)) {
+function makeTransferCode(randomBytes = (n) => crypto.getRandomValues(new Uint8Array(n))) {
   const bytes = randomBytes(TRANSFER_CODE_LENGTH);
   let code = "";
   for (let i = 0;i < TRANSFER_CODE_LENGTH; i++) {
@@ -5876,7 +8161,7 @@ function formatTransferCode(normalized) {
   return parts.join("-");
 }
 
-// actions.ts
+// ../../../../ts-spaces/gao-ji-dong-di-yi-ren-cheng-she-ji/server/src/actions.ts
 var BOT_NAMES = ["夜梟", "鐵壁", "疾風", "獵隼", "斷罪", "零式", "狂嵐"];
 var BOT_WEAPONS = ["plasma", "scatter", "rocket", "boltgun", "minigun", "autoshot", "ar"];
 function validHeldSkin(weapon, skin) {
@@ -5917,6 +8202,34 @@ async function runBatch(db, statements) {
   const [first, ...rest] = statements;
   if (first)
     await db.batch([first, ...rest]);
+}
+var rateBuckets = new Map;
+function takeToken(key, capacity, refillPerSec) {
+  const now = Date.now();
+  if (rateBuckets.size >= 8192) {
+    for (const [k, b] of rateBuckets) {
+      if (now - b.at > 600000)
+        rateBuckets.delete(k);
+    }
+  }
+  const bucket = rateBuckets.get(key) ?? { tokens: capacity, at: now };
+  bucket.tokens = Math.min(capacity, bucket.tokens + (now - bucket.at) / 1000 * refillPerSec);
+  bucket.at = now;
+  if (bucket.tokens < 1) {
+    rateBuckets.set(key, bucket);
+    return false;
+  }
+  bucket.tokens -= 1;
+  rateBuckets.set(key, bucket);
+  return true;
+}
+function rateKey(ctx, fallback) {
+  const v = ctx.viewer;
+  if (v?.source === "peer")
+    return `peer:${v.museId}`;
+  if (v?.source === "local")
+    return `local:${v.userId}`;
+  return fallback;
 }
 var r3 = (v) => Math.round(v * 1000) / 1000;
 var r2 = (v) => Math.round(v * 100) / 100;
@@ -6091,7 +8404,7 @@ function recordMeleeFx(code, events) {
       continue;
     list.push({ ...ev, at: now });
   }
-  roomMeleeFxEvents.set(code, list.slice(-48));
+  roomMeleeFxEvents.set(code, list.slice(-128));
 }
 function recentMeleeFx(code) {
   const list = roomMeleeFxEvents.get(code);
@@ -6220,6 +8533,61 @@ async function pruneStaleHumans(ctx, room, players, exceptPlayerId = "") {
   await runBatch(db, writes);
   invalidateRoomCache(code);
   return { players, roomDeleted: false, pruned: stale.length };
+}
+var processStartedAt = Date.now();
+var lastSweepAt = 0;
+async function sweepAbandonedRooms(ctx) {
+  const now = Date.now();
+  if (now - processStartedAt < 90000 || now - lastSweepAt < 60000)
+    return;
+  lastSweepAt = now;
+  const db = ctx.db();
+  const stale = await db.select({ code: rooms.code, status: rooms.status, updatedAt: rooms.updatedAt }).from(rooms).where(lt(rooms.updatedAt, new Date(now - 45 * 60000))).orderBy(asc(rooms.updatedAt)).limit(64);
+  const doomed = [];
+  for (const room of stale) {
+    const ageMs = now - room.updatedAt.getTime();
+    const limitMs = room.status === "finished" ? 45 * 60000 : room.status === "playing" ? 3 * 3600000 : 2 * 3600000;
+    if (ageMs < limitMs)
+      continue;
+    const seen = lastSeenAt.get(room.code);
+    if (seen && [...seen.values()].some((at) => now - at < 60000))
+      continue;
+    doomed.push(room.code);
+  }
+  for (const [code, players] of hotPositions) {
+    for (const [id, e] of players)
+      if (now - e.at > HOT_EXPIRE_MS)
+        players.delete(id);
+    if (players.size === 0)
+      hotPositions.delete(code);
+  }
+  for (const [code, players] of lastSeenAt) {
+    for (const [id, at] of players)
+      if (now - at > 600000)
+        players.delete(id);
+    if (players.size === 0)
+      lastSeenAt.delete(code);
+  }
+  for (const [code, e] of roomCache)
+    if (now - e.loadedAt > 600000)
+      roomCache.delete(code);
+  for (const [key, e] of lastClientSeq)
+    if (now - e.at > 600000)
+      lastClientSeq.delete(key);
+  if (doomed.length === 0)
+    return;
+  await runBatch(db, [
+    db.delete(roomPlayers).where(inArray(roomPlayers.roomCode, doomed)),
+    db.delete(roomInvites).where(inArray(roomInvites.roomCode, doomed)),
+    db.delete(rooms).where(inArray(rooms.code, doomed))
+  ]);
+  for (const code of doomed) {
+    dropHotPosition(code);
+    dropSeen(code);
+    invalidateRoomCache(code);
+    roomThrowEvents.delete(code);
+    roomMeleeFxEvents.delete(code);
+  }
 }
 function roomConfig(room) {
   return { map: mapById(room.mapId), mode: modeById(room.modeId) };
@@ -6487,6 +8855,52 @@ async function roomState(ctx, code, playerId, myToken = "", matchedExisting = fa
     meleeFxEvents: recentMeleeFx(code)
   };
 }
+function rateLimitedState(code, playerId, error, syncSeq = 0) {
+  return {
+    ok: false,
+    error,
+    code,
+    playerId,
+    myToken: "",
+    hostId: "",
+    status: "missing",
+    mapId: "neon-forge",
+    modeId: "ffa7",
+    visibility: "private",
+    aiDifficulty: "normal",
+    syncSeq,
+    invites: [],
+    matchedExisting: false,
+    totalPlayers: 7,
+    playerCount: 0,
+    bossId: "",
+    bossMaxHp: 0,
+    bossBrokenUntil: null,
+    bossBarrageAt: null,
+    bossBarrageSeed: 0,
+    bossBarrageCount: 0,
+    teamSize: 0,
+    targetKills: 15,
+    matchSeconds: 360,
+    startedAt: null,
+    seriesWins: 0,
+    roundWins: [0, 0],
+    roundNumber: 1,
+    lastRoundWinner: -1,
+    transitionAt: null,
+    transitionKind: "",
+    lastKillerId: "",
+    lastVictimId: "",
+    lastKillWeapon: "",
+    lastKillHead: false,
+    lastKillDamage: 0,
+    lastDeathAt: null,
+    players: [],
+    compactPlayers: [],
+    throwEvents: [],
+    meleeFxEvents: []
+  };
+}
 async function createRoomFor(ctx, args) {
   const db = ctx.db();
   let code = makeCode();
@@ -6500,35 +8914,37 @@ async function createRoomFor(ctx, args) {
   const now = new Date;
   const { map, mode, playerCount } = resolveConfig(args.mapId, args.modeId, args.playerCount);
   const team = mode.teamSize > 0 || isBossMode(mode) ? 0 : -1;
-  await db.insert(rooms).values({
-    code,
-    hostId: playerId,
-    status: "lobby",
-    targetKills: mode.targetKills,
-    mapId: map.id,
-    modeId: mode.id,
-    visibility: args.visibility,
-    aiDifficulty: args.aiDifficulty ?? "normal",
-    playerCount,
-    bossId: "",
-    bossMaxHp: isBossMode(mode) ? bossHpForPlayers(playerCount) : 0,
-    createdAt: now,
-    updatedAt: now
-  });
-  await db.insert(roomPlayers).values({
-    roomCode: code,
-    playerId,
-    token,
-    name: args.name,
-    weapon: args.weapon,
-    skinId: validHeldSkin(args.weapon, args.skin),
-    isBot: 0,
-    team,
-    color: colorFor(mode, team, 0),
-    hp: PLAYER_MAX_HP,
-    ...spawnValues(map, mode, team, 0, playerCount),
-    updatedAt: now
-  });
+  await runBatch(db, [
+    db.insert(rooms).values({
+      code,
+      hostId: playerId,
+      status: "lobby",
+      targetKills: mode.targetKills,
+      mapId: map.id,
+      modeId: mode.id,
+      visibility: args.visibility,
+      aiDifficulty: args.aiDifficulty ?? "normal",
+      playerCount,
+      bossId: "",
+      bossMaxHp: isBossMode(mode) ? bossHpForPlayers(playerCount) : 0,
+      createdAt: now,
+      updatedAt: now
+    }),
+    db.insert(roomPlayers).values({
+      roomCode: code,
+      playerId,
+      token,
+      name: args.name,
+      weapon: args.weapon,
+      skinId: validHeldSkin(args.weapon, args.skin),
+      isBot: 0,
+      team,
+      color: colorFor(mode, team, 0),
+      hp: PLAYER_MAX_HP,
+      ...spawnValues(map, mode, team, 0, playerCount),
+      updatedAt: now
+    })
+  ]);
   markSeen(code, playerId);
   return roomState(ctx, code, playerId, token, false, true);
 }
@@ -6907,6 +9323,10 @@ async function syncRoomLocked(ctx, args) {
       recordPosition(bot, pos, yaw, pitch, bot.weapon, bot.skinId, live && bot.alive === 1 && b.firing ? 1 : 0);
     }
   }
+  if (now.getTime() - room.updatedAt.getTime() > 600000) {
+    room.updatedAt = now;
+    writes.push(db.update(rooms).set({ updatedAt: now }).where(eq(rooms.code, code)));
+  }
   await runBatch(db, writes);
   if (room.status === "playing" && room.transitionAt !== null && now.getTime() >= room.transitionAt.getTime()) {
     if (room.transitionKind === "nextRound") {
@@ -7247,13 +9667,18 @@ function toAccountProfile(row) {
   };
 }
 function secureRoll() {
-  return nodeCrypto.randomBytes(4).readUInt32LE(0) / 4294967296;
+  const bytes = new Uint32Array(1);
+  crypto.getRandomValues(bytes);
+  return (bytes[0] ?? 0) / 4294967296;
 }
 async function hashToken(token) {
-  return nodeCrypto.createHash("sha256").update(token).digest("hex");
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token));
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 function makeSecret() {
-  return nodeCrypto.randomBytes(24).toString("hex");
+  const bytes = new Uint8Array(24);
+  crypto.getRandomValues(bytes);
+  return [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 async function authedAccount(ctx, accountId, token) {
   if (!accountId || !token)
@@ -7411,6 +9836,7 @@ var Actions = {
       if (args.accountId && args.token) {
         const row = await authedAccount(ctx, args.accountId, args.token);
         if (row) {
+          let changed = false;
           const firstCode = !row.transferCodeHash;
           if (firstCode) {
             const merged = {
@@ -7424,11 +9850,13 @@ var Actions = {
             if (merged.energy !== row.energy || merged.matches !== row.matches || merged.wins !== row.wins || merged.kills !== row.kills || merged.deaths !== row.deaths || merged.bestKills !== row.bestKills) {
               await db.update(accounts).set({ ...merged, updatedAt: new Date }).where(eq(accounts.id, row.id));
               Object.assign(row, merged);
+              changed = true;
             }
           }
           const reissued = !firstCode && args.needTransferCode;
           const transferCode = firstCode || reissued ? await issueTransferCode(ctx, row) : undefined;
-          ctx.invalidateQueries();
+          if (changed || transferCode)
+            ctx.invalidateQueries();
           return {
             ok: true,
             created: false,
@@ -7438,6 +9866,10 @@ var Actions = {
           };
         }
       }
+      if (!takeToken(`account:${rateKey(ctx, `name:${nameKey(args.name)}`)}`, 6, 6 / 60) || !takeToken("account:global", 300, 5)) {
+        return { ok: false, error: "帳號建立太頻繁，請稍後再試", profile: null };
+      }
+      await sweepAbandonedRooms(ctx);
       const id = `acct-${makeSecret().slice(0, 16)}`;
       const token = makeSecret();
       const now = new Date;
@@ -7469,8 +9901,19 @@ var Actions = {
         createdAt: now,
         updatedAt: now
       };
+      let transferCode = "";
+      for (let attempt = 0;attempt < 8 && !transferCode; attempt++) {
+        const code = makeTransferCode();
+        const hash = await hashTransferCode(code);
+        const clash = await db.select({ id: accounts.id }).from(accounts).where(eq(accounts.transferCodeHash, hash)).limit(1);
+        if (clash.length > 0)
+          continue;
+        row.transferCodeHash = hash;
+        transferCode = formatTransferCode(code);
+      }
+      if (!transferCode)
+        throw new Error("帳號號碼產生失敗，請再試一次");
       await db.insert(accounts).values(row);
-      const transferCode = await issueTransferCode(ctx, row);
       ctx.invalidateQueries();
       return {
         ok: true,
@@ -7565,8 +10008,10 @@ var Actions = {
         equippedSkinsJson: args.equippedSkins ? JSON.stringify(sanitizeEquippedSkins(args.equippedSkins, owned)) : row.equippedSkinsJson,
         updatedAt: new Date
       };
-      await ctx.db().update(accounts).set(values).where(eq(accounts.id, row.id));
-      ctx.invalidateQueries();
+      if (values.name !== row.name || values.loadoutJson !== row.loadoutJson || values.equippedSkinsJson !== row.equippedSkinsJson) {
+        await ctx.db().update(accounts).set(values).where(eq(accounts.id, row.id));
+        ctx.invalidateQueries();
+      }
       return { ok: true, profile: toAccountProfile({ ...row, ...values }) };
     }
   }),
@@ -7600,8 +10045,10 @@ var Actions = {
         equippedSkinsJson: JSON.stringify(equipped),
         updatedAt: new Date
       };
-      await ctx.db().update(accounts).set(values).where(eq(accounts.id, row.id));
-      ctx.invalidateQueries();
+      if (values.equippedSkinsJson !== row.equippedSkinsJson) {
+        await ctx.db().update(accounts).set(values).where(eq(accounts.id, row.id));
+        ctx.invalidateQueries();
+      }
       return { ok: true, profile: toAccountProfile({ ...row, ...values }) };
     }
   }),
@@ -7985,6 +10432,10 @@ var Actions = {
     }),
     response: roomStateResponse,
     async handler(ctx, args) {
+      if (!takeToken(`create:${rateKey(ctx, `name:${nameKey(args.name)}`)}`, 8, 8 / 60) || !takeToken("create:global", 240, 4)) {
+        return rateLimitedState("", "", "開房太頻繁，請稍後再試");
+      }
+      await sweepAbandonedRooms(ctx);
       return createRoomFor(ctx, args);
     }
   }),
@@ -8024,7 +10475,8 @@ var Actions = {
     async handler(ctx, args) {
       const db = ctx.db();
       const mode = modeById(args.modeId);
-      const open = await db.select().from(rooms).where(and(eq(rooms.status, "lobby"), eq(rooms.visibility, "public"), eq(rooms.modeId, mode.id)));
+      await sweepAbandonedRooms(ctx);
+      const open = await db.select().from(rooms).where(and(eq(rooms.status, "lobby"), eq(rooms.visibility, "public"), eq(rooms.modeId, mode.id))).orderBy(desc(rooms.updatedAt)).limit(24);
       const candidates = [];
       for (const room of open) {
         if (isBossMode(mode) && clampBossPlayerCount(room.playerCount) !== clampBossPlayerCount(args.playerCount)) {
@@ -8052,6 +10504,9 @@ var Actions = {
         const joined = await joinRoomFor(ctx, candidate.room, args, true);
         if (joined.ok)
           return joined;
+      }
+      if (!takeToken(`create:${rateKey(ctx, `name:${nameKey(args.name)}`)}`, 8, 8 / 60) || !takeToken("create:global", 240, 4)) {
+        return rateLimitedState("", "", "開房太頻繁，請稍後再試");
       }
       return createRoomFor(ctx, { ...args, visibility: "public" });
     }
@@ -8445,7 +10900,11 @@ var Actions = {
     }),
     response: roomStateResponse,
     async handler(ctx, args) {
-      return withRoomLock(args.code.toUpperCase(), () => syncRoomLocked(ctx, args));
+      const code = args.code.toUpperCase();
+      if (!takeToken(`sync:${code}:${args.playerId}`, 60, 40)) {
+        return rateLimitedState(code, args.playerId, "同步太頻繁", args.seq);
+      }
+      return withRoomLock(code, () => syncRoomLocked(ctx, args));
     }
   }),
   bossBarrage: defineAction({
@@ -8535,6 +10994,10 @@ var Actions = {
 };
 
 // entry.ts
+if (!globalThis.crypto) {
+  globalThis.crypto = import_node_crypto.webcrypto;
+}
+var VERSION = "3.7";
 var PORT = Number(process.env.PORT || 3000);
 var ROOT_DIR = import_node_path.default.dirname(import_node_path.default.resolve(process.argv[1] || "server.js"));
 var PUBLIC_DIR = import_node_path.default.join(ROOT_DIR, "public");
@@ -8548,21 +11011,196 @@ for (const t of Object.values(exports_schema)) {
   }
 }
 var PERSIST_TABLES = ["accounts", "stats"];
+var INDEX_COLS = {
+  rooms: ["code", "id", "modeId"],
+  room_players: ["roomCode", "id", "playerId"],
+  room_invites: ["roomCode", "id", "nameKey"],
+  accounts: ["id", "transferCodeHash"],
+  stats: ["id"]
+};
+var tableIndexes = new Map;
+for (const [name, cols] of Object.entries(INDEX_COLS)) {
+  const byCol = new Map;
+  for (const col of cols)
+    byCol.set(col, new Map);
+  tableIndexes.set(name, byCol);
+}
+function indexKey(v) {
+  return v === null || typeof v === "string" || typeof v === "number" || typeof v === "boolean" ? v : undefined;
+}
+function indexAdd(name, row) {
+  const byCol = tableIndexes.get(name);
+  if (!byCol)
+    return;
+  for (const [col, idx] of byCol) {
+    const key = indexKey(row[col]);
+    if (key === undefined)
+      continue;
+    let bucket = idx.get(key);
+    if (!bucket) {
+      bucket = new Set;
+      idx.set(key, bucket);
+    }
+    bucket.add(row);
+  }
+}
+function indexRemove(name, row) {
+  const byCol = tableIndexes.get(name);
+  if (!byCol)
+    return;
+  for (const [col, idx] of byCol) {
+    const key = indexKey(row[col]);
+    if (key === undefined)
+      continue;
+    const bucket = idx.get(key);
+    if (bucket) {
+      bucket.delete(row);
+      if (bucket.size === 0)
+        idx.delete(key);
+    }
+  }
+}
+function collectEqs(pred, out) {
+  if (!pred)
+    return out;
+  if (pred.__eqCol !== undefined)
+    out.push(pred);
+  if (Array.isArray(pred.__preds))
+    for (const p of pred.__preds)
+      collectEqs(p, out);
+  return out;
+}
+function indexCandidates(name, pred) {
+  const byCol = tableIndexes.get(name);
+  if (!byCol || !pred)
+    return null;
+  let best = null;
+  for (const eqPred of collectEqs(pred, [])) {
+    const idx = byCol.get(eqPred.__eqCol);
+    if (!idx)
+      continue;
+    const key = indexKey(eqPred.__eqVal);
+    if (key === undefined)
+      continue;
+    const bucket = idx.get(key);
+    const size = bucket ? bucket.size : 0;
+    if (best === null || size < best.size)
+      best = { bucket, size };
+    if (size === 0)
+      break;
+  }
+  if (best === null)
+    return null;
+  return best.bucket ? [...best.bucket] : [];
+}
+var persistDirty = new Map(PERSIST_TABLES.map((name) => [name, new Set]));
+var persistRowJson = new WeakMap;
 var saveTimer = null;
+var saveInFlight = false;
+var saveQueued = false;
+function markPersistDirty(name, row) {
+  persistDirty.get(name)?.add(row);
+}
+function buildSnapshot() {
+  const parts = [];
+  for (const name of PERSIST_TABLES) {
+    const dirty = persistDirty.get(name);
+    const rows = tables.get(name) || [];
+    const rowParts = new Array(rows.length);
+    for (let i = 0;i < rows.length; i++) {
+      const row = rows[i];
+      let json = dirty.has(row) ? undefined : persistRowJson.get(row);
+      if (json === undefined) {
+        json = JSON.stringify(row);
+        persistRowJson.set(row, json);
+      }
+      rowParts[i] = json;
+    }
+    dirty.clear();
+    parts.push(JSON.stringify(name) + ":[" + rowParts.join(",") + "]");
+  }
+  return "{" + parts.join(",") + "}";
+}
+function flushSaveAsync() {
+  if (saveInFlight) {
+    saveQueued = true;
+    return;
+  }
+  saveInFlight = true;
+  const tmpFile = DATA_FILE + ".tmp";
+  const snapshot = PERSIST_TABLES.map((name) => {
+    const dirty = persistDirty.get(name);
+    persistDirty.set(name, new Set);
+    return { name, rows: [...tables.get(name) || []], dirty };
+  });
+  const stream = import_node_fs.default.createWriteStream(tmpFile);
+  stream.on("error", () => {
+    saveInFlight = false;
+  });
+  const writeChunk = (chunk) => new Promise((resolve) => {
+    if (stream.write(chunk))
+      resolve();
+    else
+      stream.once("drain", resolve);
+  });
+  (async () => {
+    try {
+      await writeChunk("{");
+      for (let t = 0;t < snapshot.length; t++) {
+        const { name, rows, dirty } = snapshot[t];
+        await writeChunk((t > 0 ? "," : "") + JSON.stringify(name) + ":[");
+        for (let i = 0;i < rows.length; i += 500) {
+          const parts = [];
+          const end = Math.min(rows.length, i + 500);
+          for (let j = i;j < end; j++) {
+            const row = rows[j];
+            let json = dirty.has(row) ? undefined : persistRowJson.get(row);
+            if (json === undefined) {
+              json = JSON.stringify(row);
+              persistRowJson.set(row, json);
+            }
+            parts.push(json);
+          }
+          await writeChunk((i > 0 ? "," : "") + parts.join(","));
+          await new Promise((resolve) => setImmediate(resolve));
+        }
+        await writeChunk("]");
+      }
+      await writeChunk("}");
+      await new Promise((resolve) => stream.end(() => resolve()));
+      await new Promise((resolve) => import_node_fs.default.rename(tmpFile, DATA_FILE, () => resolve()));
+    } catch {}
+    saveInFlight = false;
+    if (saveQueued) {
+      saveQueued = false;
+      flushSaveAsync();
+    }
+  })();
+}
 function scheduleSave() {
   if (saveTimer)
     return;
   saveTimer = setTimeout(() => {
     saveTimer = null;
-    try {
-      const out = {};
-      for (const name of PERSIST_TABLES)
-        out[name] = tables.get(name) || [];
-      import_node_fs.default.writeFileSync(DATA_FILE, JSON.stringify(out));
-    } catch {}
+    flushSaveAsync();
   }, 500);
   saveTimer.unref?.();
 }
+function flushSaveSync() {
+  try {
+    const tmpFile = DATA_FILE + ".tmp";
+    import_node_fs.default.writeFileSync(tmpFile, buildSnapshot());
+    import_node_fs.default.renameSync(tmpFile, DATA_FILE);
+  } catch {}
+}
+process.on("SIGTERM", () => {
+  flushSaveSync();
+  process.exit(0);
+});
+process.on("SIGINT", () => {
+  flushSaveSync();
+  process.exit(0);
+});
 try {
   const raw = JSON.parse(import_node_fs.default.readFileSync(DATA_FILE, "utf8"));
   for (const name of PERSIST_TABLES) {
@@ -8577,7 +11215,13 @@ try {
     }
   }
 } catch {}
-function lazy(fn) {
+for (const [name, rows] of tables)
+  for (const row of rows)
+    indexAdd(name, row);
+for (const name of PERSIST_TABLES)
+  for (const row of tables.get(name) || [])
+    persistRowJson.set(row, JSON.stringify(row));
+function lazy2(fn) {
   let done = false;
   let val;
   return {
@@ -8596,8 +11240,11 @@ function lazy(fn) {
 }
 
 class MemDb {
-  select() {
-    let table, pred = null, sorter = null, lim = Infinity;
+  select(fields) {
+    let table;
+    let pred = null;
+    let sorter = null;
+    let lim = Infinity;
     const q = {
       from(t) {
         table = t;
@@ -8617,22 +11264,53 @@ class MemDb {
       },
       then(res, rej) {
         try {
-          let rows = [...tables.get(table.__table) || []];
-          if (pred)
-            rows = rows.filter(pred);
-          if (sorter?.__asc)
-            rows.sort((a, b) => a[sorter.__asc] > b[sorter.__asc] ? 1 : -1);
-          return Promise.resolve(rows.slice(0, lim)).then(res, rej);
+          const candidates = indexCandidates(table.__table, pred);
+          const source = candidates ?? tables.get(table.__table) ?? [];
+          let rows;
+          const sorted = sorter?.__asc || sorter?.__desc;
+          if (!pred) {
+            rows = [...source];
+          } else if (!sorted && lim !== Infinity) {
+            rows = [];
+            for (const row of source) {
+              if (pred(row)) {
+                rows.push(row);
+                if (rows.length >= lim)
+                  break;
+              }
+            }
+            return Promise.resolve(project(rows)).then(res, rej);
+          } else {
+            rows = source.filter(pred);
+          }
+          if (sorter?.__asc) {
+            const col = sorter.__asc;
+            rows.sort((a, b) => a[col] > b[col] ? 1 : -1);
+          } else if (sorter?.__desc) {
+            const col = sorter.__desc;
+            rows.sort((a, b) => a[col] < b[col] ? 1 : -1);
+          }
+          return Promise.resolve(project(rows.slice(0, lim))).then(res, rej);
         } catch (e) {
           return Promise.reject(e).then(res, rej);
         }
       }
     };
+    function project(rows) {
+      if (!fields)
+        return rows;
+      return rows.map((row) => {
+        const out = {};
+        for (const [key, col] of Object.entries(fields))
+          out[key] = row[col.__col];
+        return out;
+      });
+    }
     return q;
   }
   insert(table) {
     return {
-      values: (vals) => lazy(() => {
+      values: (vals) => lazy2(() => {
         const rows = tables.get(table.__table);
         for (const v of Array.isArray(vals) ? vals : [vals]) {
           const row = {};
@@ -8652,10 +11330,11 @@ class MemDb {
             }
           }
           rows.push(row);
+          indexAdd(table.__table, row);
+          markPersistDirty(table.__table, row);
         }
         if (PERSIST_TABLES.includes(table.__table))
           scheduleSave();
-        return;
       })
     };
   }
@@ -8669,18 +11348,23 @@ class MemDb {
       where: (pred) => {
         const exec = () => {
           const matched = [];
-          for (const row of tables.get(table.__table) || []) {
+          const candidates = indexCandidates(table.__table, pred);
+          const source = candidates ?? tables.get(table.__table) ?? [];
+          for (const row of source) {
             if (!pred || pred(row)) {
+              indexRemove(table.__table, row);
               Object.assign(row, setVals);
+              indexAdd(table.__table, row);
+              markPersistDirty(table.__table, row);
               matched.push(row);
             }
           }
-          if (PERSIST_TABLES.includes(table.__table))
+          if (matched.length > 0 && PERSIST_TABLES.includes(table.__table))
             scheduleSave();
           return matched;
         };
-        const base = lazy(exec);
-        base.returning = (fields) => lazy(() => exec().map((row) => {
+        const base = lazy2(exec);
+        base.returning = (fields) => lazy2(() => exec().map((row) => {
           const out = {};
           for (const [k, col] of Object.entries(fields))
             out[k] = row[col.__col];
@@ -8693,12 +11377,24 @@ class MemDb {
   }
   delete(table) {
     return {
-      where: (pred) => lazy(() => {
+      where: (pred) => lazy2(() => {
         const rows = tables.get(table.__table) || [];
-        tables.set(table.__table, pred ? rows.filter((r) => !pred(r)) : []);
-        if (PERSIST_TABLES.includes(table.__table))
-          scheduleSave();
-        return;
+        const candidates = indexCandidates(table.__table, pred);
+        const doomed = new Set;
+        for (const row of candidates ?? rows) {
+          if (!pred || pred(row))
+            doomed.add(row);
+        }
+        if (doomed.size > 0) {
+          for (const row of doomed) {
+            indexRemove(table.__table, row);
+            persistDirty.get(table.__table)?.delete(row);
+            persistRowJson.delete(row);
+          }
+          tables.set(table.__table, rows.filter((r) => !doomed.has(r)));
+          if (PERSIST_TABLES.includes(table.__table))
+            scheduleSave();
+        }
       })
     };
   }
@@ -8720,8 +11416,113 @@ var MIME = {
   ".svg": "image/svg+xml",
   ".ico": "image/x-icon",
   ".json": "application/json; charset=utf-8",
-  ".woff2": "font/woff2"
+  ".woff2": "font/woff2",
+  ".glb": "model/gltf-binary"
 };
+var rateBuckets2 = new Map;
+var rateLimitedCount = 0;
+function rateAllow(key, burst, refillPerSec) {
+  const now = Date.now();
+  let bucket = rateBuckets2.get(key);
+  if (!bucket) {
+    if (rateBuckets2.size >= 50000) {
+      for (const [k, b] of rateBuckets2)
+        if (now - b.last > 600000)
+          rateBuckets2.delete(k);
+    }
+    bucket = { tokens: burst, last: now };
+    rateBuckets2.set(key, bucket);
+  }
+  bucket.tokens = Math.min(burst, bucket.tokens + (now - bucket.last) / 1000 * refillPerSec);
+  bucket.last = now;
+  if (bucket.tokens >= 1) {
+    bucket.tokens -= 1;
+    return true;
+  }
+  rateLimitedCount += 1;
+  return false;
+}
+function clientIp(req) {
+  const forwarded = String(req.headers["x-forwarded-for"] || "").split(",")[0]?.trim();
+  const ip = forwarded || req.socket?.remoteAddress || "";
+  return ip.slice(0, 64);
+}
+var MAX_ROOMS = Number(process.env.RIFTLINE_MAX_ROOMS || 1500);
+function actionRateAllowed(req, action, args) {
+  const ip = clientIp(req);
+  if (action === "syncRoom") {
+    const playerKey = "sync:" + String(args.code || "").toUpperCase() + "|" + String(args.playerId || "");
+    return rateAllow(playerKey, 100, 45) && rateAllow("syncip:" + ip, 20000, 1e4);
+  }
+  if (action === "createRoom") {
+    if ((tables.get("rooms") || []).length >= MAX_ROOMS)
+      return false;
+    return rateAllow("create:" + ip, 60, 20 / 60) && rateAllow("create:global", 600, 300 / 60);
+  }
+  if (action === "quickMatch") {
+    return rateAllow("quick:" + ip, 60, 30 / 60);
+  }
+  if (action === "ensureAccount") {
+    return rateAllow("ensure:" + ip, 300, 120 / 60) && rateAllow("ensure:global", 2000, 1000 / 60);
+  }
+  return true;
+}
+var ROOM_IDLE_MS = Number(process.env.RIFTLINE_ROOM_IDLE_MS || 6 * 3600000);
+function cleanupAbandonedRooms() {
+  try {
+    const now = Date.now();
+    const roomRows = tables.get("rooms") || [];
+    const doomedCodes = [];
+    for (const room of roomRows) {
+      if (doomedCodes.length >= 200)
+        break;
+      const players = indexCandidates("room_players", {
+        __eqCol: "roomCode",
+        __eqVal: room.code
+      }) || [];
+      let humans = 0;
+      let lastHumanAt = 0;
+      for (const p of players) {
+        if (p.isBot !== 0)
+          continue;
+        humans += 1;
+        const at = p.updatedAt instanceof Date ? p.updatedAt.getTime() : 0;
+        if (at > lastHumanAt)
+          lastHumanAt = at;
+      }
+      const roomAt = room.updatedAt instanceof Date ? room.updatedAt.getTime() : 0;
+      if (humans === 0 && now - roomAt > 3600000 || now - lastHumanAt > ROOM_IDLE_MS && now - roomAt > ROOM_IDLE_MS)
+        doomedCodes.push(room.code);
+    }
+    if (doomedCodes.length > 0) {
+      const doomed = new Set(doomedCodes);
+      for (const name of ["room_players", "room_invites"]) {
+        const rows = tables.get(name) || [];
+        const kept = [];
+        for (const row of rows) {
+          if (doomed.has(row.roomCode))
+            indexRemove(name, row);
+          else
+            kept.push(row);
+        }
+        tables.set(name, kept);
+      }
+      const keptRooms = [];
+      for (const room of roomRows) {
+        if (doomed.has(room.code))
+          indexRemove("rooms", room);
+        else
+          keptRooms.push(room);
+      }
+      tables.set("rooms", keptRooms);
+    }
+    for (const [k, b] of rateBuckets2)
+      if (now - b.last > 600000)
+        rateBuckets2.delete(k);
+  } catch {}
+}
+var cleanupTimer = setInterval(cleanupAbandonedRooms, 30000);
+cleanupTimer.unref?.();
 var CORS = {
   "access-control-allow-origin": "*",
   "access-control-allow-methods": "GET, POST, OPTIONS",
@@ -8737,7 +11538,7 @@ function sendJson(req, res, status, body) {
   };
   if (buf.length > 512 && /\bgzip\b/i.test(String(req.headers["accept-encoding"] || ""))) {
     try {
-      buf = import_node_zlib.default.gzipSync(buf, { level: 6 });
+      buf = import_node_zlib.default.gzipSync(buf, { level: 1 });
       headers["content-encoding"] = "gzip";
     } catch {}
   }
@@ -8759,9 +11560,14 @@ function sendStatic(req, res, filePath, ext, content, cacheControl) {
     try {
       const stat = import_node_fs.default.statSync(filePath);
       const key = `${filePath}:${stat.mtimeMs}:${stat.size}`;
-      body = gzipCache.get(key) || import_node_zlib.default.gzipSync(content, { level: 6 });
-      gzipCache.clear();
-      gzipCache.set(key, body);
+      let cached = gzipCache.get(key);
+      if (!cached) {
+        cached = import_node_zlib.default.gzipSync(content, { level: 6 });
+        if (gzipCache.size >= 8)
+          gzipCache.clear();
+        gzipCache.set(key, cached);
+      }
+      body = cached;
       headers["content-encoding"] = "gzip";
     } catch {
       body = content;
@@ -8772,6 +11578,7 @@ function sendStatic(req, res, filePath, ext, content, cacheControl) {
   res.end(req.method === "HEAD" ? undefined : body);
 }
 var lastActionError = null;
+var actionMap = Actions;
 var server = import_node_http.default.createServer((req, res) => {
   req.on("error", () => {});
   res.on("error", () => {});
@@ -8786,7 +11593,15 @@ var server = import_node_http.default.createServer((req, res) => {
     return res.end();
   }
   if (url.pathname === "/healthz") {
-    return sendJson(req, res, 200, { ok: true, version: "3.4", rooms: (tables.get("rooms") || []).length, accounts: (tables.get("accounts") || []).length, lastActionError });
+    return sendJson(req, res, 200, {
+      ok: true,
+      version: VERSION,
+      rooms: (tables.get("rooms") || []).length,
+      players: (tables.get("room_players") || []).length,
+      accounts: (tables.get("accounts") || []).length,
+      rateLimited: rateLimitedCount,
+      lastActionError
+    });
   }
   if (url.pathname === "/actions" && req.method === "POST") {
     let size = 0;
@@ -8804,26 +11619,40 @@ var server = import_node_http.default.createServer((req, res) => {
         return sendJson(req, res, 413, { error: "請求太大" });
       let payload;
       try {
-        payload = JSON.parse(Buffer.concat(chunks).toString("utf8") || "{}");
-        if (!payload || typeof payload !== "object" || Array.isArray(payload))
-          payload = {};
+        const parsed = JSON.parse(Buffer.concat(chunks).toString("utf8") || "{}");
+        payload = parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
       } catch {
         return sendJson(req, res, 400, { error: "請求格式錯誤" });
       }
-      const cfg = typeof payload.action === "string" ? Actions[payload.action] : undefined;
+      const cfg = typeof payload.action === "string" ? actionMap[payload.action] : undefined;
       if (!cfg || typeof cfg.handler !== "function") {
-        return sendJson(req, res, 404, { error: `未知動作：${String(payload.action)}` });
+        return sendJson(req, res, 404, {
+          error: `未知動作：${String(payload.action)}`
+        });
+      }
+      const rawArgs = payload.args && typeof payload.args === "object" && !Array.isArray(payload.args) ? payload.args : {};
+      if (!actionRateAllowed(req, payload.action, rawArgs)) {
+        return sendJson(req, res, 429, { error: "操作太頻繁，請稍後再試" });
       }
       try {
-        let args = payload.args && typeof payload.args === "object" && !Array.isArray(payload.args) ? payload.args : {};
+        let args = rawArgs;
         if (cfg.request?.parse)
           args = cfg.request.parse(args);
         const data = await cfg.handler(ctx, args);
         return sendJson(req, res, 200, { data });
       } catch (err) {
-        lastActionError = { action: String(payload.action), name: String(err?.name || "Error"), message: String(err?.message || err).slice(0, 300), at: new Date().toISOString() };
-        if (err?.name === "ZodError") {
-          return sendJson(req, res, 400, { error: "請求參數錯誤", detail: String(err?.message || "").slice(0, 500) });
+        const e = err;
+        lastActionError = {
+          action: String(payload.action),
+          name: String(e?.name || "Error"),
+          message: String(e?.message || err).slice(0, 300),
+          at: new Date().toISOString()
+        };
+        if (e?.name === "ZodError") {
+          return sendJson(req, res, 400, {
+            error: "請求參數錯誤",
+            detail: String(e?.message || "").slice(0, 500)
+          });
         }
         console.error("action failed", payload.action, err);
         return sendJson(req, res, 500, { error: "伺服器發生錯誤，請稍後再試" });
@@ -8871,7 +11700,10 @@ var server = import_node_http.default.createServer((req, res) => {
         candidates.push(normalized);
     }
   }
-  const indexCandidates = [import_node_path.default.join(PUBLIC_DIR, "index.html"), import_node_path.default.join(ROOT_DIR, "index.html")];
+  const indexCandidates = [
+    import_node_path.default.join(PUBLIC_DIR, "index.html"),
+    import_node_path.default.join(ROOT_DIR, "index.html")
+  ];
   const tryRead = (files, index, onFound, onMissing) => {
     if (index >= files.length)
       return onMissing();
@@ -8888,13 +11720,17 @@ var server = import_node_http.default.createServer((req, res) => {
           return tryRead(files, index + 1, onFound, onMissing);
         if (staticCache.size > 16)
           staticCache.clear();
-        staticCache.set(filePath, { mtimeMs: stat.mtimeMs, size: stat.size, content });
+        staticCache.set(filePath, {
+          mtimeMs: stat.mtimeMs,
+          size: stat.size,
+          content
+        });
         return onFound(content, filePath);
       });
     });
   };
   tryRead(candidates, 0, (content, filePath) => {
-    const immutable = pathname.startsWith("/assets/") || /^index-[a-z0-9]+\.(js|css)$/i.test(baseName);
+    const immutable = pathname.startsWith("/assets/") || /^(index|aether|atlas)-[a-z0-9]+\.(js|css|glb)$/i.test(baseName);
     sendStatic(req, res, filePath, ext, content, immutable ? "public, max-age=31536000, immutable" : "no-cache");
   }, () => {
     tryRead(indexCandidates, 0, (index, filePath) => {
@@ -8915,9 +11751,10 @@ Connection: close\r
   else
     socket.destroy();
 });
+server.maxConnections = 4096;
 server.keepAliveTimeout = 65000;
 server.headersTimeout = 66000;
 server.requestTimeout = 30000;
 server.listen(PORT, "0.0.0.0", () => {
-  console.log(`裂空戰線 RIFTLINE 伺服器已啟動： http://localhost:${PORT}`);
+  console.log(`裂空戰線 RIFTLINE ${VERSION} 伺服器已啟動： http://localhost:${PORT}`);
 });
